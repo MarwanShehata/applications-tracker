@@ -100,5 +100,6 @@ window.APPS = [
   {d:"قبل 4 ديسمبر",p:"hh.ru",c:"Имплатори",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
   {d:"قبل 4 ديسمبر",p:"hh.ru",c:"РСТ-Инвент",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
   {d:"قبل 4 ديسمبر",p:"hh.ru",c:"Ятэк Рус",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
-  {d:"قبل 4 ديسمبر",p:"hh.ru",c:"Арнест",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"}
+  {d:"قبل 4 ديسمبر",p:"hh.ru",c:"Арнест",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
+  {d:"8 ديسمبر",p:"EgyTalent",c:"Confidential - US Self-Storage",r:"Remote Operations Manager",ar:"دعم عملاء/عمليات عن بعد لشركة تخزين أمريكية بتوقيت أمريكا",cl:"إجاباته بنفسه على 3 أسئلة (محفظة الأعمال، كود البوابة، Next.js)",u:"https://egytalent.com/job/remote-operations-manager-us-self-storage-company/",s:"pending",t:"me"}
 ];
