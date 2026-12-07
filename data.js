@@ -9,6 +9,7 @@ window.APPS = [
   {d:"4 ديسمبر",p:"Greenhouse",c:"Canonical",r:"Junior Web Frontend Engineer",ar:"مهندس ويب فرونت إند مبتدئ، ريموت عالمي",cl:"إجابات مقالية معتمدة",u:"https://job-boards.greenhouse.io/canonical/jobs/5150422",s:"pending",t:"fe"},
   {d:"5 ديسمبر",p:"LinkedIn",c:"YO HR Consultancy",r:"Frontend Developer - Remote (مصر)",ar:"فرونت إند ريموت لشركة مصرية، 10 دولار في الساعة قابل للتفاوض",cl:"LinkedIn Easy Apply بالسيرة",u:"https://www.linkedin.com/jobs/view/4494238580/",s:"pending",t:"fe"},
   {d:"6 ديسمبر",p:"LinkedIn",c:"YO HR Consultancy",r:"Frontend / UI Engineer - Remote (فرنسا)",ar:"إعلان تاني لنفس الشركة (فرنسا)، فرونت إند/UI ريموت",cl:"LinkedIn Easy Apply بالسيرة",u:"https://www.linkedin.com/jobs/view/4494248120/",s:"pending",t:"fe"},
+  {d:"7 ديسمبر",p:"LinkedIn",c:"HiredBuddy",r:"Web Developer",ar:"وظيفة مطور ويب ريموت في إسبانيا، مستوى مبتدئ، React وNode",cl:"كفر ليتر v2 (سيرة القاهرة)",u:"https://www.linkedin.com/jobs/tracker/",s:"pending",t:"fe"},
 
   // ===== ميكانيكا - خارج روسيا =====
   {d:"4 ديسمبر",p:"موقع الشركة",c:"Sama Talent Group",r:"Mechanical Designer (Remote)",ar:"مصمم ميكانيكا ريموت مع فريق بريطاني، دوام كامل",cl:"نموذج بالسيرة",u:"https://samatalent.com/job/mechanical-designer-remote/",s:"pending",t:"me"},
