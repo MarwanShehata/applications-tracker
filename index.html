@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متتبع طلبات التوظيف</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #0f172a; color: #e2e8f0; padding: 16px; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .sub { color: #94a3b8; font-size: .85rem; margin-bottom: 16px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .stat { background: #1e293b; border-radius: 10px; padding: 10px 16px; min-width: 100px; text-align: center; }
+  .stat .n { font-size: 1.4rem; font-weight: 700; }
+  .stat .l { font-size: .75rem; color: #94a3b8; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filters input, .filters select { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
+  .filters input { flex: 1; min-width: 160px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid #1e293b; vertical-align: top; }
+  th { color: #94a3b8; font-size: .78rem; position: sticky; top: 0; background: #0f172a; }
+  tr:hover td { background: #16203a; }
+  .wrap { overflow-x: auto; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; }
+  .tag.fe { background: #1d4ed8; color: #dbeafe; }
+  .tag.me { background: #b45309; color: #fef3c7; }
+  a { color: #60a5fa; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  select.status { border-radius: 999px; padding: 3px 8px; font-size: .75rem; border: none; cursor: pointer; }
+  select.status.pending { background: #334155; color: #e2e8f0; }
+  select.status.interview { background: #7c3aed; color: #ede9fe; }
+  select.status.accepted { background: #15803d; color: #dcfce7; }
+  select.status.rejected { background: #b91c1c; color: #fee2e2; }
+  .note { margin-top: 14px; color: #94a3b8; font-size: .78rem; line-height: 1.6; }
+  @media (max-width: 720px) { .hide-m { display: none; } }
+</style>
+</head>
+<body>
+<h1>متتبع طلبات التوظيف</h1>
+<div class="sub">آخر تحديث للبيانات: 8 ديسمبر 2026. الحالة بتتحفظ على جهازك لما تغيرها.</div>
+<div class="stats" id="stats"></div>
+<div class="filters">
+  <input type="text" id="q" placeholder="ابحث بالشركة أو الوظيفة أو الوصف...">
+  <select id="track">
+    <option value="">المسار: الكل</option>
+    <option value="fe">فرونت إند</option>
+    <option value="me">ميكانيكا</option>
+  </select>
+  <select id="plat"><option value="">المنصة: الكل</option></select>
+  <select id="st">
+    <option value="">الحالة: الكل</option>
+    <option value="pending">معلق</option>
+    <option value="interview">مقابلة</option>
+    <option value="accepted">مقبول</option>
+    <option value="rejected">مرفوض</option>
+  </select>
+</div>
+<div class="wrap">
+<table>
+  <thead><tr>
+    <th>التاريخ</th><th>المنصة</th><th>الشركة</th><th>الوظيفة</th>
+    <th class="hide-m">الوصف</th><th class="hide-m">الكفر ليتر</th><th>الرابط</th><th>المسار</th><th>الحالة</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</div>
+<div class="note">
+  ملحوظة: طلبات hh.ru يوم 4 ديسمبر والأقدم موجودة بالأسماء المسجلة عندنا؛ القائمة الكاملة بحالتها الرسمية في
+  <a href="https://spb.hh.ru/applicant/negotiations">صفحة الردود على hh.ru</a> (محتاجة تسجيل دخول).
+  روابط Avito بتفتح لو انت مسجل دخولك في Avito.
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  var LABELS = {pending:"معلق", interview:"مقابلة", accepted:"مقبول", rejected:"مرفوض"};
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("trackerStatus") || "{}"); } catch(e) {}
+  APPS.forEach(function(a, i){ if (saved[i]) a.s = saved[i]; });
+
+  var platSel = document.getElementById("plat");
+  Object.keys(APPS.reduce(function(m,a){ m[a.p]=1; return m; }, {})).sort().forEach(function(p){
+    var o = document.createElement("option"); o.value = p; o.textContent = p; platSel.appendChild(o);
+  });
+
+  function stats(){
+    var c = {total: APPS.length, pending:0, interview:0, accepted:0, rejected:0};
+    APPS.forEach(function(a){ c[a.s]++; });
+    document.getElementById("stats").innerHTML =
+      [["المجموع",c.total],["معلق",c.pending],["مقابلة",c.interview],["مقبول",c.accepted],["مرفوض",c.rejected]]
+      .map(function(x){ return '<div class="stat"><div class="n">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>'; }).join("");
+  }
+
+  function render(){
+    var q = document.getElementById("q").value.trim();
+    var tr = document.getElementById("track").value;
+    var pl = platSel.value;
+    var st = document.getElementById("st").value;
+    var html = "";
+    APPS.forEach(function(a, i){
+      if (tr && a.t !== tr) return;
+      if (pl && a.p !== pl) return;
+      if (st && a.s !== st) return;
+      if (q && (a.c+" "+a.r+" "+a.ar+" "+a.p).indexOf(q) === -1) return;
+      html += "<tr>" +
+        "<td>"+a.d+"</td>" +
+        "<td>"+a.p+"</td>" +
+        "<td>"+a.c+"</td>" +
+        "<td>"+a.r+"</td>" +
+        '<td class="hide-m">'+a.ar+"</td>" +
+        '<td class="hide-m">'+a.cl+"</td>" +
+        '<td><a href="'+a.u+'" target="_blank" rel="noopener">فتح</a></td>' +
+        '<td><span class="tag '+a.t+'">'+(a.t==="fe"?"فرونت إند":"ميكانيكا")+"</span></td>" +
+        '<td><select class="status '+a.s+'" data-i="'+i+'">' +
+          ["pending","interview","accepted","rejected"].map(function(s){
+            return '<option value="'+s+'"'+(s===a.s?" selected":"")+">"+LABELS[s]+"</option>";
+          }).join("") +
+        "</select></td>" +
+      "</tr>";
+    });
+    document.getElementById("rows").innerHTML = html;
+  }
+
+  document.getElementById("rows").addEventListener("change", function(e){
+    var sel = e.target;
+    if (!sel.dataset || sel.dataset.i === undefined) return;
+    var i = +sel.dataset.i;
+    APPS[i].s = sel.value;
+    sel.className = "status " + sel.value;
+    saved[i] = sel.value;
+    try { localStorage.setItem("trackerStatus", JSON.stringify(saved)); } catch(e2) {}
+    stats();
+  });
+
+  ["q","track","plat","st"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", render);
+  });
+
+  stats();
+  render();
+})();
+</script>
+</body>
+</html>
