@@ -22,7 +22,7 @@ window.APPS = [
   {d:"7 ديسمبر",p:"إيميل",c:"IEES (الشروق)",r:"Mechanical Design Engineer",ar:"مهندس تصميم ميكانيكا. اتبعت إيميل بالسيرة مع طلب ريموت",cl:"إيميل إنجليزي بالسيرة + طلب ريموت",u:"https://wazaf.net/job-ads-4065645/",s:"pending",t:"me"},
 
   // ===== Habr Career =====
-  {d:"7 ديسمبر",p:"Habr Career",c:"VPORU",r:"Стажер Frontend (React)",ar:"تدريب فرونت إند React، 40-55 ألف روبل، ريموت من روسيا",cl:"بدون كفر ليتر (السيرة + الهاتف الروسي وتيليجرام)",u:"https://career.habr.com/vacancies/1000170971",s:"pending",t:"fe"},
+  {d:"7 ديسمبر",p:"Habr Career",c:"VPORU",r:"Стажер Frontend (React)",ar:"تدريب فرونت إند React، 40-55 ألف روبل، ريموت من روسيا",cl:"بدون كفر ليتر (السيرة وبيانات التواصل)",u:"https://career.habr.com/vacancies/1000170971",s:"pending",t:"fe"},
 
   // ===== SuperJob =====
   {d:"7 ديسمبر",p:"SuperJob",c:"Норматив",r:"Инженер-конструктор",ar:"مهندس تصميم معدات ناقلات (كونفير)، من 120 ألف روبل، موسكوفسكيي فوروتا. قريب جدا من شغلك في Royal Cement",cl:"بدون كفر ليتر (الموقع بيبعت السيرة بس)",u:"https://spb.superjob.ru/vakansii/inzhener-konstruktor-45288898.html",s:"pending",t:"me"},
@@ -101,7 +101,7 @@ window.APPS = [
   {d:"قبل 4 ديسمبر",p:"hh.ru",c:"РСТ-Инвент",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
   {d:"قبل 4 ديسمبر",p:"hh.ru",c:"Ятэк Рус",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
   {d:"قبل 4 ديسمبر",p:"hh.ru",c:"Арнест",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
-  {d:"8 ديسمبر",p:"EgyTalent",c:"Confidential - US Self-Storage",r:"Remote Operations Manager",ar:"دعم عملاء/عمليات عن بعد لشركة تخزين أمريكية بتوقيت أمريكا",cl:"إجاباته بنفسه على 3 أسئلة (محفظة الأعمال، كود البوابة، Next.js)",u:"https://egytalent.com/job/remote-operations-manager-us-self-storage-company/",s:"pending",t:"me"},
+  {d:"8 ديسمبر",p:"EgyTalent",c:"Confidential - US Self-Storage",r:"Remote Operations Manager",ar:"دعم عملاء/عمليات عن بعد لشركة تخزين أمريكية بتوقيت أمريكا",cl:"إجابات أسئلة (بنفسه)",u:"https://egytalent.com/job/remote-operations-manager-us-self-storage-company/",s:"pending",t:"me"},
   {d:"8 ديسمبر",p:"hh.ru",c:"ООО ЭКЦ Графо-Логос",r:"Инженер-конструктор-механик",ar:"مهندس تصميم ميكانيكي، عن بعد، دوام جزئي، 8 شهور، من 100 ألف روبل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/140212630",s:"pending",t:"me"},
   {d:"8 ديسمبر",p:"hh.ru",c:"ООО Опыт",r:"Инженер-конструктор (оборудование для АЭС)",ar:"مهندس تصميم معدات محطات نووية، عن بعد، من 160 ألف روبل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/140229986",s:"pending",t:"me"},
   {d:"8 ديسمبر",p:"hh.ru",c:"САМОЛЕТ КОНСАЛТИНГ",r:"Инженер-разработчик промышленных уплотнительных систем",ar:"مهندس تطوير أنظمة منع التسرب الصناعية، عن بعد، 180-250 ألف روبل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/139663475",s:"pending",t:"me"},
