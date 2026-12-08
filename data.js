@@ -108,5 +108,6 @@ window.APPS = [
   {d:"8 ديسمبر",p:"hh.ru",c:"АПС Групп",r:"Инженер-конструктор",ar:"مهندس تصميم، عن بعد، 100-120 ألف روبل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/137698962",s:"pending",t:"me"},
   {d:"8 ديسمبر",p:"Finder.Work",c:"Латунная мастерская",r:"Конструктор мебели по заказам",ar:"مصمم أثاث بالقطعة عن بعد من موسكو",cl:"كفر ليتر معتمد",u:"https://finder.work/vacancies/38630695",s:"pending",t:"me"},
   {d:"8 ديسمبر",p:"Finder.Work",c:"Сумки Верона",r:"AI-разработчик внутренних сервисов",ar:"مطور بأدوات AI لخدمات داخلية عن بعد",cl:"كفر ليتر معتمد",u:"https://finder.work/vacancies/38674705",s:"pending",t:"fe"},
-  {d:"8 ديسمبر",p:"Finder.Work",c:"Aston",r:"Дата инженер (ученик)",ar:"تدريب مدفوع كمهندس بيانات من غير خبرة",cl:"كفر ليتر معتمد",u:"https://finder.work/vacancies/38656629",s:"pending",t:"fe"}
+  {d:"8 ديسمبر",p:"Finder.Work",c:"Aston",r:"Дата инженер (ученик)",ar:"تدريب مدفوع كمهندس بيانات من غير خبرة",cl:"كفر ليتر معتمد",u:"https://finder.work/vacancies/38656629",s:"pending",t:"fe"},
+  {d:"8 ديسمبر",p:"Cloud.ru",c:"Cloud.ru",r:"Frontend разработчик (remote RF)",ar:"فرونت إند ديفيلوبر ريموت من روسيا، خبرة سنتين+",cl:"كفر ليتر معتمد",u:"https://cloud.ru/career/vacancies/2829875",s:"pending",t:"fe"}
 ];
