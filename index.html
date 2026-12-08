@@ -24,6 +24,7 @@
   .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; }
   .tag.fe { background: #1d4ed8; color: #dbeafe; }
   .tag.me { background: #b45309; color: #fef3c7; }
+  .tag.ot { background: #4b5563; color: #e5e7eb; }
   a { color: #60a5fa; text-decoration: none; }
   a:hover { text-decoration: underline; }
   select.status { border-radius: 999px; padding: 3px 8px; font-size: .75rem; border: none; cursor: pointer; }
@@ -45,6 +46,7 @@
     <option value="">المسار: الكل</option>
     <option value="fe">فرونت إند</option>
     <option value="me">ميكانيكا</option>
+    <option value="ot">أخرى</option>
   </select>
   <select id="plat"><option value="">المنصة: الكل</option></select>
   <select id="st">
@@ -109,7 +111,7 @@
         '<td class="hide-m">'+a.ar+"</td>" +
         '<td class="hide-m">'+a.cl+"</td>" +
         '<td><a href="'+a.u+'" target="_blank" rel="noopener">فتح</a></td>' +
-        '<td><span class="tag '+a.t+'">'+(a.t==="fe"?"فرونت إند":"ميكانيكا")+"</span></td>" +
+        '<td><span class="tag '+a.t+'">'+(a.t==="fe"?"فرونت إند":a.t==="me"?"ميكانيكا":"أخرى")+"</span></td>" +
         '<td><select class="status '+a.s+'" data-i="'+i+'">' +
           ["pending","interview","accepted","rejected"].map(function(s){
             return '<option value="'+s+'"'+(s===a.s?" selected":"")+">"+LABELS[s]+"</option>";
