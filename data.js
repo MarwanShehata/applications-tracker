@@ -114,5 +114,5 @@ window.APPS = [
   {d:"8 ديسمبر",p:"Greenhouse",c:"Amplemarket",r:"Frontend Software Engineer (remote EMEA/LATAM)",ar:"فرونت إند إنجنير ريموت لشركة ناشئة، React",cl:"سيرة + إجابات نموذج",u:"https://job-boards.greenhouse.io/amplemarket/jobs/4488062101",s:"pending",t:"fe"},
   {d:"9 ديسمبر",p:"إيميل",c:"Masar Tec / Masar Engineering Services (مصر)",r:"Mechanical Design Engineer (مضاربة، بدون إعلان)",ar:"تصنيع قطع غيار دقيقة وreverse engineering، القاهرة",cl:"إيميل بالسيرة",u:"https://masartec.com/",s:"pending",t:"me"},
   {d:"9 ديسمبر",p:"إيميل",c:"Masar Engineering Industries (مصر)",r:"Solidworks Design Engineer",ar:"تصميم sheet metal بـ SolidWorks، برج العرب اسكندرية",cl:"إيميل بالسيرة",u:"https://masar-eg.com/career",s:"pending",t:"me"},
-  {d:"9 ديسمبر",p:"موقع الشركة",c:"Justlife",r:"Operations Executive - Remote (KSA team)",ar:"عمليات وتوريد لفريق السعودية، ريموت",cl:"كفر ليتر معتمد",u:"https://career.justlife.com/apply/aB1uU90UlI/Operations-Executive-Remote",s:"pending",t:"me"}
+  {d:"9 ديسمبر",p:"موقع الشركة",c:"Justlife",r:"Operations Executive - Remote (KSA team)",ar:"عمليات وتوريد لفريق السعودية، ريموت",cl:"كفر ليتر معتمد",u:"https://career.justlife.com/apply/aB1uU90UlI/Operations-Executive-Remote",s:"pending",t:"ot"}
 ];
