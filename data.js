@@ -109,7 +109,7 @@ window.APPS = [
   {d:"8 ديسمبر",p:"Finder.Work",c:"Латунная мастерская",r:"Конструктор мебели по заказам",ar:"مصمم أثاث بالقطعة عن بعد من موسكو",cl:"كفر ليتر معتمد",u:"https://finder.work/vacancies/38630695",s:"pending",t:"me"},
   {d:"8 ديسمبر",p:"Finder.Work",c:"Сумки Верона",r:"AI-разработчик внутренних сервисов",ar:"مطور بأدوات AI لخدمات داخلية عن بعد",cl:"كفر ليتر معتمد",u:"https://finder.work/vacancies/38674705",s:"pending",t:"fe"},
   {d:"8 ديسمبر",p:"Finder.Work",c:"Aston",r:"Дата инженер (ученик)",ar:"تدريب مدفوع كمهندس بيانات من غير خبرة",cl:"كفر ليتر معتمد",u:"https://finder.work/vacancies/38656629",s:"pending",t:"fe"},
-  {d:"8 ديسمبر",p:"Cloud.ru",c:"Cloud.ru",r:"Frontend разработчик (remote RF)",ar:"فرونت إند ديفيلوبر ريموت من روسيا، خبرة سنتين+",cl:"كفر ليتر معتمد",u:"https://cloud.ru/career/vacancies/2829875",s:"pending",t:"fe"},
+  {d:"8 ديسمبر",p:"Cloud.ru",c:"Cloud.ru",r:"Frontend разработчик (remote RF)",ar:"فرونت إند ديفيلوبر ريموت من روسيا، خبرة سنتين+",cl:"بالسيرة فقط",u:"https://cloud.ru/career/vacancies/2829875",s:"pending",t:"fe"},
   {d:"8 ديسمبر",p:"alion.io",c:"Teriak Group (مصر)",r:"Mechanical Design Engineer (Automotive Parts)",ar:"مهندس تصميم ميكانيكي، قطع غيار سيارات، إيميل مع السيرة",cl:"إيميل بالسيرة",u:"https://alion.io/job/teriak-group-mechanical-design-engineer-automotive-parts-manufacturing",s:"pending",t:"me"},
-  {d:"8 ديسمبر",p:"Greenhouse",c:"Amplemarket",r:"Frontend Software Engineer (remote EMEA/LATAM)",ar:"فرونت إند إنجنير ريموت لشركة ناشئة، React",cl:"كفر ليتر معتمد",u:"https://job-boards.greenhouse.io/amplemarket/jobs/4488062101",s:"pending",t:"fe"}
+  {d:"8 ديسمبر",p:"Greenhouse",c:"Amplemarket",r:"Frontend Software Engineer (remote EMEA/LATAM)",ar:"فرونت إند إنجنير ريموت لشركة ناشئة، React",cl:"سيرة + إجابات نموذج",u:"https://job-boards.greenhouse.io/amplemarket/jobs/4488062101",s:"pending",t:"fe"}
 ];
