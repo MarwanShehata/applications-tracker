@@ -101,5 +101,9 @@ window.APPS = [
   {d:"قبل 4 ديسمبر",p:"hh.ru",c:"РСТ-Инвент",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
   {d:"قبل 4 ديسمبر",p:"hh.ru",c:"Ятэк Рус",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
   {d:"قبل 4 ديسمبر",p:"hh.ru",c:"Арнест",r:"Инженер-конструктор",ar:"مهندس تصميم",cl:"بدون كفر ليتر",u:"https://spb.hh.ru/applicant/negotiations",s:"pending",t:"me"},
-  {d:"8 ديسمبر",p:"EgyTalent",c:"Confidential - US Self-Storage",r:"Remote Operations Manager",ar:"دعم عملاء/عمليات عن بعد لشركة تخزين أمريكية بتوقيت أمريكا",cl:"إجاباته بنفسه على 3 أسئلة (محفظة الأعمال، كود البوابة، Next.js)",u:"https://egytalent.com/job/remote-operations-manager-us-self-storage-company/",s:"pending",t:"me"}
+  {d:"8 ديسمبر",p:"EgyTalent",c:"Confidential - US Self-Storage",r:"Remote Operations Manager",ar:"دعم عملاء/عمليات عن بعد لشركة تخزين أمريكية بتوقيت أمريكا",cl:"إجاباته بنفسه على 3 أسئلة (محفظة الأعمال، كود البوابة، Next.js)",u:"https://egytalent.com/job/remote-operations-manager-us-self-storage-company/",s:"pending",t:"me"},
+  {d:"8 ديسمبر",p:"hh.ru",c:"ООО ЭКЦ Графо-Логос",r:"Инженер-конструктор-механик",ar:"مهندس تصميم ميكانيكي، عن بعد، دوام جزئي، 8 شهور، من 100 ألف روبل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/140212630",s:"pending",t:"me"},
+  {d:"8 ديسمبر",p:"hh.ru",c:"ООО Опыт",r:"Инженер-конструктор (оборудование для АЭС)",ar:"مهندس تصميم معدات محطات نووية، عن بعد، من 160 ألف روبل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/140229986",s:"pending",t:"me"},
+  {d:"8 ديسمبر",p:"hh.ru",c:"САМОЛЕТ КОНСАЛТИНГ",r:"Инженер-разработчик промышленных уплотнительных систем",ar:"مهندس تطوير أنظمة منع التسرب الصناعية، عن بعد، 180-250 ألف روبل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/139663475",s:"pending",t:"me"},
+  {d:"8 ديسمبر",p:"hh.ru",c:"АПС Групп",r:"Инженер-конструктор",ar:"مهندس تصميم، عن بعد، 100-120 ألف روبل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/137698962",s:"pending",t:"me"}
 ];
