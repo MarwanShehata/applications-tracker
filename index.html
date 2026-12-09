@@ -32,6 +32,7 @@
   select.status.interview { background: #7c3aed; color: #ede9fe; }
   select.status.accepted { background: #15803d; color: #dcfce7; }
   select.status.rejected { background: #b91c1c; color: #fee2e2; }
+  select.status.replied { background: #0369a1; color: #e0f2fe; }
   .note { margin-top: 14px; color: #94a3b8; font-size: .78rem; line-height: 1.6; }
   @media (max-width: 720px) { .hide-m { display: none; } }
 </style>
@@ -54,6 +55,7 @@
     <option value="pending">معلق</option>
     <option value="interview">مقابلة</option>
     <option value="accepted">مقبول</option>
+    <option value="replied">رد</option>
     <option value="rejected">مرفوض</option>
   </select>
 </div>
@@ -74,7 +76,7 @@
 <script src="data.js"></script>
 <script>
 (function(){
-  var LABELS = {pending:"معلق", interview:"مقابلة", accepted:"مقبول", rejected:"مرفوض"};
+  var LABELS = {pending:"معلق", replied:"رد", interview:"مقابلة", accepted:"مقبول", rejected:"مرفوض"};
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem("trackerStatus") || "{}"); } catch(e) {}
   APPS.forEach(function(a, i){ if (saved[i]) a.s = saved[i]; });
@@ -85,10 +87,10 @@
   });
 
   function stats(){
-    var c = {total: APPS.length, pending:0, interview:0, accepted:0, rejected:0};
+    var c = {total: APPS.length, pending:0, replied:0, interview:0, accepted:0, rejected:0};
     APPS.forEach(function(a){ c[a.s]++; });
     document.getElementById("stats").innerHTML =
-      [["المجموع",c.total],["معلق",c.pending],["مقابلة",c.interview],["مقبول",c.accepted],["مرفوض",c.rejected]]
+      [["المجموع",c.total],["معلق",c.pending],["رد",c.replied],["مقابلة",c.interview],["مقبول",c.accepted],["مرفوض",c.rejected]]
       .map(function(x){ return '<div class="stat"><div class="n">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>'; }).join("");
   }
 
@@ -113,7 +115,7 @@
         '<td><a href="'+a.u+'" target="_blank" rel="noopener">فتح</a></td>' +
         '<td><span class="tag '+a.t+'">'+(a.t==="fe"?"فرونت إند":a.t==="me"?"ميكانيكا":"أخرى")+"</span></td>" +
         '<td><select class="status '+a.s+'" data-i="'+i+'">' +
-          ["pending","interview","accepted","rejected"].map(function(s){
+          ["pending","replied","interview","accepted","rejected"].map(function(s){
             return '<option value="'+s+'"'+(s===a.s?" selected":"")+">"+LABELS[s]+"</option>";
           }).join("") +
         "</select></td>" +
