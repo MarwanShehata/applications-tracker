@@ -34,12 +34,34 @@
   select.status.rejected { background: #b91c1c; color: #fee2e2; }
   select.status.replied { background: #0369a1; color: #e0f2fe; }
   .note { margin-top: 14px; color: #94a3b8; font-size: .78rem; line-height: 1.6; }
+  .todo { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+  .todo h2 { font-size: 1rem; margin-bottom: 10px; color: #f1f5f9; }
+  .todo ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .todo li label { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; line-height: 1.65; color: #cbd5e1; cursor: pointer; }
+  .todo li input[type=checkbox] { margin-top: 4px; flex: 0 0 auto; accent-color: #15803d; cursor: pointer; }
+  .todo li input:checked + span { text-decoration: line-through; opacity: .5; }
   @media (max-width: 720px) { .hide-m { display: none; } }
 </style>
 </head>
 <body>
 <h1>متتبع طلبات التوظيف</h1>
-<div class="sub">آخر تحديث للبيانات: 9 ديسمبر 2026. الحالة بتتحفظ على جهازك لما تغيرها.</div>
+<div class="sub">آخر تحديث للبيانات: 10 ديسمبر 2026. الحالة بتتحفظ على جهازك لما تغيرها.</div>
+<div class="todo">
+  <h2>مهام يوم 10 ديسمبر</h2>
+  <ul id="todo">
+    <li><label><input type="checkbox" data-n="1"><span><b>Mercor:</b> مقابلة Domain Expert (12 دقيقة، كاميرا ومايك) هي البوابة. لو عدّت، خمس وظائف ميكانيكا بضغطة واحدة، 60-140 دولار/ساعة. Stripe كمان محتاج حساب بنكي باسمك. طلب Frontend Engineer Talent Network اتبعت النهاردة.</span></label></li>
+    <li><label><input type="checkbox" data-n="2"><span><b>micro1:</b> أربع مقابلات AI تنتهي الجمعة 11 ديسمبر الساعة 16:57-17:02 بتوقيت موسكو. اللينكات اتبعتت على واتساب.</span></label></li>
+    <li><label><input type="checkbox" data-n="3"><span><b>CashFactories:</b> التاسك اتسلّم النهاردة من خلال فورم جوجل (ريبو github.com/MarwanShehata/dayboard + لينك Vercel).</span></label></li>
+    <li><label><input type="checkbox" data-n="4"><span><b>Rev:</b> الحساب اتعمل، وطلب مترجم السبتايتلز متكمّل بس لسه مش مترسل. محتاج فيديوهين 1-2 دقيقة: إنجليزي عن فيلم، وعربي عن بلدك.</span></label></li>
+    <li><label><input type="checkbox" data-n="5"><span><b>TranscribeMe:</b> البروفايل عند خطوة 3، محتاج صورة ID، وعنوان PayPal، وتليفون، والجنس.</span></label></li>
+    <li><label><input type="checkbox" data-n="6"><span><b>Clickworker:</b> عندك حساب قديم بشغل UHRs عربي؛ لينك تغيير الباسوورد بيموت في ثواني بسبب Outlook Safe Links، فغيّره من موبايلك أو كلّم الدعم.</span></label></li>
+    <li><label><input type="checkbox" data-n="7"><span><b>Handshake:</b> الحساب اتعمل؛ جزء Handshake AI المدفوع بيرفض IP البروكسي، فجرّبه من موبايلك.</span></label></li>
+    <li><label><input type="checkbox" data-n="8"><span><b>تقديمات فرونت إند النهاردة:</b> Idea Platform (Habr)، LumiMeds (Greenhouse)، Metabase (Lever) - الثلاثة اتبعتوا.</span></label></li>
+    <li><label><input type="checkbox" data-n="9"><span><b>لينك مقابلة Mercor:</b> https://work.mercor.com/home?tab=assessments - اسمه Domain Expert Interview CORE، 12 دقيقة، كاميرا ومايك، Chrome بس، إنجليزي، ووشك كامل. فيه مقابلة تدريب مجانية ومش بتتحسب. عندك لحد 3 محاولات بس آخر واحدة هي اللي بتتحسب، والمحاولة الجديدة بترجّع تقدمك في الطلبات.</span></label></li>
+    <li><label><input type="checkbox" data-n="10"><span><b>تحويلات Mercor:</b> حساب Stripe موجود بس مفيهوش حاجة مربوطة. من Earnings ثم Connect محتاج الـ ID، وحساب بنكي باسمك، وW-8BEN. أول تحويل بيتحجز 7 أيام.</span></label></li>
+    <li><label><input type="checkbox" data-n="11"><span><b>راجع سيرتك:</b> Handshake رفع الملف زي ما هو. مكتوب فيها Saint Petersburg, Russia فوق (القاعدة عندك: القاهرة للمنصات غير الروسية)، وEuclid مكتوب Nov 2023 - Present بينما LinkedIn بيقول Dec 2025.</span></label></li>
+  </ul>
+</div>
 <div class="stats" id="stats"></div>
 <div class="filters">
   <input type="text" id="q" placeholder="ابحث بالشركة أو الوظيفة أو الوصف...">
@@ -141,6 +163,20 @@
 
   stats();
   render();
+})();
+</script>
+<script>
+(function(){
+  var boxes = document.querySelectorAll("#todo input[type=checkbox]");
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("trackerNotes") || "{}"); } catch(e) {}
+  boxes.forEach(function(b){ if (saved[b.dataset.n]) b.checked = true; });
+  document.getElementById("todo").addEventListener("change", function(e){
+    var b = e.target;
+    if (b.type !== "checkbox") return;
+    saved[b.dataset.n] = b.checked;
+    try { localStorage.setItem("trackerNotes", JSON.stringify(saved)); } catch(e2) {}
+  });
 })();
 </script>
 </body>
