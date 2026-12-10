@@ -1,4 +1,4 @@
-// بيانات الطلبات - آخر تحديث 9 ديسمبر 2026
+// بيانات الطلبات - آخر تحديث 10 ديسمبر 2026
 // s: pending | interview | rejected | accepted
 // t: fe (فرونت إند) | me (ميكانيكا)
 window.APPS = [
@@ -120,5 +120,8 @@ window.APPS = [
   {d:"9 ديسمبر",p:"micro1",c:"micro1",r:"Optomechanical Design Engineer - Precision CNC Parts (Remote)",ar:"مهندس تصميم بصري-ميكانيكي لقطع CNC دقيقة، ريموت، 90-155 دولار في الساعة",cl:"نموذج (بدون كفر ليتر)",u:"https://jobs.micro1.ai/post/0e974b30-6b11-4670-b70d-b18075b08793",s:"pending",t:"me"},
   {d:"9 ديسمبر",p:"micro1",c:"micro1",r:"Mechanical Design Engineer - Semiconductor & Vacuum Hardware (Remote)",ar:"مهندس تصميم ميكانيكي لمعدات أشباه الموصلات والفراغ، ريموت، 90-155 دولار في الساعة",cl:"نموذج (بدون كفر ليتر)",u:"https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909",s:"pending",t:"me"},
   {d:"9 ديسمبر",p:"micro1",c:"micro1",r:"Mechanical Design Engineer - Aerospace CNC Parts (Remote)",ar:"مهندس تصميم ميكانيكي لقطع CNC للطيران، ريموت، 90-155 دولار في الساعة",cl:"نموذج (بدون كفر ليتر)",u:"https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca",s:"pending",t:"me"},
-  {d:"9 ديسمبر",p:"hh.ru",c:"Ozon Tech",r:"Инженер-конструктор АСУ ТП (конвейеры)",ar:"مهندس تصميم وأتمتة أنظمة النقل بالسيور، عن بعد، دوام كامل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/140317701",s:"pending",t:"me"}
+  {d:"9 ديسمبر",p:"hh.ru",c:"Ozon Tech",r:"Инженер-конструктор АСУ ТП (конвейеры)",ar:"مهندس تصميم وأتمتة أنظمة النقل بالسيور، عن بعد، دوام كامل",cl:"كفر ليتر روسي معتمد (ميكانيكا)",u:"https://hh.ru/vacancy/140317701",s:"pending",t:"me"},
+  {d:"10 ديسمبر",p:"Habr Career",c:"Idea Platform",r:"Frontend-разработчик",ar:"وظيفة فرونت إند في شركة Idea Platform، ريموت",cl:"بدون كفر ليتر (السيرة)",u:"https://ideaplatform.ru/jobs/frontend.html",s:"pending",t:"fe"},
+  {d:"10 ديسمبر",p:"Greenhouse",c:"LumiMeds",r:"Frontend Engineer (Next.js & React, AI-Native) - Remote",ar:"فرونت إند بـ Next.js وReact ريموت لشركة رعاية صحية، مشروع AI",cl:"نموذج التقديم",u:"https://job-boards.greenhouse.io/lumimeds/jobs/4355882009",s:"pending",t:"fe"},
+  {d:"10 ديسمبر",p:"Lever",c:"Metabase",r:"Software Engineer (Frontend)",ar:"مهندس فرونت إند في Metabase، أداة تحليلات مفتوحة المصدر، ريموت عالمي",cl:"نموذج التقديم",u:"https://jobs.lever.co/metabase/8f02d3fa-edf4-4433-a6d1-4f9e517ac8f9",s:"pending",t:"fe"}
 ];
