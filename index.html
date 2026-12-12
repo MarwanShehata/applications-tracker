@@ -41,7 +41,7 @@
   .todo li label { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; line-height: 1.65; color: #cbd5e1; cursor: pointer; }
   .todo li input[type=checkbox] { margin-top: 4px; flex: 0 0 auto; accent-color: #15803d; cursor: pointer; }
   .todo li input:checked + span { text-decoration: line-through; opacity: .5; }
-  @media (max-width: 720px) { .hide-m { display: none; } body { padding: 10px; } h1 { font-size: 1.25rem; } }
+  @media (max-width: 720px) { .hide-m, .hide-s { display: none; } body { padding: 10px; } h1 { font-size: 1.25rem; } table { font-size: .82rem; } th, td { padding: 7px 6px; } }
 </style>
 </head>
 <body>
@@ -87,9 +87,9 @@
   <table>
     <thead>
       <tr>
-        <th>Date</th><th>Platform</th><th>Company</th><th>Role</th>
+        <th>Date</th><th class="hide-s">Platform</th><th>Company</th><th>Role</th>
         <th class="hide-m">Description</th><th class="hide-m">Cover letter</th>
-        <th>Link</th><th>Track</th><th>Status</th>
+        <th>Link</th><th class="hide-s">Track</th><th>Status</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
@@ -135,13 +135,13 @@
       if (q && (a.c+" "+a.r+" "+a.ar+" "+a.p+" "+a.d).toLowerCase().indexOf(q) === -1) return;
       html += "<tr>" +
         "<td>"+a.d+"</td>" +
-        "<td>"+a.p+"</td>" +
+        '<td class="hide-s">'+a.p+"</td>" +
         "<td>"+a.c+"</td>" +
         "<td>"+a.r+"</td>" +
         '<td class="hide-m">'+a.ar+"</td>" +
         '<td class="hide-m">'+a.cl+"</td>" +
         '<td><a href="'+a.u+'" target="_blank" rel="noopener">Open</a></td>' +
-        '<td><span class="tag '+a.t+'">'+(TRACKS[a.t]||a.t)+"</span></td>" +
+        '<td class="hide-s"><span class="tag '+a.t+'">'+(TRACKS[a.t]||a.t)+"</span></td>" +
         '<td><select class="status '+a.s+'" data-i="'+i+'">' +
           ["pending","replied","comp","interview","accepted","rejected"].map(function(s){
             return '<option value="'+s+'"'+(s===a.s?" selected":"")+">"+(LABELS[s]||s)+"</option>";
