@@ -89,7 +89,7 @@
       <tr>
         <th>Date</th><th class="hide-s">Platform</th><th>Company</th><th>Role</th>
         <th class="hide-m">Description</th><th class="hide-m">Cover letter</th>
-        <th>Link</th><th class="hide-s">Track</th><th>Status</th>
+        <th class="hide-s">Link</th><th class="hide-s">Track</th><th>Status</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
@@ -137,10 +137,10 @@
         "<td>"+a.d+"</td>" +
         '<td class="hide-s">'+a.p+"</td>" +
         "<td>"+a.c+"</td>" +
-        "<td>"+a.r+"</td>" +
+        '<td><a href="'+a.u+'" target="_blank" rel="noopener">'+a.r+"</a></td>" +
         '<td class="hide-m">'+a.ar+"</td>" +
         '<td class="hide-m">'+a.cl+"</td>" +
-        '<td><a href="'+a.u+'" target="_blank" rel="noopener">Open</a></td>' +
+        '<td class="hide-s"><a href="'+a.u+'" target="_blank" rel="noopener">Open</a></td>' +
         '<td class="hide-s"><span class="tag '+a.t+'">'+(TRACKS[a.t]||a.t)+"</span></td>" +
         '<td><select class="status '+a.s+'" data-i="'+i+'">' +
           ["pending","replied","comp","interview","accepted","rejected"].map(function(s){
