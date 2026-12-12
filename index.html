@@ -51,7 +51,7 @@
 <div class="todo">
   <h2>Open items as of 12 December</h2>
   <ul id="todo">
-    <li><label><input type="checkbox" data-n="1"><span><b>Micro1 Frontend / UI Engineer:</b> applied 12 December. The AI interview has to be finished before 13 December 22:59. Link: REMOVED</span></label></li>
+    <li><label><input type="checkbox" data-n="1"><span><b>Micro1 Frontend / UI Engineer:</b> applied 12 December. The AI interview has to be finished before 13 December 22:59. <a href="REMOVED" target="_blank" rel="noopener">Open the interview</a></span></label></li>
     <li><label><input type="checkbox" data-n="2"><span><b>Four older Micro1 CNC interviews:</b> expired 11 December. Support says reopening a link extends it 48 hours, but only if the role is still open, and his own attempt hit a CloudFront block from his network. Waiting on support to confirm the roles are open and send fresh links.</span></label></li>
     <li><label><input type="checkbox" data-n="3"><span><b>ДЕМЕР:</b> replied 11 December 14:19 with a test task. Waiting on him to do it.</span></label></li>
     <li><label><input type="checkbox" data-n="4"><span><b>CashFactories:</b> under review since their 13:52 acknowledgment on 11 December, after he accepted the competition terms. Waiting on their manager.</span></label></li>
@@ -172,6 +172,7 @@
   var boxes = document.querySelectorAll("#todo input[type=checkbox]");
   var state = {};
   try { state = JSON.parse(localStorage.getItem("trackerNotes") || "{}"); } catch(e) {}
+  document.querySelectorAll("#todo a").forEach(function(a){ a.addEventListener("click", function(e){ e.stopPropagation(); }); });
   boxes.forEach(function(b){
     var n = b.getAttribute("data-n");
     if (state[n]) b.checked = true;
