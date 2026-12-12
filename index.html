@@ -34,6 +34,7 @@
   select.status.rejected { background: #b91c1c; color: #fee2e2; }
   select.status.replied { background: #0369a1; color: #e0f2fe; }
   select.status.comp { background: #a16207; color: #fef9c3; }
+  .dt { display: none; }
   .note { margin-top: 14px; color: #94a3b8; font-size: .78rem; line-height: 1.6; }
   .todo { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
   .todo h2 { font-size: 1rem; margin-bottom: 10px; color: #f1f5f9; }
@@ -41,7 +42,7 @@
   .todo li label { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; line-height: 1.65; color: #cbd5e1; cursor: pointer; }
   .todo li input[type=checkbox] { margin-top: 4px; flex: 0 0 auto; accent-color: #15803d; cursor: pointer; }
   .todo li input:checked + span { text-decoration: line-through; opacity: .5; }
-  @media (max-width: 720px) { .hide-m, .hide-s { display: none; } body { padding: 10px; } h1 { font-size: 1.25rem; } table { font-size: .82rem; } th, td { padding: 7px 6px; } }
+  @media (max-width: 720px) { .hide-m, .hide-s { display: none; } body { padding: 10px; } h1 { font-size: 1.25rem; } table { font-size: .8rem; } th, td { padding: 7px 5px; } .dt { display: block; color: #94a3b8; font-size: .72rem; margin-top: 2px; } select.status { font-size: .7rem; padding: 2px 5px; } }
 </style>
 </head>
 <body>
@@ -87,7 +88,7 @@
   <table>
     <thead>
       <tr>
-        <th>Date</th><th class="hide-s">Platform</th><th>Company</th><th>Role</th>
+        <th class="hide-s">Date</th><th class="hide-s">Platform</th><th>Company</th><th>Role</th>
         <th class="hide-m">Description</th><th class="hide-m">Cover letter</th>
         <th class="hide-s">Link</th><th class="hide-s">Track</th><th>Status</th>
       </tr>
@@ -134,9 +135,9 @@
       if (st && a.s !== st) return;
       if (q && (a.c+" "+a.r+" "+a.ar+" "+a.p+" "+a.d).toLowerCase().indexOf(q) === -1) return;
       html += "<tr>" +
-        "<td>"+a.d+"</td>" +
+        '<td class="hide-s">'+a.d+"</td>" +
         '<td class="hide-s">'+a.p+"</td>" +
-        "<td>"+a.c+"</td>" +
+        '<td>'+a.c+'<span class="dt">'+a.d+"</span></td>" +
         '<td><a href="'+a.u+'" target="_blank" rel="noopener">'+a.r+"</a></td>" +
         '<td class="hide-m">'+a.ar+"</td>" +
         '<td class="hide-m">'+a.cl+"</td>" +
