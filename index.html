@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>متتبع طلبات التوظيف</title>
+<title>Job Applications Tracker</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #0f172a; color: #e2e8f0; padding: 16px; }
@@ -17,11 +17,11 @@
   .filters input, .filters select { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
   .filters input { flex: 1; min-width: 160px; }
   table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-  th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid #1e293b; vertical-align: top; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #1e293b; vertical-align: top; }
   th { color: #94a3b8; font-size: .78rem; position: sticky; top: 0; background: #0f172a; }
   tr:hover td { background: #16203a; }
   .wrap { overflow-x: auto; }
-  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; white-space: nowrap; }
   .tag.fe { background: #1d4ed8; color: #dbeafe; }
   .tag.me { background: #b45309; color: #fef3c7; }
   .tag.ot { background: #4b5563; color: #e5e7eb; }
@@ -41,66 +41,70 @@
   .todo li label { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; line-height: 1.65; color: #cbd5e1; cursor: pointer; }
   .todo li input[type=checkbox] { margin-top: 4px; flex: 0 0 auto; accent-color: #15803d; cursor: pointer; }
   .todo li input:checked + span { text-decoration: line-through; opacity: .5; }
-  @media (max-width: 720px) { .hide-m { display: none; } }
+  @media (max-width: 720px) { .hide-m { display: none; } body { padding: 10px; } h1 { font-size: 1.25rem; } }
 </style>
 </head>
 <body>
-<h1>متتبع طلبات التوظيف</h1>
-<div class="sub">آخر تحديث للبيانات: 11 ديسمبر 2026. الحالة بتتحفظ على جهازك لما تغيرها.</div>
+<h1>Job Applications Tracker</h1>
+<div class="sub">Data last updated 12 December 2026. Status changes are saved on your device.</div>
 <div class="todo">
-  <h2>مهام يوم 10 ديسمبر</h2>
+  <h2>Notes from 10 December</h2>
   <ul id="todo">
-    <li><label><input type="checkbox" data-n="1"><span><b>Mercor:</b> مقابلة Domain Expert (12 دقيقة، كاميرا ومايك) هي البوابة. لو عدّت، خمس وظائف ميكانيكا بضغطة واحدة، 60-140 دولار/ساعة. Stripe كمان محتاج حساب بنكي باسمك. طلب Frontend Engineer Talent Network اتبعت النهاردة.</span></label></li>
-    <li><label><input type="checkbox" data-n="2"><span><b>micro1:</b> أربع مقابلات AI تنتهي الجمعة 11 ديسمبر الساعة 16:57-17:02 بتوقيت موسكو. اللينكات اتبعتت على واتساب.</span></label></li>
-    <li><label><input type="checkbox" data-n="3"><span><b>CashFactories:</b> التاسك اتسلّم النهاردة من خلال فورم جوجل (ريبو github.com/MarwanShehata/dayboard + لينك Vercel). وبعدها الساعة 19:16 الشركة غيّرت الفورمات لتحدي/مسابقة: مشروع شهر لعدة مرشحين، 500 دولار مدفوعة مهما كانت النتيجة، دوام كامل بس من غير دراسة أو شغل تاني. وافق على الشروط 19:37 والطلب اتحول للمدير.</span></label></li>
-    <li><label><input type="checkbox" data-n="4"><span><b>Rev:</b> الحساب اتعمل، وطلب مترجم السبتايتلز متكمّل بس لسه مش مترسل. محتاج فيديوهين 1-2 دقيقة: إنجليزي عن فيلم، وعربي عن بلدك.</span></label></li>
-    <li><label><input type="checkbox" data-n="5"><span><b>TranscribeMe:</b> البروفايل عند خطوة 3، محتاج صورة ID، وعنوان PayPal، وتليفون، والجنس.</span></label></li>
-    <li><label><input type="checkbox" data-n="6"><span><b>Clickworker:</b> عندك حساب قديم بشغل UHRs عربي؛ لينك تغيير الباسوورد بيموت في ثواني بسبب Outlook Safe Links، فغيّره من موبايلك أو كلّم الدعم.</span></label></li>
-    <li><label><input type="checkbox" data-n="7"><span><b>Handshake:</b> الحساب اتعمل؛ جزء Handshake AI المدفوع بيرفض IP البروكسي، فجرّبه من موبايلك.</span></label></li>
-    <li><label><input type="checkbox" data-n="8"><span><b>تقديمات فرونت إند النهاردة:</b> Idea Platform (Habr)، LumiMeds (Greenhouse)، Metabase (Lever) - الثلاثة اتبعتوا.</span></label></li>
-    <li><label><input type="checkbox" data-n="9"><span><b>لينك مقابلة Mercor:</b> https://work.mercor.com/home?tab=assessments - اسمه Domain Expert Interview CORE، 12 دقيقة، كاميرا ومايك، Chrome بس، إنجليزي، ووشك كامل. فيه مقابلة تدريب مجانية ومش بتتحسب. عندك لحد 3 محاولات بس آخر واحدة هي اللي بتتحسب، والمحاولة الجديدة بترجّع تقدمك في الطلبات.</span></label></li>
-    <li><label><input type="checkbox" data-n="10"><span><b>تحويلات Mercor:</b> حساب Stripe موجود بس مفيهوش حاجة مربوطة. من Earnings ثم Connect محتاج الـ ID، وحساب بنكي باسمك، وW-8BEN. أول تحويل بيتحجز 7 أيام.</span></label></li>
-    <li><label><input type="checkbox" data-n="11"><span><b>راجع سيرتك:</b> Handshake رفع الملف زي ما هو. مكتوب فيها Saint Petersburg, Russia فوق (القاعدة عندك: القاهرة للمنصات غير الروسية)، وEuclid مكتوب Nov 2023 - Present بينما LinkedIn بيقول Dec 2025.</span></label></li>
+    <li><label><input type="checkbox" data-n="1"><span><b>Mercor:</b> the 12-minute Domain Expert interview (camera and mic) is the gate. If it passes, five mechanical roles open in one click at $60-140/hour. Stripe also needs a bank account in your name. The Frontend Engineer Talent Network application went out that day.</span></label></li>
+    <li><label><input type="checkbox" data-n="2"><span><b>micro1:</b> four AI interviews expired Friday 11 December at 16:57-17:02 Moscow time. The links went to WhatsApp.</span></label></li>
+    <li><label><input type="checkbox" data-n="3"><span><b>CashFactories:</b> the test task was submitted that day through a Google form (repo github.com/MarwanShehata/dayboard plus the Vercel link). Then at 19:16 the company switched the format to a competition: a month-long project for several candidates, $500 paid whatever the outcome, full-time only with no study or second job. The terms were accepted at 19:37 and the application went to their manager.</span></label></li>
+    <li><label><input type="checkbox" data-n="4"><span><b>Rev:</b> account created, the subtitler application is complete but not sent. It needs two 1-2 minute videos: English about a film, Arabic about your country.</span></label></li>
+    <li><label><input type="checkbox" data-n="5"><span><b>TranscribeMe:</b> profile at step 3, needs an ID photo, a PayPal address, a phone number and gender.</span></label></li>
+    <li><label><input type="checkbox" data-n="6"><span><b>Clickworker:</b> an old account with Arabic UHRs work; the password-reset link dies in seconds because of Outlook Safe Links, so change it from your phone or contact support.</span></label></li>
+    <li><label><input type="checkbox" data-n="7"><span><b>Handshake:</b> account created; the paid Handshake AI part rejects the proxy IP, so try it from your phone.</span></label></li>
+    <li><label><input type="checkbox" data-n="8"><span><b>Frontend applications that day:</b> Idea Platform (Habr), LumiMeds (Greenhouse), Metabase (Lever), all three sent.</span></label></li>
+    <li><label><input type="checkbox" data-n="9"><span><b>Mercor interview link:</b> https://work.mercor.com/home?tab=assessments - Domain Expert Interview CORE, 12 minutes, camera and mic, Chrome only, English, full face. There is a free practice interview that does not count. Up to 3 attempts.</span></label></li>
+    <li><label><input type="checkbox" data-n="10"><span><b>Mercor payouts:</b> a Stripe account exists but nothing is connected. From Earnings then Connect it needs your ID, a bank account in your name, and W-8BEN. The first payout is held 7 days.</span></label></li>
+    <li><label><input type="checkbox" data-n="11"><span><b>Check your CV:</b> Handshake uploaded the file as is. It says Saint Petersburg, Russia at the top (the rule is Cairo for non-Russian platforms), and Euclid reads Nov 2023 - Present while LinkedIn says Dec 2025.</span></label></li>
   </ul>
 </div>
 <div class="stats" id="stats"></div>
 <div class="filters">
-  <input type="text" id="q" placeholder="ابحث بالشركة أو الوظيفة أو الوصف...">
+  <input id="q" type="search" placeholder="Search company, role or description...">
   <select id="track">
-    <option value="">المسار: الكل</option>
-    <option value="fe">فرونت إند</option>
-    <option value="me">ميكانيكا</option>
-    <option value="ot">أخرى</option>
+    <option value="">Track: all</option>
+    <option value="fe">Frontend</option>
+    <option value="me">Mechanical</option>
+    <option value="ot">Other</option>
   </select>
-  <select id="plat"><option value="">المنصة: الكل</option></select>
+  <select id="plat"><option value="">Platform: all</option></select>
   <select id="st">
-    <option value="">الحالة: الكل</option>
-    <option value="pending">معلق</option>
-    <option value="interview">مقابلة</option>
-    <option value="accepted">مقبول</option>
-    <option value="replied">رد</option>
-    <option value="comp">اختيار</option>
-    <option value="rejected">مرفوض</option>
+    <option value="">Status: all</option>
+    <option value="pending">Pending</option>
+    <option value="replied">Replied</option>
+    <option value="comp">Selection</option>
+    <option value="interview">Interview</option>
+    <option value="accepted">Accepted</option>
+    <option value="rejected">Rejected</option>
   </select>
 </div>
 <div class="wrap">
-<table>
-  <thead><tr>
-    <th>التاريخ</th><th>المنصة</th><th>الشركة</th><th>الوظيفة</th>
-    <th class="hide-m">الوصف</th><th class="hide-m">الكفر ليتر</th><th>الرابط</th><th>المسار</th><th>الحالة</th>
-  </tr></thead>
-  <tbody id="rows"></tbody>
-</table>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th><th>Platform</th><th>Company</th><th>Role</th>
+        <th class="hide-m">Description</th><th class="hide-m">Cover letter</th>
+        <th>Link</th><th>Track</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
 </div>
 <div class="note">
-  ملحوظة: طلبات hh.ru يوم 4 ديسمبر والأقدم موجودة بالأسماء المسجلة عندنا؛ القائمة الكاملة بحالتها الرسمية في
-  <a href="https://spb.hh.ru/applicant/negotiations">صفحة الردود على hh.ru</a> (محتاجة تسجيل دخول).
-  روابط Avito بتفتح لو انت مسجل دخولك في Avito.
+  Note: hh.ru applications from 4 December and earlier are listed under the names recorded at the time. The full list with its official status is on the
+  <a href="https://spb.hh.ru/applicant/negotiations">hh.ru responses page</a> (sign-in required).
+  Avito links open if you are signed in to Avito.
 </div>
 <script src="data.js"></script>
 <script>
 (function(){
-  var LABELS = {pending:"معلق", replied:"رد", comp:"اختيار", interview:"مقابلة", accepted:"مقبول", rejected:"مرفوض"};
+  var LABELS = {pending:"Pending", replied:"Replied", comp:"Selection", interview:"Interview", accepted:"Accepted", rejected:"Rejected"};
+  var TRACKS = {fe:"Frontend", me:"Mechanical", ot:"Other"};
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem("trackerStatus") || "{}"); } catch(e) {}
   APPS.forEach(function(a, i){ if (saved[i]) a.s = saved[i]; });
@@ -112,14 +116,14 @@
 
   function stats(){
     var c = {total: APPS.length, pending:0, replied:0, comp:0, interview:0, accepted:0, rejected:0};
-    APPS.forEach(function(a){ c[a.s]++; });
+    APPS.forEach(function(a){ if (c[a.s] === undefined) c[a.s] = 0; c[a.s]++; });
     document.getElementById("stats").innerHTML =
-      [["المجموع",c.total],["معلق",c.pending],["رد",c.replied],["اختيار",c.comp],["مقابلة",c.interview],["مقبول",c.accepted],["مرفوض",c.rejected]]
+      [["Total",c.total],["Pending",c.pending],["Replied",c.replied],["Selection",c.comp],["Interview",c.interview],["Accepted",c.accepted],["Rejected",c.rejected]]
       .map(function(x){ return '<div class="stat"><div class="n">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>'; }).join("");
   }
 
   function render(){
-    var q = document.getElementById("q").value.trim();
+    var q = document.getElementById("q").value.trim().toLowerCase();
     var tr = document.getElementById("track").value;
     var pl = platSel.value;
     var st = document.getElementById("st").value;
@@ -128,7 +132,7 @@
       if (tr && a.t !== tr) return;
       if (pl && a.p !== pl) return;
       if (st && a.s !== st) return;
-      if (q && (a.c+" "+a.r+" "+a.ar+" "+a.p).indexOf(q) === -1) return;
+      if (q && (a.c+" "+a.r+" "+a.ar+" "+a.p+" "+a.d).toLowerCase().indexOf(q) === -1) return;
       html += "<tr>" +
         "<td>"+a.d+"</td>" +
         "<td>"+a.p+"</td>" +
@@ -136,11 +140,11 @@
         "<td>"+a.r+"</td>" +
         '<td class="hide-m">'+a.ar+"</td>" +
         '<td class="hide-m">'+a.cl+"</td>" +
-        '<td><a href="'+a.u+'" target="_blank" rel="noopener">فتح</a></td>' +
-        '<td><span class="tag '+a.t+'">'+(a.t==="fe"?"فرونت إند":a.t==="me"?"ميكانيكا":"أخرى")+"</span></td>" +
+        '<td><a href="'+a.u+'" target="_blank" rel="noopener">Open</a></td>' +
+        '<td><span class="tag '+a.t+'">'+(TRACKS[a.t]||a.t)+"</span></td>" +
         '<td><select class="status '+a.s+'" data-i="'+i+'">' +
           ["pending","replied","comp","interview","accepted","rejected"].map(function(s){
-            return '<option value="'+s+'"'+(s===a.s?" selected":"")+">"+LABELS[s]+"</option>";
+            return '<option value="'+s+'"'+(s===a.s?" selected":"")+">"+(LABELS[s]||s)+"</option>";
           }).join("") +
         "</select></td>" +
       "</tr>";
@@ -170,14 +174,15 @@
 <script>
 (function(){
   var boxes = document.querySelectorAll("#todo input[type=checkbox]");
-  var saved = {};
-  try { saved = JSON.parse(localStorage.getItem("trackerNotes") || "{}"); } catch(e) {}
-  boxes.forEach(function(b){ if (saved[b.dataset.n]) b.checked = true; });
-  document.getElementById("todo").addEventListener("change", function(e){
-    var b = e.target;
-    if (b.type !== "checkbox") return;
-    saved[b.dataset.n] = b.checked;
-    try { localStorage.setItem("trackerNotes", JSON.stringify(saved)); } catch(e2) {}
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem("trackerNotes") || "{}"); } catch(e) {}
+  boxes.forEach(function(b){
+    var n = b.getAttribute("data-n");
+    if (state[n]) b.checked = true;
+    b.addEventListener("change", function(){
+      state[n] = b.checked;
+      try { localStorage.setItem("trackerNotes", JSON.stringify(state)); } catch(e2) {}
+    });
   });
 })();
 </script>
