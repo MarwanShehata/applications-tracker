@@ -136,4 +136,5 @@ window.APPS = [
   {d:"Dec 12",p:"Alignerr",c:"Alignerr",r:"Frontend TypeScript Developer",ar:"Frontend TypeScript developer, $60-90/hour, remote.",cl:"No letter (platform application)",u:"https://alignerr.com/",s:"pending",t:"fe"},
   {d:"Dec 12",p:"Alignerr",c:"Alignerr",r:"Frontend JavaScript Engineer",ar:"Frontend JavaScript engineer, $60-90/hour, remote.",cl:"No letter (platform application)",u:"https://alignerr.com/",s:"pending",t:"fe"},
   {d:"Dec 12",p:"Alignerr",c:"Alignerr",r:"Frontend JavaScript Developer",ar:"Frontend JavaScript developer, $60-90/hour, remote.",cl:"No letter (platform application)",u:"https://alignerr.com/",s:"pending",t:"fe"},
+  {d:"Dec 12",p:"Bayzat (own portal)",c:"Bayzat",r:"Frontend Engineer",ar:"React and TypeScript frontend engineer, Cairo, remote or hybrid.",cl:"No letter (the form has no cover-letter field)",u:"https://www.linkedin.com/jobs/view/4484464290/",s:"pending",t:"fe"},
 ];
