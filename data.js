@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 14",p:"Ashby",c:"Anyone AI",r:"Full-Stack Developer - AI Trainer (Egypt)",ar:"Full-stack developer for AI training, project-based part-time contract, $45-80/hr, remote, open to Egypt only.",cl:"Ashby form with the frontend CV (no cover letter)",u:"https://jobs.ashbyhq.com/anyone-ai/642381bd-c374-494a-a189-a79898d373f9",s:"pending",t:"fe"},
   {d:"Dec 4",p:"BairesDev",c:"BairesDev",r:"Junior React Developer",ar:"Junior React developer, remote from anywhere, full-time. Expected salary listed as $450/month.",cl:"No letter (form + self-recorded intro video)",u:"https://applicants.bairesdev.com/job/169/279567/apply",s:"pending",t:"fe"},
   {d:"Dec 4",p:"DOU",c:"Halyard & Keel",r:"Junior Frontend Developer",ar:"Junior frontend (React, TypeScript, Redux), remote, $400-800/month.",cl:"DOU form with CV",u:"https://jobs.dou.ua/companies/halyard-and-keel/vacancies/380563/",s:"pending",t:"fe"},
   {d:"Dec 4",p:"Mayrian",c:"Mayrian",r:"Junior Frontend Engineer",ar:"Junior frontend (React, Next.js, Tailwind), fully remote, entry level.",cl:"Short approved English letter",u:"https://careers.mayrian.com/jobs/junior-frontend-engineer",s:"pending",t:"fe"},
