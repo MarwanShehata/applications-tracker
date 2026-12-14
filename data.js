@@ -2,6 +2,11 @@
 // s: pending | replied | comp | interview | accepted | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 14",p:"hh.ru",c:"НИИС",r:"Инженер-конструктор (AutoCAD/Inventor)",ar:"Design engineer, AutoCAD and Inventor, remote, 80,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/139533984",s:"pending",t:"me"},
+  {d:"Dec 14",p:"hh.ru",c:"ИТЦ Структура",r:"Инженер-конструктор (литейная оснастка)",ar:"Design engineer for foundry tooling, remote, 100,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140094537",s:"pending",t:"me"},
+  {d:"Dec 14",p:"hh.ru",c:"СибАтомСервис",r:"Технолог (машиностроение)",ar:"Process engineer, mechanical engineering, remote, 130,000 RUB/month, individual-entrepreneur (ИП) contract.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/139880310",s:"pending",t:"me"},
+  {d:"Dec 14",p:"hh.ru",c:"Ремонтные технологии",r:"Инженер-технолог / технолог-расчётчик",ar:"Process engineer / calculation engineer, remote, individual-entrepreneur (ИП) contract. Salary not stated.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140050492",s:"pending",t:"me"},
+  {d:"Dec 14",p:"hh.ru",c:"Wagnermaier",r:"Ведущий инженер-технолог",ar:"Lead process engineer, 1-3 years of experience, remote. Salary not stated.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/139455638",s:"pending",t:"me"},
   {d:"Dec 14",p:"Ashby",c:"Anyone AI",r:"Full-Stack Developer - AI Trainer (Egypt)",ar:"Full-stack developer for AI training, project-based part-time contract, $45-80/hr, remote, open to Egypt only.",cl:"Ashby form with the frontend CV (no cover letter)",u:"https://jobs.ashbyhq.com/anyone-ai/642381bd-c374-494a-a189-a79898d373f9",s:"pending",t:"fe"},
   {d:"Dec 4",p:"BairesDev",c:"BairesDev",r:"Junior React Developer",ar:"Junior React developer, remote from anywhere, full-time. Expected salary listed as $450/month.",cl:"No letter (form + self-recorded intro video)",u:"https://applicants.bairesdev.com/job/169/279567/apply",s:"pending",t:"fe"},
   {d:"Dec 4",p:"DOU",c:"Halyard & Keel",r:"Junior Frontend Developer",ar:"Junior frontend (React, TypeScript, Redux), remote, $400-800/month.",cl:"DOU form with CV",u:"https://jobs.dou.ua/companies/halyard-and-keel/vacancies/380563/",s:"pending",t:"fe"},
