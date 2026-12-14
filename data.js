@@ -2,6 +2,9 @@
 // s: pending | replied | comp | interview | accepted | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 14",p:"hh.ru",c:"ПСМ",r:"Инженер-конструктор (SolidWorks)",ar:"Design engineer, SolidWorks, remote, 130,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140463180",s:"pending",t:"me"},
+  {d:"Dec 14",p:"hh.ru",c:"ТД Кронид",r:"Инженер-технолог",ar:"Process engineer, remote, 90,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140088631",s:"pending",t:"me"},
+  {d:"Dec 14",p:"hh.ru",c:"Сахалин Турбина Сервис",r:"Инженер-конструктор",ar:"Design engineer, remote, 160,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140409469",s:"pending",t:"me"},
   {d:"Dec 14",p:"hh.ru",c:"НИИС",r:"Инженер-конструктор (AutoCAD/Inventor)",ar:"Design engineer, AutoCAD and Inventor, remote, 80,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/139533984",s:"pending",t:"me"},
   {d:"Dec 14",p:"hh.ru",c:"ИТЦ Структура",r:"Инженер-конструктор (литейная оснастка)",ar:"Design engineer for foundry tooling, remote, 100,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140094537",s:"pending",t:"me"},
   {d:"Dec 14",p:"hh.ru",c:"СибАтомСервис",r:"Технолог (машиностроение)",ar:"Process engineer, mechanical engineering, remote, 130,000 RUB/month, individual-entrepreneur (ИП) contract.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/139880310",s:"pending",t:"me"},
