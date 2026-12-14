@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 14",p:"McKinsey careers",c:"McKinsey / QuantumBlack",r:"Software Engineer I - QuantumBlack",ar:"Software engineer, Cairo, Egypt. Submitted through McKinsey's own portal with the new frontend CV.",cl:"McKinsey portal form, frontend CV",u:"https://www.mckinsey.com/careers/search-jobs/jobs/softwareengineeri-quantumblack-115326",s:"pending",t:"fe"},
   {d:"Dec 14",p:"hh.ru",c:"ПСМ",r:"Инженер-конструктор (SolidWorks)",ar:"Design engineer, SolidWorks, remote, 130,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140463180",s:"pending",t:"me"},
   {d:"Dec 14",p:"hh.ru",c:"ТД Кронид",r:"Инженер-технолог",ar:"Process engineer, remote, 90,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140088631",s:"pending",t:"me"},
   {d:"Dec 14",p:"hh.ru",c:"Сахалин Турбина Сервис",r:"Инженер-конструктор",ar:"Design engineer, remote, 160,000 RUB/month.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140409469",s:"pending",t:"me"},
