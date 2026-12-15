@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 15",p:"hh.ru",c:"Интер-Трейд",r:"Инженер-конструктор (проект, 6 недель, part-time)",ar:"Remote project design work: a six-week part-time engagement, 150,000-200,000 RUB before tax.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/139582893",s:"pending",t:"me"},
   {d:"Dec 15",p:"Email",c:"Перспективные решения 2030 (Верное Решение)",r:"Инженер-конструктор на проекты (аутсорсинг, удалённо)",ar:"Remote project design work for a Russian consulting firm: drawings and 3D in SolidWorks and AutoCAD. Applied by Russian email.",cl:"Approved Russian email",u:"https://www.xn----dtbhaacat8bfloi8h.xn--p1ai/freelance-design-engineer-technical-writer-circuit-engineer-technolog",s:"pending",t:"me"},
   {d:"Dec 15",p:"Habr Career",c:"PREAX",r:"Стажер Frontend-разработчик (React)",ar:"Frontend internship (React), remote part-time, compensation not listed.",cl:"Applied on Habr Career",u:"https://career.habr.com/vacancies/1000162215",s:"pending",t:"fe"},
   {d:"Dec 15",p:"hh.ru",c:"Avanta Россия",r:"Инженер-конструктор (контроль 3D/2D, PDM)",ar:"Design engineer for 3D and 2D checking and PDM data, 3-6 years of experience, fully remote.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140354602",s:"pending",t:"me"},
