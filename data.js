@@ -2,6 +2,9 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 15",p:"hh.ru",c:"Азимут",r:"Инженер-конструктор (светильники, проект 24 мес)",ar:"Remote or hybrid project work on LED fixtures for a 24-month project, KOMPAS-3D and ESKD documentation.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140479669",s:"pending",t:"me"},
+  {d:"Dec 15",p:"hh.ru",c:"Массеф Технолоджиc",r:"Инженер-конструктор (светодиодные светильники)",ar:"Metal structures and LED fixtures, SolidWorks, KOMPAS and ANSYS, 100,000 RUB and up, remote offered.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140440337",s:"pending",t:"me"},
+  {d:"Dec 15",p:"hh.ru",c:"Фирма Система",r:"Инженер-конструктор (сценическая механизация)",ar:"Stage mechanisation equipment, KOMPAS-3D 18 and ESKD documentation, 100,000 RUB and up, remote offered.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140434151",s:"pending",t:"me"},
   {d:"Dec 15",p:"hh.ru",c:"Интер-Трейд",r:"Инженер-конструктор (проект, 6 недель, part-time)",ar:"Remote project design work: a six-week part-time engagement, 150,000-200,000 RUB before tax.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/139582893",s:"pending",t:"me"},
   {d:"Dec 15",p:"Email",c:"Перспективные решения 2030 (Верное Решение)",r:"Инженер-конструктор на проекты (аутсорсинг, удалённо)",ar:"Remote project design work for a Russian consulting firm: drawings and 3D in SolidWorks and AutoCAD. Applied by Russian email.",cl:"Approved Russian email",u:"https://www.xn----dtbhaacat8bfloi8h.xn--p1ai/freelance-design-engineer-technical-writer-circuit-engineer-technolog",s:"pending",t:"me"},
   {d:"Dec 15",p:"Habr Career",c:"PREAX",r:"Стажер Frontend-разработчик (React)",ar:"Frontend internship (React), remote part-time, compensation not listed.",cl:"Applied on Habr Career",u:"https://career.habr.com/vacancies/1000162215",s:"pending",t:"fe"},
