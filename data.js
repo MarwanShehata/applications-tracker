@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 15",p:"Habr Career",c:"PREAX",r:"Стажер Frontend-разработчик (React)",ar:"Frontend internship (React), remote part-time, compensation not listed.",cl:"Applied on Habr Career",u:"https://career.habr.com/vacancies/1000162215",s:"pending",t:"fe"},
   {d:"Dec 15",p:"hh.ru",c:"Avanta Россия",r:"Инженер-конструктор (контроль 3D/2D, PDM)",ar:"Design engineer for 3D and 2D checking and PDM data, 3-6 years of experience, fully remote.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140354602",s:"pending",t:"me"},
   {d:"Dec 15",p:"hh.ru",c:"Атлас Трейлер",r:"Инженер-технолог (сборка грузовой техники)",ar:"Process engineer for truck assembly, 1-3 years of experience, remote offered.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140206777",s:"pending",t:"me"},
   {d:"Dec 14",p:"McKinsey careers",c:"McKinsey / QuantumBlack",r:"Software Engineer I - QuantumBlack",ar:"Software engineer, Cairo, Egypt. Submitted through McKinsey's own portal with the new frontend CV.",cl:"McKinsey portal form, frontend CV",u:"https://www.mckinsey.com/careers/search-jobs/jobs/softwareengineeri-quantumblack-115326",s:"pending",t:"fe"},
