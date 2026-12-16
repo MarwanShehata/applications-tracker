@@ -1,7 +1,8 @@
-// Job applications - last updated 15 December 2026
+// Job applications - last updated 16 December 2026
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 16",p:"hh.ru",c:"Мегасклад",r:"Junior Python-разработчик / технический помощник СТО",ar:"Junior Python developer and technical assistant to the CTO: Django Admin, PostgreSQL and Python scripts, 50,000-65,000 RUB, remote.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140516100",s:"pending",t:"fe"},
   {d:"Dec 15",p:"hh.ru",c:"Азимут",r:"Инженер-конструктор (светильники, проект 24 мес)",ar:"Remote or hybrid project work on LED fixtures for a 24-month project, KOMPAS-3D and ESKD documentation.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140479669",s:"pending",t:"me"},
   {d:"Dec 15",p:"hh.ru",c:"Массеф Технолоджиc",r:"Инженер-конструктор (светодиодные светильники)",ar:"Metal structures and LED fixtures, SolidWorks, KOMPAS and ANSYS, 100,000 RUB and up, remote offered.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140440337",s:"pending",t:"me"},
   {d:"Dec 15",p:"hh.ru",c:"Фирма Система",r:"Инженер-конструктор (сценическая механизация)",ar:"Stage mechanisation equipment, KOMPAS-3D 18 and ESKD documentation, 100,000 RUB and up, remote offered.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140434151",s:"pending",t:"me"},
