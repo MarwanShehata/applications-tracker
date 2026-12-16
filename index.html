@@ -16,6 +16,8 @@
   .stat { background: #1e293b; border-radius: 10px; padding: 10px 16px; min-width: 100px; text-align: center; }
   .stat .n { font-size: 1.4rem; font-weight: 700; }
   .stat .l { font-size: .75rem; color: #94a3b8; }
+  .stat { cursor: pointer; }
+  .stat.sel { outline: 2px solid #fbbf24; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .filters input, .filters select { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
   .filters input { flex: 1; min-width: 160px; }
@@ -38,6 +40,7 @@
   select.status.replied { background: #0369a1; color: #e0f2fe; }
   select.status.comp { background: #a16207; color: #fef9c3; }
   select.status.archived { background: #475569; color: #f1f5f9; }
+  select.status.ghosted { background: #1e293b; color: #94a3b8; border: 1px dashed #64748b; }
   .dt { display: none; }
   .note { margin-top: 14px; color: #94a3b8; font-size: .78rem; line-height: 1.6; }
   .todo { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
@@ -79,20 +82,21 @@
   <select id="plat"><option value="">Platform: all</option></select>
   <select id="st">
     <option value="">Status: all</option>
-    <option value="pending">Pending</option>
+    <option value="pending">Applied</option>
     <option value="replied">Replied</option>
-    <option value="comp">Selection</option>
     <option value="interview">Interview</option>
+    <option value="rejected">Rejected</option>
+    <option value="ghosted">Ghosted</option>
+    <option value="comp">Selection</option>
     <option value="accepted">Accepted</option>
     <option value="archived">Archived</option>
-    <option value="rejected">Rejected</option>
   </select>
 </div>
 <div class="wrap">
   <table>
     <thead>
       <tr>
-        <th class="hide-s">Date</th><th class="hide-s">Platform</th><th>Company</th><th>Role</th>
+        <th class="hide-s">Date</th><th class="hide-s">Changed</th><th class="hide-s">Platform</th><th>Company</th><th>Role</th>
         <th class="hide-m">Description</th><th class="hide-m">Cover letter</th>
         <th class="hide-s">Link</th><th class="hide-s">Track</th><th>Status</th>
       </tr>
@@ -104,15 +108,32 @@
   Note: hh.ru applications from 4 December and earlier are listed under the names recorded at the time. The full list with its official status is on the
   <a href="https://spb.hh.ru/applicant/negotiations">hh.ru responses page</a> (sign-in required).
   Avito links open if you are signed in to Avito.
+  <br>States: Applied, Replied, Interview, Rejected, and Ghosted (applied 14 or more days ago with no reply). Selection, Accepted and Archived appear when a row is in one of those. "Changed" is the date hh last moved the application, or the application date where nothing has moved since.
 </div>
 <script src="data.js"></script>
 <script>
 (function(){
-  var LABELS = {pending:"Pending", replied:"Replied", comp:"Selection", interview:"Interview", accepted:"Accepted", archived:"Archived", rejected:"Rejected"};
+  var LABELS = {pending:"Applied", replied:"Replied", interview:"Interview", rejected:"Rejected", ghosted:"Ghosted", comp:"Selection", accepted:"Accepted", archived:"Archived"};
+  var ORDER = ["pending","replied","interview","rejected","ghosted","comp","accepted","archived"];
   var TRACKS = {fe:"Frontend", me:"Mechanical", ot:"Other"};
+  var GHOST_DAYS = 14;
+  var MONTHS = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem("trackerStatus") || "{}"); } catch(e) {}
-  APPS.forEach(function(a, i){ if (saved[i]) a.s = saved[i]; });
+
+  function daysSince(txt){
+    var m = /^([A-Z][a-z]{2}) (\d{1,2})$/.exec((txt || "").trim());
+    if (!m || !(m[1] in MONTHS)) return 0;
+    var now = new Date();
+    var d = new Date(now.getFullYear(), MONTHS[m[1]], parseInt(m[2], 10));
+    if (d.getTime() - now.getTime() > 7 * 86400000) d.setFullYear(d.getFullYear() - 1);
+    return Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+  function stateOf(a, i){
+    if (saved[i]) return saved[i];
+    if (a.s === "pending" && daysSince(a.d) >= GHOST_DAYS) return "ghosted";
+    return a.s;
+  }
 
   var platSel = document.getElementById("plat");
   Object.keys(APPS.reduce(function(m,a){ m[a.p]=1; return m; }, {})).sort().forEach(function(p){
@@ -120,11 +141,17 @@
   });
 
   function stats(){
-    var c = {total: APPS.length, pending:0, replied:0, comp:0, interview:0, accepted:0, archived:0, rejected:0};
-    APPS.forEach(function(a){ if (c[a.s] === undefined) c[a.s] = 0; c[a.s]++; });
-    document.getElementById("stats").innerHTML =
-      [["Total",c.total],["Pending",c.pending],["Replied",c.replied],["Selection",c.comp],["Interview",c.interview],["Accepted",c.accepted],["Archived",c.archived],["Rejected",c.rejected]]
-      .map(function(x){ return '<div class="stat"><div class="n">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>'; }).join("");
+    var c = {total: APPS.length};
+    APPS.forEach(function(a, i){ var k = stateOf(a, i); c[k] = (c[k] || 0) + 1; });
+    var cur = document.getElementById("st").value;
+    var chips = [["Total",""],["Applied","pending"],["Replied","replied"],["Interview","interview"],["Rejected","rejected"],["Ghosted","ghosted"]];
+    if (c.comp) chips.push(["Selection","comp"]);
+    if (c.accepted) chips.push(["Accepted","accepted"]);
+    if (c.archived) chips.push(["Archived","archived"]);
+    document.getElementById("stats").innerHTML = chips.map(function(x){
+      var n = x[1] ? (c[x[1]] || 0) : c.total;
+      return '<div class="stat' + (x[1] === cur ? ' sel' : '') + '" data-st="' + x[1] + '"><div class="n">' + n + '</div><div class="l">' + x[0] + '</div></div>';
+    }).join("");
   }
 
   function render(){
@@ -134,12 +161,14 @@
     var st = document.getElementById("st").value;
     var html = "";
     APPS.forEach(function(a, i){
+      var state = stateOf(a, i);
       if (tr && a.t !== tr) return;
       if (pl && a.p !== pl) return;
-      if (st && a.s !== st) return;
+      if (st && state !== st) return;
       if (q && (a.c+" "+a.r+" "+a.ar+" "+a.p+" "+a.d).toLowerCase().indexOf(q) === -1) return;
       html += "<tr>" +
         '<td class="hide-s">'+a.d+"</td>" +
+        '<td class="hide-s">'+(a.x || a.d)+"</td>" +
         '<td class="hide-s">'+a.p+"</td>" +
         '<td>'+a.c+'<span class="dt">'+a.d+"</span></td>" +
         '<td><a href="'+a.u+'" target="_blank" rel="noopener">'+a.r+"</a></td>" +
@@ -147,9 +176,9 @@
         '<td class="hide-m">'+a.cl+"</td>" +
         '<td class="hide-s"><a href="'+a.u+'" target="_blank" rel="noopener">Open</a></td>' +
         '<td class="hide-s"><span class="tag '+a.t+'">'+(TRACKS[a.t]||a.t)+"</span></td>" +
-        '<td><select class="status '+a.s+'" data-i="'+i+'">' +
-          ["pending","replied","comp","interview","accepted","archived","rejected"].map(function(s){
-            return '<option value="'+s+'"'+(s===a.s?" selected":"")+">"+(LABELS[s]||s)+"</option>";
+        '<td><select class="status '+state+'" data-i="'+i+'">' +
+          ORDER.map(function(k){
+            return '<option value="'+k+'"'+(k===state?" selected":"")+">"+(LABELS[k]||k)+"</option>";
           }).join("") +
         "</select></td>" +
       "</tr>";
@@ -168,8 +197,16 @@
     stats();
   });
 
+  document.getElementById("stats").addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest(".stat") : null;
+    if (!el) return;
+    var v = el.getAttribute("data-st");
+    document.getElementById("st").value = v;
+    stats(); render();
+  });
+
   ["q","track","plat","st"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("input", function(){ stats(); render(); });
   });
 
   stats();
