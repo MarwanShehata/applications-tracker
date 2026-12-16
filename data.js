@@ -2,6 +2,8 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 16",p:"Ashby",c:"Easygenerator",r:"Full Stack Developer",ar:"Full-stack developer working in React and TypeScript with Node.js and NestJS, Alexandria, Egypt, hybrid, full-time.",cl:"No letter (Ashby application form)",u:"https://jobs.ashbyhq.com/Easygenerator/42f68034-f5d9-4b3f-bcdd-ad5cd83505b0/application",s:"pending",t:"fe"},
+  {d:"Dec 16",p:"LinkedIn",c:"Sitech",r:"Junior Software Engineer",ar:"Junior software engineer, remote in Cairo: Django and Django REST Framework with React, 1-3 years.",cl:"LinkedIn Easy Apply with CV",u:"https://www.linkedin.com/jobs/view/4499935852/",s:"pending",t:"fe"},
   {d:"Dec 16",p:"hh.ru",c:"Мегасклад",r:"Junior Python-разработчик / технический помощник СТО",ar:"Junior Python developer and technical assistant to the CTO: Django Admin, PostgreSQL and Python scripts, 50,000-65,000 RUB, remote.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140516100",s:"pending",t:"fe"},
   {d:"Dec 15",p:"hh.ru",c:"Азимут",r:"Инженер-конструктор (светильники, проект 24 мес)",ar:"Remote or hybrid project work on LED fixtures for a 24-month project, KOMPAS-3D and ESKD documentation.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140479669",s:"pending",t:"me"},
   {d:"Dec 15",p:"hh.ru",c:"Массеф Технолоджиc",r:"Инженер-конструктор (светодиодные светильники)",ar:"Metal structures and LED fixtures, SolidWorks, KOMPAS and ANSYS, 100,000 RUB and up, remote offered.",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140440337",s:"pending",t:"me"},
