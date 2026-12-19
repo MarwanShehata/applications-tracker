@@ -2,6 +2,9 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 19",p:"micro1",c:"micro1",r:"FreeCAD Design Expert",ar:"خبير تصميم FreeCAD، عن بُعد، 60-90 دولار/ساعة",cl:"Application form",u:"https://jobs.micro1.ai/post/332445d1-8422-415d-b9f2-8fa264a59838",s:"pending",t:"me"},
+  {d:"Dec 19",p:"micro1",c:"micro1",r:"Mechanical CAD Design Expert",ar:"خبير تصميم ميكانيكي CAD، عن بُعد، 60-90 دولار/ساعة",cl:"Application form",u:"https://jobs.micro1.ai/post/db7d43a7-65e5-495c-91d7-fef54e971932",s:"pending",t:"me"},
+  {d:"Dec 19",p:"micro1",c:"micro1",r:"CAD/BIM and Mechanical Engineering Specialist",ar:"أخصائي هندسة ميكانيكية وCAD/BIM، عن بُعد، 50-123 دولار/ساعة",cl:"Application form",u:"https://jobs.micro1.ai/post/95837464-73ef-410e-a0d5-1f1ac64b89cf",s:"pending",t:"me"},
   {d:"Dec 19",p:"hh.ru",c:"Staffberry",r:"Fullstack-разработчик",ar:"مطور فل ستاك، منصة SaaS للعيادات",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140285424",s:"pending",t:"fe"},
   {d:"Dec 19",p:"direct email",c:"Euro Mechanical",r:"Design Engineer (Remote)",ar:"شركة إماراتية لخدمات الطاقة والتصنيع؛ مهندس تصميم عن بُعد",cl:"Applied by email",u:"https://www.qarera.com/job/3102014",s:"pending",t:"me"},
   {d:"Dec 19",p:"direct email",c:"Apstec Systems",r:"Design Engineer",ar:"شركة سويدية لتقنية الفحص الأمني؛ مهندس تصميم ميكانيكي",cl:"Applied by email",u:"https://apstecsystems.com/design-engineer/",s:"pending",t:"me"},
