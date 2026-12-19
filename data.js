@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 19",p:"hh.ru",c:"Staffberry",r:"Fullstack-разработчик",ar:"مطور فل ستاك، منصة SaaS للعيادات",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140285424",s:"pending",t:"fe"},
   {d:"Dec 19",p:"direct email",c:"Euro Mechanical",r:"Design Engineer (Remote)",ar:"شركة إماراتية لخدمات الطاقة والتصنيع؛ مهندس تصميم عن بُعد",cl:"Applied by email",u:"https://www.qarera.com/job/3102014",s:"pending",t:"me"},
   {d:"Dec 19",p:"direct email",c:"Apstec Systems",r:"Design Engineer",ar:"شركة سويدية لتقنية الفحص الأمني؛ مهندس تصميم ميكانيكي",cl:"Applied by email",u:"https://apstecsystems.com/design-engineer/",s:"pending",t:"me"},
   {d:"Dec 19",p:"direct email",c:"Join J.O.T (JOB Solutions)",r:"Design Engineer (SolidWorks), remote",ar:"شركة هندسية للاستعانة الخارجية؛ مهندس تصميم SolidWorks عن بُعد",cl:"Applied by email",u:"https://join-jot.com/en/vacancies-en/mechanical-engineer/design-engineer/",s:"pending",t:"me"},
