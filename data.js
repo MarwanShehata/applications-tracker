@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 19",p:"Lever (Onboarded)",c:"Onboarded",r:"Product Engineer (Full-stack)",ar:"مرشح لوظيفة Product Engineer Full-stack في Onboarded (أونبوردنغ وامتثال للموظفين) - الوظيفة مفتوحة عالميا وريموت، Stack: Remix/React/Prisma/TypeScript. ملاحظة: الوصف يطلب 3 سنوات خبرة وهو لديه 2، أرسلت السيرة كما هي ولم أضخم الخبرة.",cl:"No letter (Lever form has none)",u:"https://jobs.lever.co/onboarded/42d66cfc-7780-4666-b3b2-008bf9198ace",s:"pending",t:"fe"},
   {d:"Dec 19",p:"Workable (Bask Health)",c:"Bask Health",r:"Frontend Engineer, New Grad",ar:"مرشح لوظيفة Frontend Engineer لحديثي التخرج في Bask Health - ريموت ومصر ضمن الدول، مع خطاب يذكر ماجستير هندسة البرمجيات في LETI وخبرة سنتين في React.",cl:"Short tailored letter",u:"https://apply.workable.com/bask-health-1/j/95FB1074E4/",s:"pending",t:"fe"},
   {d:"Dec 19",p:"Workable (Bask Health)",c:"Bask Health",r:"Junior Full Stack Engineer",ar:"مرشح لوظيفة Full Stack مبتدئ في Bask Health (رعاية صحية عن بعد، أمريكا) - ريموت، ومصر ضمن الدول المعلنة. السيرة الذاتية مع خطاب مختصر وملف المراجع.",cl:"Short tailored letter",u:"https://apply.workable.com/bask-health-1/j/DFC51193B4/",s:"pending",t:"fe"},
   {d:"Dec 19",p:"micro1",c:"micro1",r:"FreeCAD Design Expert",ar:"خبير تصميم FreeCAD، عن بُعد، 60-90 دولار/ساعة",cl:"Application form",u:"https://jobs.micro1.ai/post/332445d1-8422-415d-b9f2-8fa264a59838",s:"pending",t:"me"},
