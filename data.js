@@ -2,6 +2,11 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 21",p:"Ashby",c:"Trust Wallet",r:"Senior Data Engineer",ar:"مهندس بيانات أول في Trust Wallet (محفظة كريبتو)، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/trust-wallet/aec7dcb2-241d-4e76-a876-a45db14a1851/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Trust Wallet",r:"Senior AI Engineer",ar:"مهندس ذكاء اصطناعي أول في Trust Wallet، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/trust-wallet/87c32867-4e32-473c-b818-8eae0306f46a/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Trust Wallet",r:"Senior Product Manager, Social Trading",ar:"مدير منتج أول للتداول الاجتماعي في Trust Wallet، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/trust-wallet/8ffbbd61-048b-4064-a7a2-fc9d59c09f27/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Camunda",r:"Senior Finance Engineer",ar:"مهندس مالي أول في Camunda (أتمتة العمليات)، ريموت",cl:"Application form",u:"https://jobs.ashbyhq.com/camunda/78665da0-8e19-45ac-bd2e-ac3f1a911c96/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Greenhouse",c:"MinIO",r:"Director of Marketing, EMEA",ar:"مدير تسويق لمنطقة EMEA في MinIO (تخزين كائنات)، ريموت",cl:"Application form",u:"https://job-boards.greenhouse.io/minio/jobs/5471675008",s:"pending",t:"ot"},
   {d:"Dec 21",p:"hh.ru",c:"Пополитов Ю.С.",r:"Инженер-конструктор (пластик, литьё п/д, термоформовка, печать)",ar:"مهندس تصميم — وحدة إلكترونيات وهيكل ألواح لمشروع إيكو-هيدروفويل، عن بعد",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140893807",s:"pending",t:"me"},
   {d:"Dec 21",p:"Lever",c:"CertiK",r:"Compliance Engineer Intern",ar:"متدرب هندسة امتثال، ريموت أوروبا وآسيا",cl:"Application form",u:"https://jobs.lever.co/certik/0b497f25-210b-408e-b2c3-e005c841d867",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Ashby",c:"Supabase",r:"Software Engineer, Pipelines",ar:"مهندس برمجيات لفريق Pipelines في Supabase، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d/application",s:"pending",t:"ot"},
