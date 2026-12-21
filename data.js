@@ -2,6 +2,9 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 21",p:"Factorial",c:"++hellohello",r:"Jr. Front-end Engineer",ar:"مهندس واجهات أمامية مبتدئ في ++hellohello، ريموت",cl:"Application form",u:"https://hellohello.factorial.com/337875/thanks",s:"pending",t:"fe"},
+  {d:"Dec 21",p:"Greenhouse",c:"Enveritas",r:"Senior Impact Analyst",ar:"محلل أثر أول في Enveritas (استدامة زراعية)، ريموت عالمي",cl:"Application form",u:"https://job-boards.greenhouse.io/enveritas/jobs/4016743008",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Greenhouse",c:"Sourcegraph",r:"Product Manager [IC5]",ar:"مدير منتج في Sourcegraph (بحث برمجي بالذكاء الاصطناعي)، ريموت",cl:"Application form",u:"https://job-boards.greenhouse.io/sourcegraph91/jobs/6278329004",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Ashby",c:"Trust Wallet",r:"Senior Data Engineer",ar:"مهندس بيانات أول في Trust Wallet (محفظة كريبتو)، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/trust-wallet/aec7dcb2-241d-4e76-a876-a45db14a1851/application",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Ashby",c:"Trust Wallet",r:"Senior AI Engineer",ar:"مهندس ذكاء اصطناعي أول في Trust Wallet، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/trust-wallet/87c32867-4e32-473c-b818-8eae0306f46a/application",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Ashby",c:"Trust Wallet",r:"Senior Product Manager, Social Trading",ar:"مدير منتج أول للتداول الاجتماعي في Trust Wallet، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/trust-wallet/8ffbbd61-048b-4064-a7a2-fc9d59c09f27/application",s:"pending",t:"ot"},
