@@ -2,6 +2,8 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 21",p:"Ashby",c:"Supabase",r:"Software Engineer - AI Tooling",ar:"مهندس برمجيات لأدوات الذكاء الاصطناعي في Supabase، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/supabase/0055f731-cffa-4c74-9c00-8abfa579873d",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"G2i",r:"Senior Software Engineer, AI Training",ar:"مهندس برمجيات أول لتدريب نماذج الذكاء الاصطناعي عبر G2i، ريموت",cl:"Application form",u:"https://jobs.ashbyhq.com/g2i/7c54f48a-bd33-491a-8130-f1c9b1dfccb1",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Zoho Recruit",c:"Genesis Lab (RNS Solutions)",r:"Next JS Developer",ar:"مطور Next.js في Genesis Lab، عقد عن بُعد",cl:"Application form",u:"https://rnssol.zohorecruit.com/jobs/Careers/650966000010184143",s:"pending",t:"fe"},
   {d:"Dec 21",p:"Factorial",c:"++hellohello",r:"Jr. Front-end Engineer",ar:"مهندس واجهات أمامية مبتدئ في ++hellohello، ريموت",cl:"Application form",u:"https://hellohello.factorial.com/337875/thanks",s:"pending",t:"fe"},
   {d:"Dec 21",p:"Greenhouse",c:"Enveritas",r:"Senior Impact Analyst",ar:"محلل أثر أول في Enveritas (استدامة زراعية)، ريموت عالمي",cl:"Application form",u:"https://job-boards.greenhouse.io/enveritas/jobs/4016743008",s:"pending",t:"ot"},
