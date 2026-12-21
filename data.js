@@ -2,6 +2,23 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 21",p:"hh.ru",c:"Проектинвест",r:"Инженер-проектировщик АСУ ТП",ar:"مهندس تصميم أنظمة تحكم АСУ ТП — سانت بطرسبرغ، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/139918379",s:"pending",t:"me"},
+  {d:"Dec 21",p:"hh.ru",c:"НПО Аврора",r:"Инженер-конструктор",ar:"مهندس تصميم — НПО Аврора، سانت بطرسبرغ، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/139326577",s:"pending",t:"me"},
+  {d:"Dec 21",p:"hh.ru",c:"Банк ПСБ",r:"Стажёр по выявлению угроз и уязвимостей",ar:"متدرب في كشف التهديدات والثغرات — بنك ПСБ، سانت بطرسبرغ، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/140303824",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"hh.ru",c:"Ikon Tyres",r:"Стажёр отдела качества и технологий",ar:"متدرب قسم الجودة والتقنية — Ikon Tyres، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/140311392",s:"pending",t:"me"},
+  {d:"Dec 21",p:"hh.ru",c:"Ikon Tyres",r:"Стажёр производственного отдела",ar:"متدرب قسم الإنتاج — Ikon Tyres، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/140554412",s:"pending",t:"me"},
+  {d:"Dec 21",p:"hh.ru",c:"Ikon Tyres",r:"Стажёр отдела закупок",ar:"متدرب قسم المشتريات — Ikon Tyres، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/140310597",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"hh.ru",c:"Ikon Tyres",r:"Стажёр группы индустриализации и омологации",ar:"متدرب مجموعة التصنيع والمطابقة — Ikon Tyres، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/140320452",s:"pending",t:"me"},
+  {d:"Dec 21",p:"hh.ru",c:"Ikon Tyres",r:"Стажёр отдела управления поставками",ar:"متدرب قسم إدارة التوريدات — Ikon Tyres، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/140313276",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"hh.ru",c:"Газстройпром",r:"Организатор корпоративного волонтёрского движения",ar:"منظّم حركة التطوع المؤسسي — Газстройпром، سانت بطرسبرغ، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/140342197",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"hh.ru",c:"Юникон",r:"Ассистент аудитора",ar:"مساعد مدقق — Юникон، سانت بطرسبرغ",cl:"Application form",u:"https://spb.hh.ru/vacancy/140711659",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"hh.ru",c:"ЗАСЛОН",r:"Графический дизайнер",ar:"مصمم جرافيك — ЗАСЛОН، سانت بطرسبرغ",cl:"Application form",u:"https://spb.hh.ru/vacancy/139096634",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Email",c:"R-Pro Digital",r:"Практика, служба инновационных проектов",ar:"تدريب في خدمة المشاريع الابتكارية — R-Pro Digital، سانت بطرسبرغ؛ التقديم بالإيميل",cl:"Application form",u:"https://r-pro.digital/",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Email",c:"Радиевый институт им. Хлопина",r:"Инженер-технолог 2 категории",ar:"مهندس تكنولوجي درجة ثانية — معهد الراديوم، سانت بطرسبرغ، من المكتب؛ التقديم بالإيميل",cl:"Application form",u:"https://spb.hh.ru/employer/4279543",s:"pending",t:"me"},
+  {d:"Dec 21",p:"Email",c:"ГЕРОФАРМ",r:"Практикант АСУТП/АСУТС/КИПиА",ar:"متدرب АСУТП وКИПиА — ГЕРОФАРМ، بوشكين، من المكتب؛ التقديم بالإيميل",cl:"Application form",u:"https://geropharm.com/",s:"pending",t:"me"},
+  {d:"Dec 21",p:"Email",c:"ГЕРОФАРМ",r:"Практикант отдела главного энергетика",ar:"متدرب قسم كبير مهندسي الطاقة — ГЕРОФАРМ، بوشكين، من المكتب؛ التقديم بالإيميل",cl:"Application form",u:"https://geropharm.com/",s:"pending",t:"me"},
+  {d:"Dec 21",p:"Email",c:"Газпром нефть",r:"Стажёр-администратор образовательных проектов",ar:"متدرب منسّق مشاريع تعليمية — Газпром нефть، سانت بطرسبرغ، من المكتب؛ التقديم بالإيميل",cl:"Application form",u:"https://hh.ru/employer/39305",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Email",c:"Газпром нефть",r:"Event-менеджер (стажировка)",ar:"تدريب مدير فعاليات — Газпром нефть، سانت بطرسبرغ؛ التقديم بالإيميل",cl:"Application form",u:"https://hh.ru/employer/39305",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Ashby",c:"Supabase",r:"Software Engineer - AI Tooling",ar:"مهندس برمجيات لأدوات الذكاء الاصطناعي في Supabase، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/supabase/0055f731-cffa-4c74-9c00-8abfa579873d",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Ashby",c:"G2i",r:"Senior Software Engineer, AI Training",ar:"مهندس برمجيات أول لتدريب نماذج الذكاء الاصطناعي عبر G2i، ريموت",cl:"Application form",u:"https://jobs.ashbyhq.com/g2i/7c54f48a-bd33-491a-8130-f1c9b1dfccb1",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Zoho Recruit",c:"Genesis Lab (RNS Solutions)",r:"Next JS Developer",ar:"مطور Next.js في Genesis Lab، عقد عن بُعد",cl:"Application form",u:"https://rnssol.zohorecruit.com/jobs/Careers/650966000010184143",s:"pending",t:"fe"},
