@@ -2,6 +2,18 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 21",p:"Ashby",c:"Supabase",r:"Software Engineer, Pipelines",ar:"مهندس برمجيات لفريق Pipelines في Supabase، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Supabase",r:"Talent Operations Coordinator",ar:"منسق عمليات المواهب، ريموت لمنطقة EMEA",cl:"Application form",u:"https://jobs.ashbyhq.com/supabase/56454582-c177-4e7b-97b7-afa10b1d113a/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"G2i",r:"Senior Engineer",ar:"مهندس React عبر شبكة G2i للمطورين، ريموت",cl:"Application form",u:"https://jobs.ashbyhq.com/g2i/eef73fe6-fe5f-4949-a0f7-a21853eb4179/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Injective",r:"DeFi Protocol Engineer",ar:"مهندس بروتوكول DeFi، ريموت",cl:"Application form",u:"https://jobs.ashbyhq.com/injective/96e073d3-618c-415d-9f6a-068dad40e7c8/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Injective",r:"Golang/Blockchain Engineer",ar:"مهندس Go وبلوكشين، ريموت",cl:"Application form",u:"https://jobs.ashbyhq.com/injective/d6d572f0-dab6-4045-826a-aa5cbc78c9c8/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Injective",r:"Senior Product Designer",ar:"مصمم منتج أول، ريموت",cl:"Application form",u:"https://jobs.ashbyhq.com/injective/5ed7847a-1354-4a4b-a69a-316d3f1a9971/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Circle.so",r:"Senior Events Manager",ar:"مدير فعاليات أول، ريموت من أي مكان",cl:"Application form",u:"https://jobs.ashbyhq.com/circle/e6884bd5-e1a3-4772-bd86-f6b878c18bbc/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Railway",r:"Infrastructure Engineer",ar:"مهندس بنية تحتية، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/Railway/b8072f95-043f-404d-a313-f0bdf8dd3c81/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Railway",r:"Senior Product Engineer, Scalability",ar:"مهندس منتج أول لقابلية التوسع، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/Railway/5f51771e-339f-49f9-8da2-e3c7179c7bad/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Railway",r:"Senior Full-Stack Engineer, Product",ar:"مهندس فل ستاك أول، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/Railway/6ddcfe47-6cce-469b-ba6d-4f0e83440c9d/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Fundamental",r:"Product Manager, Data Science",ar:"مدير منتج لعلوم البيانات، ريموت أوروبا",cl:"Application form",u:"https://jobs.ashbyhq.com/fundamental/c6e4a9a3-9f9c-4089-ad4b-9f82e9af2e28/application",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Ashby",c:"Fundamental",r:"Product Marketing Manager",ar:"مدير تسويق منتج، ريموت أوروبا",cl:"Application form",u:"https://jobs.ashbyhq.com/fundamental/9eadafed-0ea4-4c70-acc4-6a660e660363/application",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Workable",c:"99brightminds",r:"L1/L2 Technical Support Officer",ar:"دعم فني L1/L2 عن بُعد لعملاء في أستراليا، ورديات بتوقيت AEST",cl:"Application form",u:"https://apply.workable.com/99brightminds/j/0D516206A1",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Workable",c:"Fidelis Security (Partner One Capital)",r:"Technical Support Engineer",ar:"مهندس دعم فني عن بُعد، ورديات متغيرة 24/7",cl:"Application form",u:"https://apply.workable.com/partner-one-capital/j/4C173F30FF",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Workable",c:"Volga Partners",r:"AI Language Specialist, Arabic L2",ar:"أخصائي لغة عربية لمشاريع الذكاء الاصطناعي، عمل حر عن بُعد",cl:"Application form",u:"https://apply.workable.com/volga-partners/j/DD971F99A6",s:"pending",t:"ot"},
