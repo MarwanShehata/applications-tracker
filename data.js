@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 21",p:"hh.ru",c:"SOCIALIST",r:"Стажёр (Account Team)",ar:"متدرب في فريق الحسابات — SOCIALIST، موسكو، دوام مرن",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/139926462",s:"pending",t:"ot"},
   {d:"Dec 21",p:"hh.ru",c:"Проектинвест",r:"Инженер-проектировщик АСУ ТП",ar:"مهندس تصميم أنظمة تحكم АСУ ТП — سانت بطرسبرغ، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/139918379",s:"pending",t:"me"},
   {d:"Dec 21",p:"hh.ru",c:"НПО Аврора",r:"Инженер-конструктор",ar:"مهندس تصميم — НПО Аврора، سانت بطرسبرغ، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/139326577",s:"pending",t:"me"},
   {d:"Dec 21",p:"hh.ru",c:"Банк ПСБ",r:"Стажёр по выявлению угроз и уязвимостей",ar:"متدرب في كشف التهديدات والثغرات — بنك ПСБ، سانت بطرسبرغ، من المكتب",cl:"Application form",u:"https://spb.hh.ru/vacancy/140303824",s:"pending",t:"ot"},
