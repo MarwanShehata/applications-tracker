@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 21",p:"Zoho Recruit",c:"Genesis Lab (RNS Solutions)",r:"Next JS Developer",ar:"مطور Next.js في Genesis Lab، عقد عن بُعد",cl:"Application form",u:"https://rnssol.zohorecruit.com/jobs/Careers/650966000010184143",s:"pending",t:"fe"},
   {d:"Dec 21",p:"Factorial",c:"++hellohello",r:"Jr. Front-end Engineer",ar:"مهندس واجهات أمامية مبتدئ في ++hellohello، ريموت",cl:"Application form",u:"https://hellohello.factorial.com/337875/thanks",s:"pending",t:"fe"},
   {d:"Dec 21",p:"Greenhouse",c:"Enveritas",r:"Senior Impact Analyst",ar:"محلل أثر أول في Enveritas (استدامة زراعية)، ريموت عالمي",cl:"Application form",u:"https://job-boards.greenhouse.io/enveritas/jobs/4016743008",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Greenhouse",c:"Sourcegraph",r:"Product Manager [IC5]",ar:"مدير منتج في Sourcegraph (بحث برمجي بالذكاء الاصطناعي)، ريموت",cl:"Application form",u:"https://job-boards.greenhouse.io/sourcegraph91/jobs/6278329004",s:"pending",t:"ot"},
