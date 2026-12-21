@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 21",p:"Lever",c:"CertiK",r:"Compliance Engineer Intern",ar:"متدرب هندسة امتثال، ريموت أوروبا وآسيا",cl:"Application form",u:"https://jobs.lever.co/certik/0b497f25-210b-408e-b2c3-e005c841d867",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Ashby",c:"Supabase",r:"Software Engineer, Pipelines",ar:"مهندس برمجيات لفريق Pipelines في Supabase، ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d/application",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Ashby",c:"Supabase",r:"Talent Operations Coordinator",ar:"منسق عمليات المواهب، ريموت لمنطقة EMEA",cl:"Application form",u:"https://jobs.ashbyhq.com/supabase/56454582-c177-4e7b-97b7-afa10b1d113a/application",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Ashby",c:"G2i",r:"Senior Engineer",ar:"مهندس React عبر شبكة G2i للمطورين، ريموت",cl:"Application form",u:"https://jobs.ashbyhq.com/g2i/eef73fe6-fe5f-4949-a0f7-a21853eb4179/application",s:"pending",t:"ot"},
