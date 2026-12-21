@@ -2,6 +2,9 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 21",p:"Workable",c:"99brightminds",r:"L1/L2 Technical Support Officer",ar:"دعم فني L1/L2 عن بُعد لعملاء في أستراليا، ورديات بتوقيت AEST",cl:"Application form",u:"https://apply.workable.com/99brightminds/j/0D516206A1",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Workable",c:"Fidelis Security (Partner One Capital)",r:"Technical Support Engineer",ar:"مهندس دعم فني عن بُعد، ورديات متغيرة 24/7",cl:"Application form",u:"https://apply.workable.com/partner-one-capital/j/4C173F30FF",s:"pending",t:"ot"},
+  {d:"Dec 21",p:"Workable",c:"Volga Partners",r:"AI Language Specialist, Arabic L2",ar:"أخصائي لغة عربية لمشاريع الذكاء الاصطناعي، عمل حر عن بُعد",cl:"Application form",u:"https://apply.workable.com/volga-partners/j/DD971F99A6",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Workable",c:"T63",r:"LiDAR Annotation Specialists (2D/3D)",ar:"تصنيف بيانات ليدار ثنائي وثلاثي الأبعاد عن بُعد لمصر",cl:"Application form",u:"https://apply.workable.com/t63/j/4A0E974232",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Workable",c:"Opperate",r:"Sales Development Representative (Entry Level)",ar:"مندوب تطوير مبيعات مستوى مبتدئ، عن بُعد لمصر",cl:"Application form",u:"https://apply.workable.com/opperate/j/ADE8CD9A19",s:"pending",t:"ot"},
   {d:"Dec 21",p:"Workable",c:"Platinumlist",r:"Regional Customer Support Agent",ar:"وكيل دعم عملاء إقليمي، عن بُعد",cl:"Application form",u:"https://apply.workable.com/platinum-list/j/9BFA94D75D",s:"pending",t:"ot"},
