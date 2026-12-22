@@ -1,7 +1,22 @@
-// Job applications - last updated 19 December 2026
+// Job applications - last updated 22 December 2026
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 22",p:"hh.ru",c:"ИП Шульженко М.К.",r:"AI-разработчик / Вайбкодер (автоматизация бизнеса, Wildberries, Ozon)",ar:"مطور ذكاء اصطناعي / فايب كودر (أتمتة أعمال Wildberries وOzon)",cl:"No letter",u:"https://hh.ru/vacancy/140895943",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"Aston",r:"JavaScript/React разработчик (стажер)",ar:"مطور JavaScript/React متدرب",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140892743",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"Aston",r:"JavaScript/React разработчик (стажер)",ar:"مطور JavaScript/React متدرب",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140474149",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"ИП Комаров А.С.",r:"AI Engineer / Full-Stack Developer в туристический продукт",ar:"مهندس ذكاء اصطناعي / فول ستاك في منتج سياحي",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140831207",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"585 Холдинг",r:"Software / Systems Engineer (Tech-Agnostic)",ar:"مهندس برمجيات / أنظمة (بدون اشتراط تقنية)",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/139866844",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"585 Холдинг",r:"Software / Systems Engineer (Tech-Agnostic)",ar:"مهندس برمجيات / أنظمة (بدون اشتراط تقنية)",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/139866845",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"LENIVINS.AI",r:"AI Intern Product Builder (Vibe Coding)",ar:"متدرب بناء منتجات بالذكاء الاصطناعي (فايب كودينج)",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140539464",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"Plazma-Online",r:"Fullstack-разработчик / Вайбкодер (AI, DevOps)",ar:"مطور فول ستاك / فايب كودر (ذكاء اصطناعي وDevOps)",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140595707",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"Инспиритум",r:"Верстальщик",ar:"مطور واجهات HTML/CSS",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140841028",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"Смарт-Докс",r:"Сотрудник технической поддержки Docsvision (Инженер-разработчик)",ar:"دعم فني Docsvision (مهندس تطوير)",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/139812162",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"Кей Групп",r:"Стажёр DevOps / AI-инженер",ar:"متدرب DevOps / مهندس ذكاء اصطناعي",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140504725",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"Свобода",r:"Технический специалист/разработчик",ar:"أخصائي تقني / مطور",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140619965",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"hh.ru",c:"ИП Новокшенов М.Б.",r:"Инженер-изобретатель (новые образцы изделий, прототипы, оснастка)",ar:"مهندس مبتكر (نماذج أولية وتجهيزات)",cl:"Approved Russian letter (mechanical)",u:"https://hh.ru/vacancy/139828125",s:"pending",t:"me"},
+  {d:"Dec 22",p:"hh.ru",c:"Архитектурное бюро Space Architects",r:"Инженер-конструктор",ar:"مهندس تصميم إنشائي",cl:"Approved Russian letter (mechanical)",u:"https://hh.ru/vacancy/139927879",s:"pending",t:"me"},
+  {d:"Dec 22",p:"hh.ru",c:"ИНСТРАКТ",r:"Инженер-конструктор СПК",ar:"مهندس تصميم هياكل زجاجية",cl:"Approved Russian letter (mechanical)",u:"https://hh.ru/vacancy/139967540",s:"pending",t:"me"},
   {d:"Dec 21",p:"Wellfound",c:"Huntlark",r:"Software Engineer (second posting)",ar:"مهندس برمجيات في Huntlark (الإعلان التاني) - ريموت من أي مكان",cl:"No letter (platform application)",u:"https://wellfound.com/jobs/5370168-software-engineer",s:"pending",t:"fe"},
   {d:"Dec 21",p:"Wellfound",c:"Dreamshift",r:"Software Engineer",ar:"مهندس برمجيات في Dreamshift - ريموت من أي مكان",cl:"No letter (platform application)",u:"https://wellfound.com/jobs/5245424-software-engineer",s:"pending",t:"fe"},
   {d:"Dec 21",p:"Wellfound",c:"JATGS",r:"Software Engineer",ar:"مهندس برمجيات في JATGS - ريموت من أي مكان",cl:"No letter (platform application)",u:"https://wellfound.com/jobs/5243531-software-engineer",s:"pending",t:"fe"},
