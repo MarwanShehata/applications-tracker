@@ -2,6 +2,9 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 22",p:"Habr Career",c:"RWB",r:"Специалист 2L технической поддержки WMS",ar:"أخصائي دعم فني مستوى 2 لأنظمة WMS في RWB - عن بعد",cl:"Russian letter",u:"https://career.habr.com/vacancies/1000171038",s:"pending",t:"ot"},
+  {d:"Dec 22",p:"Habr Career",c:"Лоция",r:"Backend-разработчик Bitrix/PHP (стажер)",ar:"مطور باك إند Bitrix/PHP (متدرب) في Лоция - عن بعد",cl:"Russian letter",u:"https://career.habr.com/vacancies/1000168358",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"Habr Career",c:"CodeScout",r:"Стажёр Python-разработчик FastAPI",ar:"متدرب مطور Python وFastAPI في CodeScout - عن بعد",cl:"Russian letter",u:"https://career.habr.com/vacancies/1000171141",s:"pending",t:"fe"},
   {d:"Dec 22",p:"hh.ru",c:"ИП Шульженко М.К.",r:"AI-разработчик / Вайбкодер (автоматизация бизнеса, Wildberries, Ozon)",ar:"مطور ذكاء اصطناعي / فايب كودر (أتمتة أعمال Wildberries وOzon)",cl:"No letter",u:"https://hh.ru/vacancy/140895943",s:"pending",t:"fe"},
   {d:"Dec 22",p:"hh.ru",c:"Aston",r:"JavaScript/React разработчик (стажер)",ar:"مطور JavaScript/React متدرب",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140892743",s:"pending",t:"fe"},
   {d:"Dec 22",p:"hh.ru",c:"Aston",r:"JavaScript/React разработчик (стажер)",ar:"مطور JavaScript/React متدرب",cl:"Approved Russian letter (frontend)",u:"https://hh.ru/vacancy/140474149",s:"pending",t:"fe"},
