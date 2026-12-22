@@ -2,6 +2,8 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 22",p:"Ashby",c:"Trust Wallet",r:"Join Our Engineering Talent Network",ar:"شبكة المواهب الهندسية في Trust Wallet (محفظة كريبتو) - ريموت عالمي",cl:"Application form",u:"https://jobs.ashbyhq.com/trust-wallet/a0ad19ba-c92d-46c4-81ee-bd6faba464db",s:"pending",t:"fe"},
+  {d:"Dec 22",p:"Ashby",c:"Partisia Blockchain Applications",r:"Front End Developer",ar:"مطور فرونت إند في Partisia Blockchain Applications - ريموت بدون قيود على الدولة",cl:"Application form",u:"https://jobs.ashbyhq.com/partisiablockchain/7fc355e5-6020-4386-bd3c-d95d66149b08",s:"pending",t:"fe"},
   {d:"Dec 22",p:"Habr Career",c:"MobileUp",r:"AI-first, fullstack разработчик",ar:"مطور فول ستاك AI-first في MobileUp - موسكو وسانت بطرسبرغ وقازان، والعمل عن بعد متاح",cl:"Russian letter",u:"https://career.habr.com/vacancies/1000171105",s:"pending",t:"fe"},
   {d:"Dec 22",p:"Habr Career",c:"Aveds.ru",r:"Стажер AI-разработчик (fullstack) - продукты и клиентские проекты",ar:"متدرب مطور AI فول ستاك في Aveds.ru - عن بعد",cl:"Russian letter",u:"https://career.habr.com/vacancies/1000169425",s:"pending",t:"fe"},
   {d:"Dec 22",p:"Habr Career",c:"AGIMA",r:"Стажер AI-разработчик",ar:"متدرب مطور AI في AGIMA - موسكو، والعمل عن بعد متاح",cl:"Russian letter",u:"https://career.habr.com/vacancies/1000167929",s:"pending",t:"fe"},
