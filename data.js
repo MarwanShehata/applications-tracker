@@ -2,6 +2,12 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 23",p:"hh.ru",c:"Лига Цифровой Экономики",r:"Консультант по инженерному анализу",ar:"مستشار تحليل هندسي في Лига Цифровой Экономики - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/141043696",s:"pending",t:"me"},
+  {d:"Dec 23",p:"hh.ru",c:"Синтера",r:"Fullstack-разработчик (Next.js / PostgreSQL/Prisma/S3)",ar:"مطور فل ستاك (Next.js وPostgreSQL وPrisma وS3) في Синтера - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/141042617",s:"pending",t:"fe"},
+  {d:"Dec 23",p:"hh.ru",c:"RWB (Wildberries & Russ)",r:"Асессор",ar:"مقيّم (Асессор) في RWB - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140865957",s:"pending",t:"ot"},
+  {d:"Dec 23",p:"hh.ru",c:"Спорт Групп",r:"Редактор базы знаний / Технический писатель (в отдел обучения)",ar:"محرر قاعدة معرفة وكاتب تقني في Спорт Групп - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140460067",s:"pending",t:"ot"},
+  {d:"Dec 23",p:"hh.ru",c:"Спорт Групп",r:"Специалист поддержки клиентов (чат линия)",ar:"أخصائي دعم عملاء (خط الدردشة) في Спорт Групп - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140438813",s:"pending",t:"ot"},
+  {d:"Dec 23",p:"hh.ru",c:"ROSSKO",r:"Специалист технической поддержки 1-я линия",ar:"أخصائي دعم فني خط أول في ROSSKO - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140408661",s:"pending",t:"ot"},
   {d:"Dec 23",p:"hh.ru",c:"Проектинвест",r:"ИИ-инженер",ar:"من مزامنة hh.ru: ИИ-инженер в Проектинвест",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140542816",s:"rejected",t:"fe"},
   {d:"Dec 23",p:"hh.ru",c:"Латунная мастерская",r:"Латунная мастерская",ar:"من مزامنة hh.ru: Латунная мастерская",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140114057",s:"rejected",t:"me"},
   {d:"Dec 23",p:"hh.ru",c:"Leon",r:"Сотрудник выходного дня",ar:"من مزامنة hh.ru: Сотрудник выходного дня في Leon",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140170037",s:"interview",t:"ot"},
