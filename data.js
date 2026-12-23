@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 23",p:"LinkedIn",c:"Binance",r:"Full Stack Engineer (Web, Frontend Oriented), AI Facial Recognition / Identity & Security",ar:"مهندس فل ستاك (واجهات) لفرق الهوية والتعرف على الوجه في Binance، عن بُعد بالكامل",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4479960196/",s:"pending",t:"fe"},
   {d:"Dec 23",p:"LinkedIn",c:"+twe",r:"Full Stack Engineer (AI)",ar:"مهندس فل ستاك (ذكاء اصطناعي) عن بُعد، مفتوح لمصر والهند وباكستان",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4503186316/",s:"pending",t:"fe"},
   {d:"Dec 23",p:"hh.ru",c:"Melon Fashion Group",r:"Fullstack-разработчик ZARINA",ar:"مطور فل ستاك React/TS لمنصة ZARINA في Melon Fashion Group - تجارة إلكترونية، عن بعد أو هجين",cl:"Russian letter",u:"https://hh.ru/vacancy/139049221",s:"pending",t:"fe"},
   {d:"Dec 23",p:"hh.ru",c:"Future Crew",r:"React-разработчик (senior)",ar:"مطور React أول في Future Crew - React/TS/Vite/Tailwind، عن بعد أو هجين",cl:"Russian letter",u:"https://hh.ru/vacancy/140563631",s:"pending",t:"fe"},
