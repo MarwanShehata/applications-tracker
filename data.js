@@ -2,6 +2,8 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 23",p:"hh.ru",c:"Проектинвест",r:"ИИ-инженер",ar:"من مزامنة hh.ru: ИИ-инженер в Проектинвест",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140542816",s:"rejected",t:"fe"},
+  {d:"Dec 23",p:"hh.ru",c:"Латунная мастерская",r:"Латунная мастерская",ar:"من مزامنة hh.ru: Латунная мастерская",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140114057",s:"rejected",t:"me"},
   {d:"Dec 23",p:"hh.ru",c:"Leon",r:"Сотрудник выходного дня",ar:"من مزامنة hh.ru: Сотрудник выходного дня في Leon",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140170037",s:"interview",t:"ot"},
   {d:"Dec 23",p:"hh.ru",c:"Додо Пицца СПб",r:"Курьер",ar:"من مزامنة hh.ru: Курьер في Додо Пицца СПб",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/126124986",s:"pending",t:"ot"},
   {d:"Dec 23",p:"hh.ru",c:"Премьер Консалт",r:"Повар-пиццер",ar:"من مزامنة hh.ru: Повар-пиццер في Премьер Консалт",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/138059696",s:"pending",t:"ot"},
@@ -358,7 +360,7 @@ window.APPS = [
   {d:"Dec 8",p:"hh.ru",c:"ООО Опыт",r:"Инженер-конструктор (оборудование для АЭС)",ar:"Nuclear plant equipment design engineer, remote, from 160k RUB.",cl:"Approved Russian letter (mechanical)",u:"https://hh.ru/vacancy/140229986",s:"pending",t:"me"},
   {d:"Dec 8",p:"hh.ru",c:"САМОЛЕТ КОНСАЛТИНГ",r:"Инженер-разработчик промышленных уплотнительных систем",ar:"Industrial sealing systems development engineer, remote, 180-250k RUB.",cl:"Approved Russian letter (mechanical)",u:"https://hh.ru/vacancy/139663475",s:"pending",t:"me"},
   {d:"Dec 8",p:"hh.ru",c:"АПС Групп",r:"Инженер-конструктор",ar:"Design engineer, remote, 100-120k RUB.",cl:"Approved Russian letter (mechanical)",u:"https://hh.ru/vacancy/137698962",s:"pending",t:"me"},
-  {d:"Dec 8",p:"Finder.Work",c:"Латунная мастерская",r:"Конструктор мебели по заказам",ar:"Made-to-order furniture designer, remote, from Moscow.",cl:"Approved letter",u:"https://finder.work/vacancies/38630695",s:"rejected",t:"me"},
+  {d:"Dec 8",p:"Finder.Work",c:"Латунная мастерская",r:"Конструктор мебели по заказам",ar:"Made-to-order furniture designer, remote, from Moscow.",cl:"Approved letter",u:"https://finder.work/vacancies/38630695",s:"pending",t:"me"},
   {d:"Dec 8",p:"Finder.Work",c:"Сумки Верона",r:"AI-разработчик внутренних сервисов",ar:"AI-tools developer for internal services, remote.",cl:"Approved letter",u:"https://finder.work/vacancies/38674705",s:"pending",t:"fe"},
   {d:"Dec 8",p:"Finder.Work",c:"Aston",r:"Дата инженер (ученик)",ar:"Paid data engineer traineeship, no experience needed.",cl:"Approved letter",u:"https://finder.work/vacancies/38656629",s:"pending",t:"fe"},
   {d:"Dec 8",p:"Cloud.ru",c:"Cloud.ru",r:"Frontend разработчик (remote RF)",ar:"Frontend developer, remote from Russia, 2+ years experience.",cl:"CV only",u:"https://cloud.ru/career/vacancies/2829875",s:"pending",t:"fe"},
