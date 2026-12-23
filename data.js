@@ -2,6 +2,10 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 23",p:"LinkedIn",c:"Crossing Hurdles",r:"Arabic AI Rater",ar:"مقيّم ردود ذكاء اصطناعي بالعربية، عن بُعد، 12.5 دولار/ساعة، عقد 8 أسابيع",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4502930293/",s:"pending",t:"ot"},
+  {d:"Dec 23",p:"LinkedIn",c:"Appen",r:"Data Annotator Russian",ar:"مُعلِّم بيانات للغة الروسية، عن بُعد، عقد، 5.5 دولار/ساعة",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4502645559/",s:"pending",t:"ot"},
+  {d:"Dec 23",p:"LinkedIn",c:"maids.cc - AI & Tech",r:"AI Business/Data Analyst",ar:"محلل أعمال/بيانات بالذكاء الاصطناعي، دوام كامل عن بُعد للمقيمين في مصر",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4503653419/",s:"pending",t:"ot"},
+  {d:"Dec 23",p:"LinkedIn",c:"Tribe",r:"Affiliate Manager (Arabic Speaking)",ar:"مدير شركاء أفلييت (iGaming)، عربي وإنجليزي، عن بُعد بالكامل",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4488956614/",s:"pending",t:"ot"},
   {d:"Dec 23",p:"hh.ru",c:"Лига Цифровой Экономики",r:"Консультант по инженерному анализу",ar:"مستشار تحليل هندسي في Лига Цифровой Экономики - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/141043696",s:"pending",t:"me"},
   {d:"Dec 23",p:"hh.ru",c:"Синтера",r:"Fullstack-разработчик (Next.js / PostgreSQL/Prisma/S3)",ar:"مطور فل ستاك (Next.js وPostgreSQL وPrisma وS3) في Синтера - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/141042617",s:"pending",t:"fe"},
   {d:"Dec 23",p:"hh.ru",c:"RWB (Wildberries & Russ)",r:"Асессор",ar:"مقيّم (Асессор) في RWB - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140865957",s:"pending",t:"ot"},
