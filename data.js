@@ -2,6 +2,15 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 24",p:"LinkedIn",c:"Machina+",r:"Full Stack Developer (Contract)",ar:"مطور فل ستاك (Next.js وTypeScript) على قاعدة كود منصة سوق قائمة، عن بُعد",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4503810180/",s:"pending",t:"fe"},
+  {d:"Dec 24",p:"hh.ru",c:"TRACE studio",r:"QA / Специалист по тестированию",ar:"أخصائي ضمان جودة (QA) في TRACE studio - سانت بطرسبرغ",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140973639",s:"pending",t:"ot"},
+  {d:"Dec 24",p:"hh.ru",c:"Глушкова Ксения Евгеньевна",r:"Manual QA Engineer (Mobile | Web)",ar:"مهندس ضمان جودة يدوي (موبايل وويب) - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/141045223",s:"pending",t:"ot"},
+  {d:"Dec 24",p:"hh.ru",c:"ЦО Коалиция",r:"Тестировщик-QA Engineer",ar:"مهندس اختبار QA في ЦО Коалиция - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/141002968",s:"pending",t:"ot"},
+  {d:"Dec 24",p:"hh.ru",c:"Winline. IT & TECH",r:"Technical writer / Технический писатель",ar:"كاتب تقني في Winline - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140605940",s:"pending",t:"ot"},
+  {d:"Dec 24",p:"hh.ru",c:"Первый Бит",r:"Специалист технической поддержки (L1 / IT-компания PremiumBonus)",ar:"أخصائي دعم فني مستوى أول (L1) في Первый Бит - فولغوغراد",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140295411",s:"pending",t:"ot"},
+  {d:"Dec 24",p:"hh.ru",c:"Информационные системы и сервисы",r:"Специалист технической поддержки (Специалист отдела сопровождения ГИС)",ar:"أخصائي دعم فني لقسم مرافقة أنظمة ГИС - نوفوسيبيرسك",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140099196",s:"pending",t:"ot"},
+  {d:"Dec 24",p:"hh.ru",c:"Инвестиционный дом D8",r:"Инженер по тестированию ПО",ar:"مهندس اختبار برمجيات في Инвестиционный дом D8 - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/141051346",s:"pending",t:"ot"},
+  {d:"Dec 24",p:"hh.ru",c:"K2 Тех",r:"QA-инженер",ar:"مهندس QA في K2 Тех - موسكو",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140393266",s:"pending",t:"ot"},
   {d:"Dec 23",p:"LinkedIn",c:"Crossing Hurdles",r:"Arabic AI Rater",ar:"مقيّم ردود ذكاء اصطناعي بالعربية، عن بُعد، 12.5 دولار/ساعة، عقد 8 أسابيع",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4502930293/",s:"pending",t:"ot"},
   {d:"Dec 23",p:"LinkedIn",c:"Appen",r:"Data Annotator Russian",ar:"مُعلِّم بيانات للغة الروسية، عن بُعد، عقد، 5.5 دولار/ساعة",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4502645559/",s:"pending",t:"ot"},
   {d:"Dec 23",p:"LinkedIn",c:"maids.cc - AI & Tech",r:"AI Business/Data Analyst",ar:"محلل أعمال/بيانات بالذكاء الاصطناعي، دوام كامل عن بُعد للمقيمين في مصر",cl:"No letter (platform application)",u:"https://www.linkedin.com/jobs/view/4503653419/",s:"pending",t:"ot"},
