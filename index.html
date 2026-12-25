@@ -48,29 +48,65 @@
   .todo ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
   .todo li label { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; line-height: 1.65; color: #cbd5e1; cursor: pointer; }
   .todo li input[type=checkbox] { margin-top: 4px; flex: 0 0 auto; accent-color: #15803d; cursor: pointer; }
-  .todo li input:checked + span { text-decoration: line-through; opacity: .5; }
+  .todo li input:checked + span, .todo li input:checked ~ .tl { text-decoration: line-through; opacity: .5; }
+  select.status.action { background: #ea580c; color: #fff7ed; }
+  .todo ul { gap: 7px; }
+  .todo li details { background: #0f172a; border: 1px solid #24314d; border-radius: 9px; padding: 0 11px; }
+  .todo li summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px 0; list-style: none; font-size: .85rem; color: #cbd5e1; line-height: 1.5; }
+  .todo li summary::-webkit-details-marker { display: none; }
+  .todo li summary::after { content: "\25BE"; margin-left: auto; color: #64748b; font-size: .8rem; flex: 0 0 auto; }
+  .todo li details[open] summary::after { transform: rotate(180deg); }
+  .todo li summary .dl { color: #fbbf24; font-size: .74rem; white-space: nowrap; margin-left: 4px; }
+  .todo li summary .grp { color: #64748b; font-size: .72rem; }
+  .todo li .bd { padding: 2px 0 11px 0; border-top: 1px solid #1e293b; margin-top: 2px; }
+  .todo li .bd ul { display: block; }
+  .todo li .bd li { font-size: .8rem; color: #94a3b8; line-height: 1.75; margin-top: 6px; }
+  .todo li .bd b { color: #e2e8f0; font-weight: 600; }
+  .todo li .bd a { color: #60a5fa; word-break: break-all; }
+  .todo h3 { font-size: .82rem; color: #94a3b8; font-weight: 600; margin: 14px 0 7px; letter-spacing: .02em; }
+  .todo h3:first-of-type { margin-top: 2px; }
+
   @media (max-width: 720px) { .hide-m, .hide-s { display: none; } body { padding: 10px; } h1 { font-size: 1.25rem; } table { font-size: .8rem; } th, td { padding: 7px 5px; } .dt { display: block; color: #94a3b8; font-size: .72rem; margin-top: 2px; } select.status { font-size: .7rem; padding: 2px 5px; } }
 </style>
 </head>
 <body>
 <h1>Job Applications Tracker</h1>
-<div class="sub">Data last updated 24 December 2026. Status changes are saved on your device.</div>
+<div class="sub">Data last updated 25 December 2026. Status changes are saved on your device.</div>
 <div class="todo">
-  <h2>Open items as of 24 December</h2>
+  <h2>Open items as of 25 December</h2>
+  <h3>مستني منك — your move (16)</h3>
   <ul id="todo">
-    <li><label><input type="checkbox" data-n="34"><span><b>ГК АНТ</b>: بعت بورتفوليو التصميم الميكانيكي ورد على أسئلتها، وعرض أي يوم الأسبوع ده — مستنيين ميعاد منها.</span></label></li>
-    <li><label><input type="checkbox" data-n="35"><span><b>LENIVINS.AI</b>: محتاج يقرر يعمل الـ test task والـ questionnaire ولا لأ. ردهم في ٣–٤ أيام.</span></label></li>
-    <li><label><input type="checkbox" data-n="37"><span><b>Robusta و SSC-HR (Workable)</b>: الفورم بيقبل كل حاجة وبعدين مابيعملش submit — محتاجين كليك منه هو.</span></label></li>
-    <li><label><input type="checkbox" data-n="38"><span><b>Plazma-Online</b>: "test task" على IP غريب وبورت غير معتاد و٢٤ ساعة تايمر — مش هنفتحه، علامة مش نضيفة.</span></label></li>
-    <li><label><input type="checkbox" data-n="32"><span><b>micro1</b>: فاضل بس توثيق الهوية. بيطلبوا بطاقة حكومية أصلية قدام الكاميرا عن طريق مزوّد خارجي، ومش بيقبلوا الهوية الرقمية ولا صورة ممسوحة.</span></label></li>
-    <li><label><input type="checkbox" data-n="33"><span><b>hh.ru</b>: شات Кастом Инжиниринг (Инженер-конструктор) — مساعد hh سأل «вы знаете нормы пожарной безопасности؟» ولسه من غير رد. سؤال норм промышленной безопасности اتجاوب عليه ٢٢ ديسمبر.</span></label></li>
-    <li><label><input type="checkbox" data-n="22"><span><b>Elvtr</b> مبيعات: محتاج يسجل إجابة صوتية أو فيديو.</span></label></li>
-    <li><label><input type="checkbox" data-n="23"><span><b>Scale Army ×٤</b>: واقفين على الفيديو بتاعه.</span></label></li>
-    <li><label><input type="checkbox" data-n="24"><span><b>Wellfound</b>: محتاج إعادة تعيين الباسورد.</span></label></li>
-    <li><label><input type="checkbox" data-n="25"><span><b>Base360</b>: المقالات بكلماته هو.</span></label></li>
-    <li><label><input type="checkbox" data-n="39"><span><b>Turing</b>: فاضل assessment بعد التقديم على وظيفة Python — على ناحيته.</span></label></li>
-    <li><label><input type="checkbox" data-n="40"><span><b>Mindrift</b>: الحساب اتفعّل، محتاج يعدّي خطوات التأهيل في مشروع عشان يفتح الشغل المدفوع.</span></label></li>
-    <li><label><input type="checkbox" data-n="26"><span><b>Preply</b>: محتاج مواصفات اللابتوب وسرعة النت.</span></label></li>
+    <li><details><summary><input type="checkbox" data-n="42" onclick="event.stopPropagation()"><span class="tl"><b>micro1 — Robotics Machined Components</b></span><span class="dl">due Sat 26 Dec 14:31</span></summary><div class="bd"><ul><li><b>الواقف:</b> مقابلة صوتية بالـAI، حوالي ٣٠ دقيقة + تمرين كود للمهندسين، كاميرا ومايك، إنجليزي، Chrome على ديسكتوب.</li><li><b>الدور:</b> عليك أنت — مفيش حد يقدر يعملها بدالك.</li><li><b>الموعد:</b> السبت ٢٦ ديسمبر ١٤:٣١ بتوقيت موسكو (٤٨ ساعة من الدعوة اللي جت ٢٤ ديسمبر ١٤:٣١).</li><li><b>اللينك:</b> <a href="https://docs.google.com/document/d/1zBYa1WtqD781MU8YHAvLY3pDQR9Nkjok/edit" target="_blank" rel="noopener">micro1 interview prep sheet</a> — وابدأ من الـ dashboard بتاع micro1.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="43" onclick="event.stopPropagation()"><span class="tl"><b>micro1 — Consumer Electronics</b></span><span class="dl">due Sat 26 Dec 18:56</span></summary><div class="bd"><ul><li><b>الواقف:</b> نفس الشكل: مقابلة صوتية بالـAI، كاميرا ومايك، إنجليزي، ديسكتوب.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> السبت ٢٦ ديسمبر ١٨:٥٦ بتوقيت موسكو.</li><li><b>اللينك:</b> <a href="https://docs.google.com/document/d/1zBYa1WtqD781MU8YHAvLY3pDQR9Nkjok/edit" target="_blank" rel="noopener">micro1 interview prep sheet</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="41" onclick="event.stopPropagation()"><span class="tl"><b>ДИСЕНТ — Junior QA / مساعد مدير مشاريع</b></span><span class="dl">كويز ١٩ سؤال</span></summary><div class="bd"><ul><li><b>الواقف:</b> كويز من ١٩ سؤال، محاولة واحدة بس، العداد يبدأ أول ما تدوس «Начать тест»، حوالي ١٠ دقايق.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> مفيش ديدلاين مكتوب؛ الرد جه ٢٤ ديسمبر ١٦:١٥.</li><li><b>اللينك:</b> <a href="https://hr.octanecode.org/?quiz=pmassistant-screening" target="_blank" rel="noopener">hr.octanecode.org — الكويز</a> · <a href="https://hh.ru/vacancy/140357135" target="_blank" rel="noopener">الشات على hh</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="39" onclick="event.stopPropagation()"><span class="tl"><b>Turing — Senior SWE Python (37595)</b></span><span class="dl">اختبارين</span></summary><div class="bd"><ul><li><b>الواقف:</b> اختبارين assessments على المنصة قبل ما الطلب يتحرك.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> مفيش ديدلاين معلن؛ التقديم ٢٤ ديسمبر.</li><li><b>اللينك:</b> <a href="https://work.turing.com/dashboard/job-application/37595" target="_blank" rel="noopener">work.turing.com — الطلب</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="44" onclick="event.stopPropagation()"><span class="tl"><b>DataAnnotation — Programming assessment</b></span><span class="dl">محاولة واحدة</span></summary><div class="bd"><ul><li><b>الواقف:</b> assessment واحد للـProgramming Projects (Software Engineer، لحد $150+/س)، محاولة واحدة، ومكتوب صريح «من غير LLM».</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> مفيش ديدلاين؛ البروفايل خلص ٢٤ ديسمبر.</li><li><b>اللينك:</b> <a href="https://www.dataannotation.tech/" target="_blank" rel="noopener">dataannotation.tech</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="48" onclick="event.stopPropagation()"><span class="tl"><b>Alignerr — Software Engineer, Project Creation</b></span><span class="dl">خطوتين</span></summary><div class="bd"><ul><li><b>الواقف:</b> خطوتين ناقصين في المشروع عشان الشغل المدفوع يفتح.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> مفيش ديدلاين.</li><li><b>اللينك:</b> <a href="https://alignerr.com/" target="_blank" rel="noopener">alignerr.com</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="40" onclick="event.stopPropagation()"><span class="tl"><b>Mindrift</b></span><span class="dl">تأهيل</span></summary><div class="bd"><ul><li><b>الواقف:</b> الحساب اتفعّل، محتاج تعدّي خطوات التأهيل في مشروع معيّن عشان يفتح الشغل المدفوع.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> مفيش ديدلاين.</li><li><b>اللينك:</b> من الـ dashboard بتاع Mindrift.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="46" onclick="event.stopPropagation()"><span class="tl"><b>hh.ru — الكابتشا</b></span><span class="dl">واقفة</span></summary><div class="bd"><ul><li><b>الواقف:</b> من ٢٤ ديسمبر الظهر hh بيطلب كابتشا مع كل تقديم؛ واحد بيعدّي وبعدين يقفل تاني.</li><li><b>الدور:</b> عليك أنت — قلت هتعملها.</li><li><b>الموعد:</b> مستعجل: ١٢ خطاب جاهزين مستنيين (ГКУ Инфогород، СВОЙ، РОСНАО، 1С-КСУ، Foxible...).</li><li><b>اللينك:</b> <a href="https://hh.ru/applicant/negotiations" target="_blank" rel="noopener">hh.ru</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="35" onclick="event.stopPropagation()"><span class="tl"><b>LENIVINS.AI — AI Intern Product Builder</b></span><span class="dl">قرار</span></summary><div class="bd"><ul><li><b>الواقف:</b> محتاج تقرر: تعمل الـtest task والـquestionnaire ولا لأ.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> قالوا ردهم في ٣–٤ أيام من ٢٢ ديسمبر، يعني حوالي ٢٦ ديسمبر.</li><li><b>اللينك:</b> <a href="https://hh.ru/vacancy/140539464" target="_blank" rel="noopener">الوظيفة على hh</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="32" onclick="event.stopPropagation()"><span class="tl"><b>micro1 — توثيق الهوية</b></span><span class="dl">بطاقة حكومية</span></summary><div class="bd"><ul><li><b>الواقف:</b> توثيق الهوية ببطاقة حكومية أصلية قدام الكاميرا عن طريق مزوّد خارجي؛ مش بيقبلوا هوية رقمية ولا صورة ممسوحة.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> مفيش ديدلاين، بس من غيره مفيش تعاقد.</li><li><b>اللينك:</b> من إعدادات الحساب على micro1.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="33" onclick="event.stopPropagation()"><span class="tl"><b>Кастом Инжиниринг — سؤال مساعد hh</b></span><span class="dl">بدون رد</span></summary><div class="bd"><ul><li><b>الواقف:</b> مساعد hh سأل «вы знаете нормы пожарной безопасности؟» ولسه من غير رد. (سؤال норм промышленной безопасности اتجاوب ٢٢ ديسمبر.)</li><li><b>الدور:</b> عليك أنت — إجابة قصيرة وصادقة.</li><li><b>الموعد:</b> الشات مفتوح من ٢٤ ديسمبر.</li><li><b>اللينك:</b> <a href="https://hh.ru/vacancy/140588675" target="_blank" rel="noopener">الوظيفة على hh</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="37" onclick="event.stopPropagation()"><span class="tl"><b>Robusta + SSC-HR (Workable)</b></span><span class="dl">submit واقف</span></summary><div class="bd"><ul><li><b>الواقف:</b> الفورم بيقبل كل حاجة وبعدين مابيعملش submit — محتاج كليك منك إنت على جهازك.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> التقديم ٢١ ديسمبر، لسه واقف.</li><li><b>اللينك:</b> <a href="https://apply.workable.com/robusta/j/0DA713AF95" target="_blank" rel="noopener">Robusta — Workable</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="22" onclick="event.stopPropagation()"><span class="tl"><b>Elvtr — مبيعات</b></span><span class="dl">تسجيل صوتي</span></summary><div class="bd"><ul><li><b>الواقف:</b> محتاج تسجل إجابة صوتية أو فيديو.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> مفيش ديدلاين.</li><li><b>اللينك:</b> من رسالة الشركة.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="23" onclick="event.stopPropagation()"><span class="tl"><b>Scale Army ×٤</b></span><span class="dl">فيديو</span></summary><div class="bd"><ul><li><b>الواقف:</b> الأربع طلبات واقفين على الفيديو بتاعك.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> مفيش ديدلاين.</li><li><b>اللينك:</b> من رسايل المنصة.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="45" onclick="event.stopPropagation()"><span class="tl"><b>OpenTrain</b></span><span class="dl">قرار + مقابلات</span></summary><div class="bd"><ul><li><b>الواقف:</b> حاجتين: (١) البلد — سيبها روسيا ولا حوّلها مصر؟ (٢) مقابلة AI مكتوبة لـFrontend Engineer (Conmon) ناقصة استكمال، وواحدة Arabic conversational reviewer.</li><li><b>الدور:</b> عليك أنت — القرار والمقابلات.</li><li><b>الموعد:</b> مفيش ديدلاين.</li><li><b>اللينك:</b> <a href="https://opentrain.ai/" target="_blank" rel="noopener">opentrain.ai</a> — النافذة بتفتح فاضية عندنا، لازم من متصفحك.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="47" onclick="event.stopPropagation()"><span class="tl"><b>Mercor — CORE + MacBook</b></span><span class="dl">قرار</span></summary><div class="bd"><ul><li><b>الواقف:</b> سؤال الـMacBook (كل فرص Mercor مكتوب عليها لازم MacBook)، ومقابلة CORE ١٢ دقيقة كاميرا ومايك.</li><li><b>الدور:</b> عليك أنت.</li><li><b>الموعد:</b> مفيش ديدلاين.</li><li><b>اللينك:</b> <a href="https://work.mercor.com/home?tab=assessments" target="_blank" rel="noopener">work.mercor.com</a></li></ul></div></details></li>
+  </ul>
+  <h3>مستني منهم — waiting on them (5)</h3>
+  <ul>
+    <li><details><summary><input type="checkbox" data-n="34" onclick="event.stopPropagation()"><span class="tl"><b>ГК АНТ</b></span><span class="dl">مستني ميعاد</span></summary><div class="bd"><ul><li><b>الواقف:</b> بعت بورتفوليو التصميم الميكانيكي ورد على أسئلتها وعرض أي يوم الأسبوع ده — مستنيين ميعاد المقابلة منها.</li><li><b>الدور:</b> هم.</li><li><b>الموعد:</b> لو عدّى الأسبوع من غير رد، اعمله follow-up.</li><li><b>اللينك:</b> الشات على hh.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="50" onclick="event.stopPropagation()"><span class="tl"><b>Imlight</b></span><span class="dl">مستني رد</span></summary><div class="bd"><ul><li><b>الواقف:</b> سألوا على الـCV ووصفوا الدور (ميكانيكا + كهرباء)، وانت بعتلهم الـCV في ٢٢ ديسمبر وسألتهم سؤال.</li><li><b>الدور:</b> هم.</li><li><b>الموعد:</b> من ٢٢ ديسمبر.</li><li><b>اللينك:</b> <a href="https://www.imlight.ru/about_us/jobs/inzhener-konstruktor/" target="_blank" rel="noopener">imlight.ru — الوظيفة</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="51" onclick="event.stopPropagation()"><span class="tl"><b>Плазмацентр</b></span><span class="dl">follow-up</span></summary><div class="bd"><ul><li><b>الواقف:</b> follow-up اتبعت على office@plasmacentre.ru، ومفيش رد.</li><li><b>الدور:</b> هم.</li><li><b>الموعد:</b> اتبعت ٢٣ ديسمبر.</li><li><b>اللينك:</b> الإيميل عندك في Outlook.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="52" onclick="event.stopPropagation()"><span class="tl"><b>Turing — ٣ طلبات in review</b></span><span class="dl">مراجعة</span></summary><div class="bd"><ul><li><b>الواقف:</b> CAD &amp; Simulation Engineer، Engineering Design and Simulation Consultant، AI Benchmark Quality Reviewer — كلهم تحت المراجعة.</li><li><b>الدور:</b> هم.</li><li><b>الموعد:</b> اتقدموا ٢٤ ديسمبر.</li><li><b>اللينك:</b> <a href="https://work.turing.com/dashboard" target="_blank" rel="noopener">work.turing.com — dashboard</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="53" onclick="event.stopPropagation()"><span class="tl"><b>micro1 — Mechanical CAD Design Expert</b></span><span class="dl">بدون دعوة</span></summary><div class="bd"><ul><li><b>الواقف:</b> اتقدم ٢٤ ديسمبر ($60–90/س، ١٠+ س/أسبوع)؛ لسه مفيش دعوة مقابلة. الدعوة القديمة (١٩ ديسمبر) انتهت.</li><li><b>الدور:</b> هم.</li><li><b>الموعد:</b> مفيش.</li><li><b>اللينك:</b> <a href="https://jobs.micro1.ai/post/db7d43a7-65e5-495c-91d7-fef54e971932" target="_blank" rel="noopener">jobs.micro1.ai</a></li></ul></div></details></li>
+  </ul>
+  <h3>قرارات صغيرة (4)</h3>
+  <ul>
+    <li><details><summary><input type="checkbox" data-n="24" onclick="event.stopPropagation()"><span class="tl"><b>Wellfound</b></span><span class="dl">باسورد</span></summary><div class="bd"><ul><li><b>الواقف:</b> محتاج إعادة تعيين الباسورد.</li><li><b>الدور:</b> عليك أنت.</li><li><b>اللينك:</b> <a href="https://wellfound.com/" target="_blank" rel="noopener">wellfound.com</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="25" onclick="event.stopPropagation()"><span class="tl"><b>Base360</b></span><span class="dl">مقالات</span></summary><div class="bd"><ul><li><b>الواقف:</b> المقالات المطلوبة لازم تبقى بكلماتك إنت.</li><li><b>الدور:</b> عليك أنت.</li><li><b>اللينك:</b> من رسالة الشركة.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="38" onclick="event.stopPropagation()"><span class="tl"><b>Plazma-Online — قرار: تتجاهل</b></span><span class="dl">مش نفتحه</span></summary><div class="bd"><ul><li><b>الواقف:</b> «test task» جاي من IP غريب وبورت غير معتاد ومعاه تايمر ٢٤ ساعة — علامة مش نضيفة.</li><li><b>الدور:</b> قرارك: بلاش نفتحه.</li><li><b>اللينك:</b> <a href="https://hh.ru/vacancy/140595707" target="_blank" rel="noopener">الوظيفة على hh</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="26" onclick="event.stopPropagation()"><span class="tl"><b>Preply — قرار: تسيبه</b></span><span class="dl">تدريس</span></summary><div class="bd"><ul><li><b>الواقف:</b> تدريس، وإنت قلت لأ على التدريس.</li><li><b>الدور:</b> قرارك: تتقفل.</li><li><b>اللينك:</b> <a href="https://preply.com/" target="_blank" rel="noopener">preply.com</a></li></ul></div></details></li>
   </ul>
 </div>
 <div class="stats" id="stats"></div>
@@ -87,6 +123,7 @@
     <option value="">Status: all</option>
     <option value="pending">Applied</option>
     <option value="replied">Replied</option>
+    <option value="action">Action Pending</option>
     <option value="interview">Interview</option>
     <option value="rejected">Rejected</option>
     <option value="ghosted">Ghosted</option>
@@ -111,13 +148,13 @@
   Note: hh.ru applications from 4 December and earlier are listed under the names recorded at the time. The full list with its official status is on the
   <a href="https://spb.hh.ru/applicant/negotiations">hh.ru responses page</a> (sign-in required).
   Avito links open if you are signed in to Avito.
-  <br>States: Applied, Replied, Interview, Rejected, and Ghosted (applied 14 or more days ago with no reply). Selection, Accepted and Archived appear when a row is in one of those. "Changed" is the date hh last moved the application, or the application date where nothing has moved since.
+  <br>States: Applied, Action Pending (the next move is his, not the employer\u2019s: a test, questions, an interview to book, a document to send), Replied, Interview, Rejected, and Ghosted (applied 14 or more days ago with no reply). Selection, Accepted and Archived appear when a row is in one of those. "Changed" is the date hh last moved the application, or the application date where nothing has moved since.
 </div>
 <script src="data.js"></script>
 <script>
 (function(){
-  var LABELS = {pending:"Applied", replied:"Replied", interview:"Interview", rejected:"Rejected", ghosted:"Ghosted", comp:"Selection", accepted:"Accepted", archived:"Archived"};
-  var ORDER = ["pending","replied","interview","rejected","ghosted","comp","accepted","archived"];
+  var LABELS = {pending:"Applied", replied:"Replied", action:"Action Pending", interview:"Interview", rejected:"Rejected", ghosted:"Ghosted", comp:"Selection", accepted:"Accepted", archived:"Archived"};
+  var ORDER = ["pending","action","replied","interview","rejected","ghosted","comp","accepted","archived"];
   var TRACKS = {fe:"Frontend", me:"Mechanical", ot:"Other"};
   var GHOST_DAYS = 14;
   var MONTHS = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
@@ -147,7 +184,7 @@
     var c = {total: APPS.length};
     APPS.forEach(function(a, i){ var k = stateOf(a, i); c[k] = (c[k] || 0) + 1; });
     var cur = document.getElementById("st").value;
-    var chips = [["Total",""],["Applied","pending"],["Replied","replied"],["Interview","interview"],["Rejected","rejected"],["Ghosted","ghosted"]];
+    var chips = [["Total",""],["Applied","pending"],["Action Pending","action"],["Replied","replied"],["Interview","interview"],["Rejected","rejected"],["Ghosted","ghosted"]];
     if (c.comp) chips.push(["Selection","comp"]);
     if (c.accepted) chips.push(["Accepted","accepted"]);
     if (c.archived) chips.push(["Archived","archived"]);
@@ -218,10 +255,10 @@
 </script>
 <script>
 (function(){
-  var boxes = document.querySelectorAll("#todo input[type=checkbox]");
+  var boxes = document.querySelectorAll(".todo input[type=checkbox]");
   var state = {};
   try { state = JSON.parse(localStorage.getItem("trackerNotes") || "{}"); } catch(e) {}
-  document.querySelectorAll("#todo a").forEach(function(a){ a.addEventListener("click", function(e){ e.stopPropagation(); }); });
+  document.querySelectorAll(".todo a").forEach(function(a){ a.addEventListener("click", function(e){ e.stopPropagation(); }); });
   boxes.forEach(function(b){
     var n = b.getAttribute("data-n");
     if (state[n]) b.checked = true;
