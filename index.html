@@ -23,9 +23,16 @@
   .filters input { flex: 1; min-width: 160px; }
   table { width: 100%; border-collapse: collapse; font-size: .88rem; }
   th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #1e293b; vertical-align: top; }
-  th { color: #94a3b8; font-size: .78rem; position: sticky; top: 0; background: #0f172a; }
+  th { color: #94a3b8; font-size: .78rem; position: sticky; top: 0; background: #0f172a; z-index: 3; box-shadow: inset 0 -1px 0 #1e293b; }
   tr:hover td { background: #16203a; }
-  .wrap { overflow-x: auto; }
+  th.pin, td.pin { background: #0f172a; }
+  th.pin-d, td.pin-d { position: sticky; left: 0; z-index: 2; }
+  th.pin-d { z-index: 4; }
+  td.pin-d { box-shadow: 1px 0 0 #1e293b; }
+  mark { background: #fbbf24; color: #0f172a; padding: 0 1px; }
+  .cnt { align-self: center; min-width: 66px; text-align: right; color: #94a3b8; font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cnt.on { color: #fbbf24; }
+  .wrap { overflow: auto; max-height: calc(100vh - 120px); }
   .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; white-space: nowrap; }
   .tag.fe { background: #1d4ed8; color: #dbeafe; }
   .tag.me { background: #b45309; color: #fef3c7; }
@@ -67,7 +74,21 @@
   .todo h3 { font-size: .82rem; color: #94a3b8; font-weight: 600; margin: 14px 0 7px; letter-spacing: .02em; }
   .todo h3:first-of-type { margin-top: 2px; }
 
-  @media (max-width: 720px) { .hide-m, .hide-s { display: none; } body { padding: 10px; } h1 { font-size: 1.25rem; } table { font-size: .8rem; } th, td { padding: 7px 5px; } .dt { display: block; color: #94a3b8; font-size: .72rem; margin-top: 2px; } select.status { font-size: .7rem; padding: 2px 5px; } }
+  @media (max-width: 720px) {
+    .hide-m, .hide-s { display: none; }
+    .wrap { max-height: 68vh; }
+    th.pin-d, td.pin-d { position: static; z-index: auto; box-shadow: none; }
+    th.pin-c, td.pin-c { position: sticky; left: 0; z-index: 2; }
+    th.pin-c { z-index: 4; }
+    td.pin-c { box-shadow: 1px 0 0 #1e293b; }
+    body { padding: 10px; }
+    h1 { font-size: 1.25rem; }
+    table { font-size: .8rem; }
+    th, td { padding: 7px 5px; }
+    .dt { display: block; color: #94a3b8; font-size: .72rem; margin-top: 2px; }
+    select.status { font-size: .7rem; padding: 2px 5px; }
+    .cnt { min-width: 58px; font-size: .75rem; }
+  }
 </style>
 </head>
 <body>
@@ -114,6 +135,7 @@
 <div class="stats" id="stats"></div>
 <div class="filters">
   <input id="q" type="search" placeholder="Search company, role or description...">
+  <span class="cnt" id="cnt" aria-live="polite"></span>
   <select id="track">
     <option value="">Track: all</option>
     <option value="fe">Frontend</option>
@@ -138,7 +160,7 @@
   <table>
     <thead>
       <tr>
-        <th class="hide-s">Date</th><th class="hide-s">Changed</th><th class="hide-s">Platform</th><th>Company</th><th>Role</th>
+        <th class="hide-s pin pin-d">Date</th><th class="hide-s">Changed</th><th class="hide-s">Platform</th><th class="pin pin-c">Company</th><th>Role</th>
         <th class="hide-m">Description</th><th class="hide-m">Cover letter</th>
         <th class="hide-s">Link</th><th class="hide-s">Track</th><th>Status</th>
       </tr>
@@ -197,27 +219,60 @@
     }).join("");
   }
 
+  var ESC = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"};
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ESC[c]; }); }
+  function hl(text, toks){
+    text = String(text == null ? "" : text);
+    if (!toks.length) return esc(text);
+    var low = text.toLowerCase(), hits = [];
+    toks.forEach(function(t){
+      var i = 0;
+      while (true) {
+        var j = low.indexOf(t, i);
+        if (j === -1) break;
+        hits.push([j, j + t.length]);
+        i = j + t.length;
+      }
+    });
+    if (!hits.length) return esc(text);
+    hits.sort(function(a, b){ return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [];
+    hits.forEach(function(h){
+      var last = merged[merged.length - 1];
+      if (last && h[0] <= last[1]) { if (h[1] > last[1]) last[1] = h[1]; }
+      else merged.push([h[0], h[1]]);
+    });
+    var out = "", p = 0;
+    merged.forEach(function(h){
+      out += esc(text.slice(p, h[0])) + "<mark>" + esc(text.slice(h[0], h[1])) + "</mark>";
+      p = h[1];
+    });
+    return out + esc(text.slice(p));
+  }
+
   function render(){
     var q = document.getElementById("q").value.trim().toLowerCase();
+    var toks = q ? q.split(/\s+/).filter(function(t){ return t.length > 0; }) : [];
     var tr = document.getElementById("track").value;
     var pl = platSel.value;
     var st = document.getElementById("st").value;
-    var html = "";
+    var html = "", shown = 0;
     APPS.forEach(function(a, i){
       var state = stateOf(a, i);
       if (tr && a.t !== tr) return;
       if (pl && a.p !== pl) return;
       if (st && state !== st) return;
       if (q && (a.c+" "+a.r+" "+a.ar+" "+a.p+" "+a.d).toLowerCase().indexOf(q) === -1) return;
+      shown++;
       html += "<tr>" +
-        '<td class="hide-s">'+a.d+"</td>" +
-        '<td class="hide-s">'+(a.x || a.d)+"</td>" +
-        '<td class="hide-s">'+a.p+"</td>" +
-        '<td>'+a.c+'<span class="dt">'+a.d+"</span></td>" +
-        '<td><a href="'+a.u+'" target="_blank" rel="noopener">'+a.r+"</a></td>" +
-        '<td class="hide-m">'+a.ar+"</td>" +
-        '<td class="hide-m">'+a.cl+"</td>" +
-        '<td class="hide-s"><a href="'+a.u+'" target="_blank" rel="noopener">Open</a></td>' +
+        '<td class="hide-s pin pin-d">'+esc(a.d)+"</td>" +
+        '<td class="hide-s">'+esc(a.x || a.d)+"</td>" +
+        '<td class="hide-s">'+esc(a.p)+"</td>" +
+        '<td class="pin pin-c">'+hl(a.c, toks)+'<span class="dt">'+esc(a.d)+"</span></td>" +
+        '<td><a href="'+esc(a.u)+'" target="_blank" rel="noopener">'+hl(a.r, toks)+"</a></td>" +
+        '<td class="hide-m">'+hl(a.ar, toks)+"</td>" +
+        '<td class="hide-m">'+esc(a.cl)+"</td>" +
+        '<td class="hide-s"><a href="'+esc(a.u)+'" target="_blank" rel="noopener">Open</a></td>' +
         '<td class="hide-s"><span class="tag '+a.t+'">'+(TRACKS[a.t]||a.t)+"</span></td>" +
         '<td><select class="status '+state+'" data-i="'+i+'">' +
           ORDER.map(function(k){
@@ -227,6 +282,9 @@
       "</tr>";
     });
     document.getElementById("rows").innerHTML = html;
+    var cnt = document.getElementById("cnt");
+    cnt.textContent = shown + " / " + APPS.length;
+    cnt.className = (q || tr || pl || st) ? "cnt on" : "cnt";
   }
 
   document.getElementById("rows").addEventListener("change", function(e){
