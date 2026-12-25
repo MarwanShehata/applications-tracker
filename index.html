@@ -22,14 +22,13 @@
   .filters input, .filters select { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
   .filters input { flex: 1; min-width: 160px; }
   table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #1e293b; vertical-align: top; }
+  th, td { padding: 9px 7px; text-align: left; border-bottom: 1px solid #1e293b; vertical-align: top; }
   th { color: #94a3b8; font-size: .78rem; position: sticky; top: 0; background: #0f172a; z-index: 3; box-shadow: inset 0 -1px 0 #1e293b; }
   tr:hover td { background: #16203a; }
   th.pin, td.pin { background: #0f172a; }
   th.pin-d, td.pin-d { position: sticky; left: 0; z-index: 2; }
-  th.pin-c, td.pin-c { position: sticky; left: var(--pinw, 0px); z-index: 2; }
-  th.pin-d, th.pin-c { z-index: 4; }
-  td.pin-d, td.pin-c { box-shadow: 1px 0 0 #1e293b; }
+  th.pin-d { z-index: 4; }
+  td.pin-d { box-shadow: 1px 0 0 #1e293b; }
   mark { background: #fbbf24; color: #0f172a; padding: 0 1px; }
   .cnt { align-self: center; min-width: 66px; text-align: right; color: #94a3b8; font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .cnt.on { color: #fbbf24; }
@@ -79,7 +78,9 @@
     .hide-m, .hide-s { display: none; }
     .wrap { max-height: 68vh; }
     th.pin-d, td.pin-d { position: static; z-index: auto; box-shadow: none; }
-    th.pin-c, td.pin-c { left: 0; }
+    th.pin-c, td.pin-c { position: sticky; left: 0; z-index: 2; }
+    th.pin-c { z-index: 4; }
+    td.pin-c { box-shadow: 1px 0 0 #1e293b; }
     body { padding: 10px; }
     h1 { font-size: 1.25rem; }
     table { font-size: .8rem; }
@@ -284,15 +285,7 @@
     var cnt = document.getElementById("cnt");
     cnt.textContent = shown + " / " + APPS.length;
     cnt.className = (q || tr || pl || st) ? "cnt on" : "cnt";
-    setPin();
   }
-
-  function setPin(){
-    var d = document.querySelector("thead th.pin-d");
-    var w = d ? d.getBoundingClientRect().width : 0;
-    document.documentElement.style.setProperty("--pinw", (w ? Math.round(w) : 0) + "px");
-  }
-  window.addEventListener("resize", setPin);
 
   document.getElementById("rows").addEventListener("change", function(e){
     var sel = e.target;
