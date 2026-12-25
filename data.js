@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 25",p:"Studio Aurora (studioaurora.io)",c:"Studio Aurora",r:"Software Engineer (Contract Remote)",ar:"Remote contract web engineer at a small premium web studio in Manila: client sites built in Next.js, React, TypeScript and Tailwind. Applied by email to hello@studioaurora.io.",cl:"Short English letter by email (Next.js/React/TS/Tailwind, ACO, portfolio and DayBoard)",u:"https://www.studioaurora.io/careers",s:"pending",t:"fe"},
   {d:"Dec 24",p:"Turing",c:"Turing",r:"CAD & Simulation Engineer (Aerospace/Mechanical/Electrical)",ar:"مهندس CAD ومحاكاة (فضاء/ميكانيكا/كهرباء)، عن بُعد ومتاح لمصر، عقد تدريب نماذج ذكاء اصطناعي بأجر لكل مهمة",cl:"No letter (platform application)",u:"https://work.turing.com/dashboard/job-application/122580",s:"pending",t:"me"},
   {d:"Dec 24",p:"Turing",c:"Turing",r:"Engineering Design and Simulation Consultant",ar:"استشاري تصميم هندسي ومحاكاة، عن بُعد، عقد تدريب نماذج ذكاء اصطناعي",cl:"No letter (platform application)",u:"https://work.turing.com/dashboard/job-application/80173",s:"pending",t:"me"},
   {d:"Dec 24",p:"Turing",c:"Turing",r:"Senior Software Engineer - Python (LLM Evaluation & Repository Validation)",ar:"مهندس برمجيات أول بايثون لتقييم النماذج اللغوية والتحقق من المستودعات، عن بُعد",cl:"No letter (platform application)",u:"https://work.turing.com/dashboard/job-application/37595",s:"pending",t:"fe"},
