@@ -18,6 +18,23 @@
   .stat .l { font-size: .75rem; color: #94a3b8; }
   .stat { cursor: pointer; }
   .stat.sel { outline: 2px solid #fbbf24; }
+  .sum { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .sumc { background: #1e293b; border-radius: 10px; padding: 8px 14px; min-width: 120px; text-align: center; cursor: pointer; border: 1px solid #334155; }
+  .sumc .n { font-size: 1.25rem; font-weight: 700; }
+  .sumc .l { font-size: .72rem; color: #94a3b8; }
+  .sumc.sel { outline: 2px solid #fbbf24; }
+  .sumc.him .n { color: #fbbf24; }
+  .sumc.fu .n { color: #f87171; }
+  .sumc.iv .n { color: #34d399; }
+  .ckbtn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; border-radius: 6px; padding: 3px 8px; font-size: .78rem; cursor: pointer; white-space: nowrap; }
+  .ckbtn.full { border-color: #34d399; color: #34d399; }
+  .ckbtn.part { border-color: #fbbf24; color: #fbbf24; }
+  tr.ckd td { background: #0b1220; border-bottom: 1px solid #1e293b; }
+  .cklist { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 8px 6px; }
+  .cklist label { font-size: .82rem; color: #cbd5e1; cursor: pointer; }
+  .cklist input { margin-right: 5px; vertical-align: middle; }
+  .cklist em { color: #64748b; font-style: normal; font-size: .72rem; }
+  .cknote { font-size: .78rem; color: #94a3b8; padding: 2px 6px 6px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .filters input, .filters select { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
   .filters input { flex: 1; min-width: 160px; }
@@ -132,6 +149,7 @@
     <li><details><summary><input type="checkbox" data-n="26" onclick="event.stopPropagation()"><span class="tl"><b>Preply — قرار: تسيبه</b></span><span class="dl">تدريس</span></summary><div class="bd"><ul><li><b>الواقف:</b> تدريس، وإنت قلت لأ على التدريس.</li><li><b>الدور:</b> قرارك: تتقفل.</li><li><b>اللينك:</b> <a href="https://preply.com/" target="_blank" rel="noopener">preply.com</a></li></ul></div></details></li>
   </ul>
 </div>
+<div class="sum" id="sum"></div>
 <div class="stats" id="stats"></div>
 <div class="filters">
   <input id="q" type="search" placeholder="Search company, role or description...">
@@ -162,7 +180,7 @@
       <tr>
         <th class="hide-s pin pin-d">Date</th><th class="hide-s">Changed</th><th class="hide-s">Platform</th><th class="pin pin-c">Company</th><th>Role</th>
         <th class="hide-m">Description</th><th class="hide-m">Cover letter</th>
-        <th class="hide-s">Link</th><th class="hide-s">Track</th><th>Status</th>
+        <th class="hide-s">Link</th><th class="hide-s">Track</th><th>Status</th><th class="hide-s">Checklist</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
@@ -195,7 +213,9 @@
     return Math.floor((Date.now() - d.getTime()) / 86400000);
   }
   function stateOf(a, i){
-    if (saved[i]) return saved[i];
+    var kk = keyOf(a);
+    if (saved[kk]) return saved[kk];
+    if (saved[i] !== undefined) return saved[i];
     if (a.s === "pending" && daysSince(a.d) >= GHOST_DAYS) return "ghosted";
     return a.s;
   }
@@ -204,6 +224,79 @@
   Object.keys(APPS.reduce(function(m,a){ m[a.p]=1; return m; }, {})).sort().forEach(function(p){
     var o = document.createElement("option"); o.value = p; o.textContent = p; platSel.appendChild(o);
   });
+
+  var SHIFT = 8; // rows prepended on 26 December
+  function keyOf(a){ return a.d + "|" + a.c + "|" + a.r; }
+  var checks = {};
+  try { checks = JSON.parse(localStorage.getItem("trackerChecks") || "{}"); } catch(e) {}
+  (function migrate(){
+    var nums = Object.keys(saved).filter(function(k){ return /^\d+$/.test(k); });
+    if (!nums.length) return;
+    var mig = {};
+    nums.forEach(function(k){
+      var idx = +k + SHIFT;
+      if (APPS[idx]) mig[keyOf(APPS[idx])] = saved[k];
+    });
+    saved = mig;
+    try { localStorage.setItem("trackerStatus", JSON.stringify(saved)); } catch(e3) {}
+  })();
+
+  function ageOf(a){ return daysSince(a.x || a.d); }
+  function ckItems(a, state){
+    var st = checks[keyOf(a)] || {};
+    var cl = String(a.cl || "");
+    var letter = cl.length > 0 && !/^no letter/i.test(cl);
+    var replied = ["replied","action","interview","rejected","comp","accepted"].indexOf(state) > -1;
+    var base = [
+      ["applied", "Applied", true],
+      ["cv", a.cv === "wrong" ? "Correct CV attached (wrong one sent)" : "Correct CV attached", a.cv !== "wrong"],
+      ["letter", "Cover letter sent", letter],
+      ["reply", "Reply received", replied],
+      ["interview", "Interview", ["interview","comp","accepted"].indexOf(state) > -1],
+      ["rejected", "Rejected", state === "rejected"],
+      ["followup", "Follow-up due", (state === "pending" && ageOf(a) >= 7) || state === "ghosted"]
+    ];
+    return base.map(function(it){
+      var on = (it[0] in st) ? !!st[it[0]] : it[2];
+      return {k:it[0], label:it[1], on:on, auto:it[2]};
+    });
+  }
+  function ckDone(a, state){
+    var it = ckItems(a, state);
+    var n = it.filter(function(x){ return x.on; }).length;
+    return n + "/" + it.length;
+  }
+  function ckHtml(a, state, i){
+    var it = ckItems(a, state);
+    var n = it.filter(function(x){ return x.on; }).length;
+    var cls = n === it.length ? "full" : (n ? "part" : "");
+    var box = it.map(function(x){
+      return '<label><input type="checkbox" data-i="'+i+'" data-k="'+x.k+'"'+(x.on?" checked":"")+">"+x.label+
+             (x.auto !== x.on ? " <em>(set by hand)</em>" : "")+"</label>";
+    }).join("");
+    var note = a.cv === "wrong" ? '<div class="cknote">This application went out with the mechanical resume attached, not the frontend one.</div>' : "";
+    return '<div class="cklist">'+box+"</div>"+note;
+  }
+  var sumFilter = "";
+  function summary(){
+    var c = {him:0, emp:0, iv:0, fu:0};
+    APPS.forEach(function(a, i){
+      var st = stateOf(a, i);
+      if (st === "action") c.him++;
+      else if (st === "pending" || st === "replied") c.emp++;
+      if (["interview","comp","accepted"].indexOf(st) > -1) c.iv++;
+      var fu = ckItems(a, st).filter(function(x){ return x.k === "followup"; })[0];
+      if (fu && fu.on) c.fu++;
+    });
+    return c;
+  }
+  function drawSum(){
+    var c = summary();
+    var rows = [["Waiting on him", c.him, "him"], ["Waiting on employer", c.emp, "emp"], ["Interview scheduled", c.iv, "iv"], ["Follow-ups due", c.fu, "fu"]];
+    document.getElementById("sum").innerHTML = rows.map(function(r){
+      return '<div class="sumc '+r[2]+(sumFilter===r[2]?' sel':'')+'" data-f="'+r[2]+'"><div class="n">'+r[1]+'</div><div class="l">'+r[0]+"</div></div>";
+    }).join("");
+  }
 
   function stats(){
     var c = {total: APPS.length};
@@ -263,6 +356,10 @@
       if (pl && a.p !== pl) return;
       if (st && state !== st) return;
       if (q && (a.c+" "+a.r+" "+a.ar+" "+a.p+" "+a.d).toLowerCase().indexOf(q) === -1) return;
+      if (sumFilter === "him" && state !== "action") return;
+      if (sumFilter === "emp" && !(state === "pending" || state === "replied")) return;
+      if (sumFilter === "iv" && ["interview","comp","accepted"].indexOf(state) === -1) return;
+      if (sumFilter === "fu"){ var fuit = ckItems(a, state).filter(function(x){ return x.k === "followup"; })[0]; if (!fuit || !fuit.on) return; }
       shown++;
       html += "<tr>" +
         '<td class="hide-s pin pin-d">'+esc(a.d)+"</td>" +
@@ -279,7 +376,9 @@
             return '<option value="'+k+'"'+(k===state?" selected":"")+">"+(LABELS[k]||k)+"</option>";
           }).join("") +
         "</select></td>" +
-      "</tr>";
+        '<td class="hide-s"><button class="ckbtn" data-i="'+i+'">'+ckDone(a,state)+'</button></td>' +
+      "</tr>" +
+      '<tr class="ckd" data-for="'+i+'" style="display:none"><td colspan="11">'+ckHtml(a,state,i)+"</td></tr>";
     });
     document.getElementById("rows").innerHTML = html;
     var cnt = document.getElementById("cnt");
@@ -293,9 +392,9 @@
     var i = +sel.dataset.i;
     APPS[i].s = sel.value;
     sel.className = "status " + sel.value;
-    saved[i] = sel.value;
+    saved[keyOf(APPS[i])] = sel.value;
     try { localStorage.setItem("trackerStatus", JSON.stringify(saved)); } catch(e2) {}
-    stats();
+    stats(); drawSum(); render();
   });
 
   document.getElementById("stats").addEventListener("click", function(e){
@@ -310,8 +409,40 @@
     document.getElementById(id).addEventListener("input", function(){ stats(); render(); });
   });
 
-  stats();
+  stats(); drawSum();
   render();
+
+  document.getElementById("sum").addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest(".sumc") : null;
+    if (!el) return;
+    var f = el.getAttribute("data-f");
+    sumFilter = (sumFilter === f) ? "" : f;
+    drawSum(); render();
+  });
+
+  document.getElementById("rows").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".ckbtn") : null;
+    if (!b) return;
+    var i = b.getAttribute("data-i");
+    var d = document.querySelector('tr.ckd[data-for="' + i + '"]');
+    if (!d) return;
+    d.style.display = (d.style.display === "none") ? "" : "none";
+  });
+
+  document.getElementById("rows").addEventListener("change", function(e){
+    var cb = e.target;
+    if (!cb.dataset || cb.dataset.k === undefined) return;
+    var i = +cb.dataset.i, a = APPS[i], k = keyOf(a);
+    checks[k] = checks[k] || {};
+    checks[k][cb.dataset.k] = cb.checked;
+    try { localStorage.setItem("trackerChecks", JSON.stringify(checks)); } catch(e4) {}
+    var st = stateOf(a, i);
+    var btn = document.querySelector('.ckbtn[data-i="' + i + '"]');
+    if (btn) btn.textContent = ckDone(a, st);
+    var cell = document.querySelector('tr.ckd[data-for="' + i + '"] td');
+    if (cell) cell.innerHTML = ckHtml(a, st, i);
+    drawSum();
+  });
 })();
 </script>
 <script>
