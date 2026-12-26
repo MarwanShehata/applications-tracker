@@ -389,6 +389,7 @@
   document.getElementById("rows").addEventListener("change", function(e){
     var sel = e.target;
     if (!sel.dataset || sel.dataset.i === undefined) return;
+    if (sel.tagName !== "SELECT") return;
     var i = +sel.dataset.i;
     APPS[i].s = sel.value;
     sel.className = "status " + sel.value;
