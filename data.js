@@ -146,7 +146,6 @@ window.APPS = [
   {d:"Dec 23",p:"hh.ru",c:"ГРЕЙМ",r:"ГРЕЙМ",ar:"من مزامنة hh.ru: ГРЕЙМ في ГРЕЙМ",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140074522",s:"pending",t:"ot"},
   {d:"Dec 23",p:"hh.ru",c:"Rambler&Co",r:"Лента.ру",ar:"من مزامنة hh.ru: Лента.ру في Rambler&Co",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140083902",s:"pending",t:"ot"},
   {d:"Dec 23",p:"hh.ru",c:"Foxible",r:"Foxible",ar:"من مزامنة hh.ru: Foxible في Foxible",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140092041",s:"pending",t:"ot"},
-  {d:"Dec 23",p:"hh.ru",c:"Назаров",r:"Назаров",ar:"من مزامنة hh.ru: Назаров في Назаров",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140163711",s:"pending",t:"ot"},
   {d:"Dec 23",p:"hh.ru",c:"ДИСЕНТ",r:"ДИСЕНТ",ar:"من مزامنة hh.ru: ДИСЕНТ في ДИСЕНТ",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140357135",x:"Dec 25",s:"interview",t:"ot"},
   {d:"Dec 23",p:"hh.ru",c:"Инфинит Груп",r:"Инфинит Груп",ar:"من مزامنة hh.ru: Инфинит Груп في Инфинит Груп",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140562426",s:"pending",t:"ot"},
   {d:"Dec 23",p:"hh.ru",c:"Kept",r:"Python",ar:"من مزامنة hh.ru: Python في Kept",cl:"Applied on hh.ru",u:"https://hh.ru/vacancy/140563718",s:"pending",t:"fe"},
