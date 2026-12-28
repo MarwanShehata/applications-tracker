@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 28",p:"alion.io",c:"ООО «НГПА» (Zatvor)",r:"Ведущий инженер-конструктор",ar:"",cl:"Russian cover letter",u:"https://alion.io/job/zatvor-vedushchii-inzhener-konstruktor",s:"pending",t:"me"},
   {d:"Dec 28",p:"hh.ru",c:"ИТК",r:"Специалист первой линии технической поддержки (хостинг, VPS)",ar:"",cl:"Cover letter sent",u:"https://hh.ru/vacancy/140115116",s:"pending",t:"fe"},
   {d:"Dec 28",p:"Workable",c:"Bask Health",r:"Junior Front-End Software Engineer",ar:"وظيفة فرونت إند مبتدئة في Bask Health (رعاية صحية عن بعد)، تقديم عبر Workable؛ تأكيد التقديم وصل ٠٨:٢١ UTC يوم ٢٨ ديسمبر",cl:"Workable form",u:"https://apply.workable.com/bask-health-1/j/01A6A33272",s:"pending",t:"fe"},
   {d:"Dec 28",p:"Workable",c:"Bask Health",r:"Junior Full Stack Engineer, Merchant Tools",ar:"وظيفة فل ستاك مبتدئة (Merchant Tools) في Bask Health عن بعد، تقديم عبر Workable؛ التأكيد ٠٨:٢٤ UTC يوم ٢٨ ديسمبر",cl:"Workable form",u:"https://apply.workable.com/bask-health-1/j/4D5BB3F153",s:"pending",t:"fe"},
