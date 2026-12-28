@@ -109,7 +109,7 @@ def normalise_row(raw):
     return fields
 
 
-def write_claim(row, override=None):
+def write_claim(row, override=None, inbox_check=None):
     os.makedirs(CLAIMS, exist_ok=True)
     name = claim_file(checks.normalise_url(row["url"]))
     payload = {
@@ -128,6 +128,8 @@ def write_claim(row, override=None):
     }
     if override:
         payload["override"] = override
+    if inbox_check:
+        payload["inbox_check"] = inbox_check
     try:
         with open(claim_path(name), "x", encoding="utf-8") as handle:
             json.dump(payload, handle, ensure_ascii=False, indent=2)
@@ -138,7 +140,7 @@ def write_claim(row, override=None):
     return name, None
 
 
-def cmd_claim(raw, allow_senior=False):
+def cmd_claim(raw, allow_senior=False, inbox_check=None):
     try:
         row = normalise_row(raw)
     except ValueError as exc:
@@ -161,6 +163,10 @@ def cmd_claim(raw, allow_senior=False):
         print(message)
         return 1
 
+    if not inbox_check or not inbox_check.strip():
+        print("claim: FAIL - inbox duplicate search not recorded; pass --inbox-check \"<what you searched>\"")
+        return 1
+
     bucket, _reason = checks.classify_title(row["title"])
     override = None
     if allow_senior:
@@ -175,7 +181,7 @@ def cmd_claim(raw, allow_senior=False):
         print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, existing))
         return 1
 
-    name, clash = write_claim(row, override)
+    name, clash = write_claim(row, override, inbox_check)
     if clash:
         print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, clash))
         return 1
@@ -200,7 +206,7 @@ def cmd_claim(raw, allow_senior=False):
         if existing:
             print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, existing))
             return 1
-        name, clash = write_claim(row, override)
+        name, clash = write_claim(row, override, inbox_check)
         if clash:
             print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, clash))
             return 1
@@ -373,8 +379,10 @@ def cmd_pending():
 
 USAGE = """usage: python apply.py <command> ...
 
-  claim [--allow-senior] '<json row>'
+  claim [--allow-senior] --inbox-check "<what you searched>" '<json row>'
                        claim a vacancy before sending (row: company, title, url, track, date).
+                       --inbox-check is required: the inbox was searched for an existing
+                       confirmation for this url or company+title
                        --allow-senior records a deliberate senior-in-family exception
   done  <url> <proof>  record the send: writes the row, the log line and the claim, then pushes
   abandon <url> <reason>
@@ -390,13 +398,21 @@ def main(argv):
     if command == "claim":
         args = argv[2:]
         allow_senior = False
-        if args and args[0] == "--allow-senior":
-            allow_senior = True
-            args = args[1:]
+        inbox_check = None
+        while args and args[0].startswith("--"):
+            if args[0] == "--allow-senior":
+                allow_senior = True
+                args = args[1:]
+            elif args[0] == "--inbox-check" and len(args) > 1:
+                inbox_check = args[1]
+                args = args[2:]
+            else:
+                print(USAGE)
+                return 2
         if len(args) != 1:
             print(USAGE)
             return 2
-        return cmd_claim(args[0], allow_senior)
+        return cmd_claim(args[0], allow_senior, inbox_check)
     if command == "done":
         if len(argv) != 4:
             print(USAGE)
