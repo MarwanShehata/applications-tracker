@@ -21,17 +21,34 @@ Tests: `python test_checks.py` (68 cases, about three seconds).
 
 Rows are written only by the gate. A hand-written row fails CI.
 
+**Dates: every command takes YYYY-MM-DD and nothing else.** data.js stores the display form ("Dec 28") and the tools convert on the way in and out.
+**Tracks: fe = frontend, me = mechanical design, ot = adjacent or other** (support, QA, analyst, writer, coordinator).
+**Never edit a claim file.** If claim or done fails, report it and leave the claim open; editing a claim to get past done defeats the gate.
+**Never force-push**, and never edit a row in data.js by hand.
+
     git pull
-    python apply.py claim '{"company":"Acme","title":"Junior Front-End Developer","url":"https://example.com/jobs/1","track":"fe"}'
+    python apply.py claim '{"company":"Acme","title":"Junior Front-End Developer","url":"https://example.com/jobs/1","track":"fe","date":"2026-12-28"}'
     # ... send the application ...
     python apply.py done "https://example.com/jobs/1" "You have applied"
     python apply.py pending
     git push
 
-**Until push-first claim lands, claims are local to a lane and do not lock the others.** The cross-lane duplicate guard today is `python checks.py row` against a freshly pulled data.js.
+`claim` pulls, runs the checks (fit --scope any, the row against data.js), writes `claims/<sha256(url)[:16]>.json` with status `sending`, commits and pushes, and prints "claimed, you may send" only once the push succeeds. The claim is not valid until it is on the remote. If the push is rejected it undoes its own commit, pulls, and retries once, then STOPs.
 
-`claim` runs the checks (fit --scope any, the row against data.js) and then creates `claims/<sha256(url)[:16]>.json` with status `sending`, opened exclusively, so a second lane claiming the same vacancy gets STOP instead of a duplicate. `done` needs the claim and a non-empty proof, writes the tracker row and the submissions.log line through the same validated path, and commits row, log and claim in one commit. `pending` lists every claim still sending and exits 1 while any exist. Pull before claiming, push immediately after.
+`done` pulls, writes the tracker row and the submissions.log line, flips the claim to `sent`, commits and pushes. A done that does not reach the remote is not recorded, and it says so.
 
-CI (`.github/workflows/validate.yml`) runs the test suite and `python checks.py validate` on every push and fails on: a bad row (schema, date, track, status, or a duplicate posting), a sent claim with no matching row, a row with no matching claim, or a claim left `sending` for more than 60 minutes.
+`abandon <url> "<reason>"` closes a claim that will not be sent: status `abandoned` with the reason, no row and no log line. It stops counting as stale and `pending` stops listing it.
+
+`--allow-senior` on claim records a deliberate exception (`"override": {"kind": "senior-in-family", ...}`) and only works when the title is inside a core family. CI accepts a recorded override and still fails one on a title outside both families.
+
+### Who claims
+
+Lanes do not claim directly. A lane sends its claim request (company, title, url, track, date, one line on the fit) up to main, main passes it here, and this agent runs `claim` and replies `CLAIM PUSHED <url> <claim file>` or `STOP <reason>`. Nothing else counts as permission. After sending, the lane returns the confirmation text and gets `RECORDED <url>`. No reply means no send.
+
+### URL identity
+
+URLs are normalised before hashing and before duplicate comparison: scheme and host lowercased, tracking parameters dropped (utm_*, fbclid, gclid, ref, source, from, hhFrom, hhtmFrom, trk, trackingId and similar), job identifiers kept (gh_jid, jobId, vacancyId, id, jid), trailing slash and fragment dropped. Claim files are written under the normalised hash; on claim both the raw hash and the normalised hash are checked, so claim files created before normalisation still resolve.
+
+CI (`.github/workflows/validate.yml`) runs on every push and hourly, runs the test suite and `python checks.py validate`, and fails on: a bad row (schema, date, track, status, or a duplicate posting), a row containing an email address, a sent claim with no matching row, a row with no matching claim, a claim left `sending` for more than 60 minutes, a senior override on a title outside both families, and a row that disappears without a matching line in `removals.log`.
 
 `submissions.log` lines with `source=backfill` cover the 545 rows that predate the gate; everything after it comes from `apply.py done`.
