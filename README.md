@@ -37,7 +37,7 @@ Rows are written only by the gate. A hand-written row fails CI.
 
 Before claiming, search the inbox for an existing confirmation for the same url, or the same company plus title. `claim` refuses without `--inbox-check "<what you searched>"`, so the duplicate guard does not depend on the tracker being current.
 
-`done` pulls, writes the tracker row and the submissions.log line, flips the claim to `sent`, commits and pushes. A done that does not reach the remote is not recorded, and it says so.
+`done` pulls, writes the tracker row and the submissions.log line, flips the claim to `sent`, commits and pushes. A done that does not reach the remote is not recorded, and it says so. `done` refuses a row without the Arabic job description: the text comes from the `description` field of the claim row, or from `done --description "<Arabic description>" <url> <proof>` when the claim was opened without one. Without it nothing is written and the lane is told the field is empty.
 
 `abandon <url> "<reason>"` closes a claim that will not be sent: status `abandoned` with the reason, no row and no log line. It stops counting as stale and `pending` stops listing it.
 
