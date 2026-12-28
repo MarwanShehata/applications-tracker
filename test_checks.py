@@ -538,7 +538,8 @@ class SubmitChecks(unittest.TestCase):
 class ApplyChecks(unittest.TestCase):
     ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "Acme Robotics",
                       "title": "Junior Front-End Developer",
-                      "url": "https://example.com/jobs/777001", "track": "fe"}, ensure_ascii=False)
+                      "url": "https://example.com/jobs/777001", "track": "fe",
+                      "description": "وظيفة فرونت إند مبتدئة للاختبار"}, ensure_ascii=False)
 
     def test_claim_then_second_claim_stops(self):
         root = make_repo(self)
@@ -924,6 +925,22 @@ class ValidateChecks(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("track", out)
         self.assertIn("date", out)
+
+    def test_row_with_an_empty_description_fails(self):
+        root = make_repo(self)
+        self._append_row(root, '  {d:"Dec 28",p:"hh.ru",c:"Acme",r:"Frontend Developer",ar:"",'
+                               'cl:"x",u:"https://example.com/noar1",s:"pending",t:"fe"},')
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("description (ar) is empty", out)
+
+    def test_row_with_a_whitespace_description_fails(self):
+        root = make_repo(self)
+        self._append_row(root, '  {d:"Dec 28",p:"hh.ru",c:"Acme",r:"Frontend Developer",ar:"   ",'
+                               'cl:"x",u:"https://example.com/noar2",s:"pending",t:"fe"},')
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("description (ar) is empty", out)
 
     def test_row_with_an_email_fails(self):
         root = make_repo(self)
