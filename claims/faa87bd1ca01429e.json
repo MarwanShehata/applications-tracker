@@ -8,8 +8,10 @@
   "platform": "LinkedIn",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Cover letter sent",
+  "status": "sent",
   "opened": "2026-12-28T14:14:46+00:00",
-  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found."
+  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found.",
+  "proof": "sent 17:15 MSK from his Outlook to mechflowdesigns@gmail.com, subject \"Mechanical Design Engineer (CAD) - Marwan Shehata, SolidWorks CSWP\", mechanical CV attached, message in Sent at 2026-12-28T14:15:57Z with hasAttachments=true.",
+  "closed": "2026-12-28T14:17:55+00:00"
 }
