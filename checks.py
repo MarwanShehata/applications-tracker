@@ -57,12 +57,21 @@ ADJACENT_TERMS = [
     "qa", "manual testing", "manual qa", "tester", "testing", "тестировщик",
     "тестирование", "контроль качества",
     "technical writer", "технический писатель", "техписател", "документац",
-    "project assistant", "product assistant", "operations assistant",
-    "product engineer", "product developer",
+    "project assistant", "project coordinator", "product assistant",
+    "operations assistant", "operations associate", "operations specialist",
+    "operations coordinator", "product engineer", "product developer",
+    "data analyst",
     "assistant", "ассистент", "помощник",
     "data entry", "ввод данных", "annotation", "annotator", "аннотац", "разметк",
     "operator", "оператор",
 ]
+
+# junior qualifiers: with one of these, an out-of-track family below is treated
+# as adjacent junior work instead of rejected
+JUNIOR_TERMS = ["junior", "jr", "intern", "internship", "trainee", "graduate",
+                "стажер", "стажёр", "младший"]
+
+JUNIOR_OK_ADJACENT = ["product manager"]
 
 # always rejected, whatever else the title says
 SENIOR_TERMS = [
@@ -73,7 +82,7 @@ SENIOR_TERMS = [
 # job families outside both tracks
 OUT_OF_TRACK_TERMS = [
     "product manager", "project manager", "program manager", "product owner",
-    "data engineer", "data scientist", "data analyst", "analytics engineer",
+    "data engineer", "data scientist", "analytics engineer",
     "ai engineer", "ml engineer", "machine learning engineer",
     "devops", "site reliability", "sre", "sales", "marketing", "recruiter",
     "recruiting", "talent acquisition", "finance", "financial", "accountant",
@@ -232,6 +241,12 @@ def classify_title(title):
     senior = _match_terms(SENIOR_TERMS, low)
     if senior:
         return "rejected", "senior-level role (%r)" % senior[0]
+
+    junior = _match_terms(JUNIOR_TERMS, low)
+    if junior:
+        for phrase in JUNIOR_OK_ADJACENT:
+            if re.search(r"(?<![a-z0-9])" + re.escape(phrase) + r"(?![a-z0-9])", low):
+                return "adjacent", "junior adjacent work (%s, %s)" % (phrase, junior[0])
 
     outside = _match_terms(OUT_OF_TRACK_TERMS, low)
     if outside:
