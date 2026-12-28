@@ -8,8 +8,10 @@
   "platform": "hh.ru",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Cover letter sent",
+  "status": "sent",
   "opened": "2026-12-28T11:31:55+00:00",
-  "inbox_check": "lane searched the mailbox for hh.ru, the company and this url: nothing found. That mailbox cannot see the Yandex traffic, so this is no signal rather than proof."
+  "inbox_check": "lane searched the mailbox for hh.ru, the company and this url: nothing found. That mailbox cannot see the Yandex traffic, so this is no signal rather than proof.",
+  "proof": "\"You have applied\" - the response form closed on that state after Send, on the Frontend-разработчик resume, with the letter.",
+  "closed": "2026-12-28T11:35:28+00:00"
 }
