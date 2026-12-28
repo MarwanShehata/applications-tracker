@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 28",p:"hh.ru",c:"ИТК",r:"Специалист первой линии технической поддержки (хостинг, VPS)",ar:"",cl:"Cover letter sent",u:"https://hh.ru/vacancy/140115116",s:"pending",t:"fe"},
   {d:"Dec 28",p:"Workable",c:"Bask Health",r:"Junior Front-End Software Engineer",ar:"وظيفة فرونت إند مبتدئة في Bask Health (رعاية صحية عن بعد)، تقديم عبر Workable؛ تأكيد التقديم وصل ٠٨:٢١ UTC يوم ٢٨ ديسمبر",cl:"Workable form" if company=="Bask Health" else "Russian cover letter",u:"https://apply.workable.com/bask-health-1/j/01A6A33272",s:"pending",t:"fe"},
   {d:"Dec 28",p:"Workable",c:"Bask Health",r:"Junior Full Stack Engineer, Merchant Tools",ar:"وظيفة فل ستاك مبتدئة (Merchant Tools) في Bask Health عن بعد، تقديم عبر Workable؛ التأكيد ٠٨:٢٤ UTC يوم ٢٨ ديسمبر",cl:"Workable form" if company=="Bask Health" else "Russian cover letter",u:"https://apply.workable.com/bask-health-1/j/4D5BB3F153",s:"pending",t:"fe"},
   {d:"Dec 28",p:"Workable",c:"Bask Health",r:"Junior Product Engineer, Interactive Experiences",ar:"وظيفة Product Engineer مبتدئة (Interactive Experiences) في Bask Health عن بعد، تقديم عبر Workable؛ التأكيد ٠٩:٠٨ UTC يوم ٢٨ ديسمبر",cl:"Workable form" if company=="Bask Health" else "Russian cover letter",u:"https://apply.workable.com/bask-health-1/j/7B69E15EFA",s:"pending",t:"fe"},
