@@ -99,6 +99,22 @@ TUTORING_TERMS = [
     "учител", "препод",
 ]
 
+# AI-training / annotation contracts: an authorized adjacent family for the
+# AI-training lane. The user's 6 December widening decision added AI-training
+# platforms to the net, and these contracts are titled by task rather than by
+# job family, so they need their own vocabulary.
+AI_TRAINING_STRONG = [
+    "ai trainer", "ai training", "ai tutor", "llm trainer", "llm evaluation",
+    "ai evaluator", "ai annotator", "data annotator", "data annotation",
+    "data quality", "subject matter expert", "arabic stem", "stem ai",
+    "model evaluator", "ai rater", "ai data", "prompt writer", "prompt evaluator",
+]
+
+AI_TRAINING_ROLE_WORDS = ["trainer", "annotator", "evaluator", "rater", "reviewer"]
+
+AI_TRAINING_CONTEXT_WORDS = ["ai", "llm", "stem", "arabic", "data", "model",
+                             "language", "contract", "annotation"]
+
 TRACK_ALIASES = {
     "fe": "fe", "frontend": "fe", "front-end": "fe",
     "me": "me", "mechanical": "me",
@@ -155,6 +171,18 @@ def _boundary_hits(keywords, text):
         if re.search(pattern, text):
             hits.append(k)
     return hits
+
+
+def _ai_training_contract(text):
+    """The matched phrase when the title is an AI-training or annotation contract."""
+    hits = _match_terms(AI_TRAINING_STRONG, text)
+    if hits:
+        return hits[0]
+    roles = _match_terms(AI_TRAINING_ROLE_WORDS, text)
+    contexts = _match_terms(AI_TRAINING_CONTEXT_WORDS, text)
+    if roles and contexts:
+        return "%s, %s" % (roles[0], contexts[0])
+    return ""
 
 
 def _match_terms(terms, text):
@@ -276,6 +304,9 @@ def classify_title(title):
     tutoring = _match_terms(TUTORING_TERMS, low)
     if tutoring:
         return "rejected", "tutoring/teaching is out of scope always (%r)" % tutoring[0]
+
+    if _ai_training_contract(low):
+        return "adjacent", "AI training / annotation contract (%s)" % _ai_training_contract(low)
 
     senior = _match_terms(SENIOR_TERMS, low)
 
