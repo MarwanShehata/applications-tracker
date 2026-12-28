@@ -219,6 +219,39 @@ class ScopeChecks(unittest.TestCase):
             code, out = run(*args)
             self.assertIn(bucket, out)
 
+    def test_data_analyst_passes_any(self):
+        for title in ("Junior Data Analyst (SQL, Python)", "Data Analyst"):
+            code, out = run("fit", "--scope", "any", title)
+            self.assertEqual(code, 0, out)
+            self.assertIn("adjacent", out)
+
+    def test_operations_and_coordinator_titles_pass_any(self):
+        for title in ("Operations Associate", "Data & Operations Specialist", "Project Coordinator"):
+            code, out = run("fit", "--scope", "any", title)
+            self.assertEqual(code, 0, out)
+            self.assertIn("adjacent", out)
+
+    def test_operations_titles_fail_plain_fit(self):
+        code, out = run("fit", "Operations Associate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("adjacent", out)
+
+    def test_senior_data_analyst_fails_both(self):
+        for args in (("fit", "Senior Data Analyst"), ("fit", "--scope", "any", "Senior Data Analyst")):
+            code, out = run(*args)
+            self.assertEqual(code, 1, out)
+            self.assertIn("rejected", out)
+
+    def test_product_manager_fails_both(self):
+        for args in (("fit", "Product Manager"), ("fit", "--scope", "any", "Product Manager")):
+            code, out = run(*args)
+            self.assertEqual(code, 1, out)
+
+    def test_junior_product_manager_is_adjacent(self):
+        code, out = run("fit", "--scope", "any", "Junior Product Manager")
+        self.assertEqual(code, 0, out)
+        self.assertIn("adjacent", out)
+
     def test_bad_scope_is_usage_error(self):
         code, out = run("fit", "--scope", "sometimes", "Frontend Developer")
         self.assertEqual(code, 2, out)
