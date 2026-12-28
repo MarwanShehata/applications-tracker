@@ -6,6 +6,7 @@ Standard library only. Run from a lane's workspace, with data.js next to this fi
     python checks.py url  "https://github.com/MarwanShehata"
     python checks.py row  '{"date":"2026-12-28","company":"Acme","title":"Frontend Developer","url":"https://example.com/job/1","track":"fe"}'
     python checks.py fit  "Junior Front-End Software Engineer"
+    python checks.py fit --scope any "Специалист технической поддержки"
     python checks.py email letter.txt
 
 Exit codes: 0 pass, 1 fail, 2 bad usage.
@@ -28,30 +29,61 @@ CANONICAL_URLS = [
 
 # --- job families (edit here only) ----------------------------------------
 
+# core family 1: frontend / JS
 FRONTEND_KEYWORDS = [
     "react", "reactjs", "next.js", "nextjs", "next js", "frontend", "front-end",
-    "front end", "javascript", "typescript", "web developer", "web developer",
+    "front end", "javascript", "typescript", "web developer",
     "vue", "angular", "svelte", "html", "css", "ui developer", "js developer",
 ]
 
+# core family 2: mechanical design
 MECHANICAL_KEYWORDS = [
     "конструктор", "инженер-конструктор", "инженер конструктор",
     "mechanical design", "mechanical engineer", "design engineer", "cad",
-    "solidworks", "solid works", "simulation", "fea", "compressor",
+    "solidworks", "solid works", "simulation", "fea",
     "machine design", "инженер-механик", "инженер механик", "механик",
 ]
 
-# "full stack" only counts when the stack is JavaScript
+# "full stack" counts as frontend by default (the lane confirms the stack in the body)
 FULLSTACK_KEYWORDS = ["full stack", "fullstack", "full-stack"]
 FULLSTACK_JS_HINTS = ["js", "javascript", "typescript", "react", "next", "node"]
 
-# titles that are never in his two families, whatever else they contain
-REJECT_KEYWORDS = [
-    "product manager", "project manager", "program manager", "data engineer",
-    "ai engineer", "ml engineer", "machine learning engineer", "data scientist",
-    "data analyst", "devops", "site reliability", "sales", "marketing",
-    "recruiter", "talent acquisition", "accountant", "lawyer", "qa engineer",
-    "test engineer", "business analyst", "system administrator",
+# adjacent junior work: inside his standing scope since 6 Dec (any junior or
+# CV-adjacent remote role), but not one of the two core families.
+# Cyrillic entries are stems and are matched as substrings.
+ADJACENT_TERMS = [
+    "support", "helpdesk", "help desk", "service desk", "customer support",
+    "technical support", "поддержк", "поддержка", "сопровожд",
+    "qa", "manual testing", "manual qa", "tester", "testing", "тестировщик",
+    "тестирование", "контроль качества",
+    "technical writer", "технический писатель", "техписател", "документац",
+    "project assistant", "product assistant", "operations assistant",
+    "product engineer", "product developer",
+    "assistant", "ассистент", "помощник",
+    "data entry", "ввод данных", "annotation", "annotator", "аннотац", "разметк",
+    "operator", "оператор",
+]
+
+# always rejected, whatever else the title says
+SENIOR_TERMS = [
+    "senior", "sr", "lead", "team lead", "tech lead", "principal", "staff",
+    "head of", "director", "chief", "expert", "ведущий", "старший", "руководитель",
+]
+
+# job families outside both tracks
+OUT_OF_TRACK_TERMS = [
+    "product manager", "project manager", "program manager", "product owner",
+    "data engineer", "data scientist", "data analyst", "analytics engineer",
+    "ai engineer", "ml engineer", "machine learning engineer",
+    "devops", "site reliability", "sre", "sales", "marketing", "recruiter",
+    "recruiting", "talent acquisition", "finance", "financial", "accountant",
+    "lawyer", "legal", "procurement", "business development",
+]
+
+# tutoring and teaching are out of scope always
+TUTORING_TERMS = [
+    "tutor", "tutoring", "teacher", "teaching", "репетитор", "преподавател",
+    "учител", "препод",
 ]
 
 TRACK_ALIASES = {
@@ -75,6 +107,18 @@ def _boundary_hits(keywords, text):
         pattern = r"(?<![a-z\u0430-\u044f0-9])" + re.escape(k) + r"(?![a-z\u0430-\u044f0-9])"
         if re.search(pattern, text):
             hits.append(k)
+    return hits
+
+
+def _match_terms(terms, text):
+    """Match Latin terms on word boundaries and Cyrillic terms as stems."""
+    hits = []
+    for term in terms:
+        if re.search(r"[\u0430-\u044f\u0451]", term):
+            if term in text:
+                hits.append(term)
+        elif re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text):
+            hits.append(term)
     return hits
 
 
@@ -177,28 +221,59 @@ def check_row(raw):
     return True, "row ok: %s | %s | %s | %s" % (date, company, title, family)
 
 
-def check_fit(title):
+def classify_title(title):
+    """Return (bucket, reason) where bucket is core, adjacent or rejected."""
     low = title.lower()
 
-    rejected = _boundary_hits(REJECT_KEYWORDS, low)
-    if rejected:
-        return False, ("fit: FAIL - %r is outside his two families (rejected on %r: senior/other-track roles "
-                       "like Product Manager, AI Engineer, Data Engineer are not a fit)" % (title, rejected[0]))
+    tutoring = _match_terms(TUTORING_TERMS, low)
+    if tutoring:
+        return "rejected", "tutoring/teaching is out of scope always (%r)" % tutoring[0]
+
+    senior = _match_terms(SENIOR_TERMS, low)
+    if senior:
+        return "rejected", "senior-level role (%r)" % senior[0]
+
+    outside = _match_terms(OUT_OF_TRACK_TERMS, low)
+    if outside:
+        return "rejected", "job family outside both tracks (%r)" % outside[0]
 
     frontend = _boundary_hits(FRONTEND_KEYWORDS, low)
     mechanical = _boundary_hits(MECHANICAL_KEYWORDS, low)
 
-    fullstack = _boundary_hits(FULLSTACK_KEYWORDS, low)
-    if fullstack and not frontend:
-        js_hits = _boundary_hits(FULLSTACK_JS_HINTS, low)
-        if js_hits:
-            frontend = frontend + ["full stack (" + js_hits[0] + ")"]
+    if not frontend:
+        # full stack counts as frontend by default; the lane still reads the
+        # posting body to confirm the stack is JavaScript
+        fullstack = _boundary_hits(FULLSTACK_KEYWORDS, low)
+        if fullstack:
+            js_hits = _boundary_hits(FULLSTACK_JS_HINTS, low)
+            suffix = " (" + js_hits[0] + ")" if js_hits else ""
+            frontend = ["full stack" + suffix]
 
     if frontend:
-        return True, "fit ok: frontend (%s)" % frontend[0]
+        return "core", "frontend (%s)" % frontend[0]
     if mechanical:
-        return True, "fit ok: mechanical design (%s)" % mechanical[0]
-    return False, "fit: FAIL - %r is in neither family (frontend/JS or mechanical design)" % title
+        return "core", "mechanical design (%s)" % mechanical[0]
+
+    adjacent = _match_terms(ADJACENT_TERMS, low)
+    if adjacent:
+        return "adjacent", "adjacent junior work (%s)" % adjacent[0]
+
+    return "rejected", "neither a core family nor adjacent junior work"
+
+
+def check_fit(title, scope="core"):
+    bucket, reason = classify_title(title)
+
+    if bucket == "core":
+        return True, "fit ok: core - %s" % reason
+
+    if bucket == "adjacent":
+        if scope == "any":
+            return True, "fit ok: adjacent - %s" % reason
+        return False, ("fit: FAIL - %r is adjacent, not core (%s); it passes only with --scope any"
+                       % (title, reason))
+
+    return False, "fit: FAIL - %r is rejected: %s" % (title, reason)
 
 
 def check_email(path):
@@ -230,7 +305,8 @@ USAGE = """usage: python checks.py <subcommand> ...
 
   url   <url>          check a URL against the canonical values
   row   <json>         validate a tracker row and reject duplicate URLs
-  fit   <job title>    check the title is in one of his two families
+  fit   [--scope any] <job title>
+                       core families by default; --scope any also allows adjacent junior work
   email <file>         check a letter for banned tokens and foreign URLs"""
 
 
@@ -251,10 +327,25 @@ def main(argv):
             return 2
         ok, message = check_row(argv[2])
     elif command == "fit":
-        if len(argv) < 3:
+        args = argv[2:]
+        scope = "core"
+        if args and (args[0] == "--scope" or args[0].startswith("--scope=")):
+            if args[0].startswith("--scope="):
+                scope = args[0].split("=", 1)[1]
+                args = args[1:]
+            else:
+                if len(args) < 2:
+                    print(USAGE)
+                    return 2
+                scope = args[1]
+                args = args[2:]
+            if scope not in ("core", "any"):
+                print(USAGE)
+                return 2
+        if not args:
             print(USAGE)
             return 2
-        ok, message = check_fit(" ".join(argv[2:]))
+        ok, message = check_fit(" ".join(args), scope)
     elif command == "email":
         if len(argv) != 3:
             print(USAGE)
