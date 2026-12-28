@@ -899,6 +899,14 @@ class ValidateChecks(unittest.TestCase):
         self.assertIn("contains an email address", out)
         self.assertNotIn("careers@acme.example", out)
 
+    def test_a_row_that_is_not_javascript_fails(self):
+        root = make_repo(self)
+        self._append_row(root, '  {d:"Dec 28",p:"hh.ru",c:"Acme",r:"Frontend Developer",ar:"x",'
+                               'cl:"A" if 1 else "B",u:"https://example.com/js1",s:"pending",t:"fe"},')
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("does not parse as JavaScript", out)
+
     def test_row_without_log_line_fails(self):
         root = make_repo(self)
         self._append_row(root, '  {d:"Dec 28",p:"hh.ru",c:"No Log Co",r:"Frontend Developer",ar:"x",'
