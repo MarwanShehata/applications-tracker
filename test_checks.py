@@ -472,10 +472,10 @@ class ApplyChecks(unittest.TestCase):
 
     def test_claim_then_second_claim_stops(self):
         root = make_repo(self)
-        code, out = run_apply(root, "claim", self.ROW)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         self.assertEqual(code, 0, out)
         self.assertIn("claimed, you may send", out)
-        code, out = run_apply(root, "claim", self.ROW)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         self.assertEqual(code, 1, out)
         self.assertIn("STOP", out)
 
@@ -483,7 +483,7 @@ class ApplyChecks(unittest.TestCase):
         root = make_repo(self)
         row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Acme", "title": "Senior Product Manager",
                           "url": "https://example.com/jobs/777002", "track": "fe"})
-        code, out = run_apply(root, "claim", row)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", row)
         self.assertEqual(code, 1, out)
         self.assertEqual(claim_files(root), [])
 
@@ -495,7 +495,7 @@ class ApplyChecks(unittest.TestCase):
 
     def test_done_with_empty_proof_fails(self):
         root = make_repo(self)
-        run_apply(root, "claim", self.ROW)
+        run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         code, out = run_apply(root, "done", "https://example.com/jobs/777001", "   ")
         self.assertEqual(code, 1, out)
         self.assertIn("proof", out)
@@ -505,7 +505,7 @@ class ApplyChecks(unittest.TestCase):
         code, out = run_apply(root, "pending")
         self.assertEqual(code, 0, out)
         self.assertIn("none", out)
-        run_apply(root, "claim", self.ROW)
+        run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         code, out = run_apply(root, "pending")
         self.assertEqual(code, 1, out)
         self.assertIn("example.com/jobs/777001", out)
@@ -517,7 +517,7 @@ class ApplyChecks(unittest.TestCase):
     def test_done_writes_row_log_and_claim(self):
         root = make_repo(self)
         before = rows_in(root)
-        run_apply(root, "claim", self.ROW)
+        run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         code, out = run_apply(root, "done", "https://example.com/jobs/777001", "You have applied")
         self.assertEqual(code, 0, out)
         self.assertEqual(rows_in(root), before + 1)
@@ -540,11 +540,11 @@ class RaceAndPushChecks(unittest.TestCase):
         a = make_repo(self)
         b = clone_b(a)
 
-        code_a, out_a = run_apply(a, "claim", self.ROW)
+        code_a, out_a = run_apply(a, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         self.assertEqual(code_a, 0, out_a)
         self.assertIn("claimed, you may send", out_a)
 
-        code_b, out_b = run_apply(b, "claim", self.ROW)
+        code_b, out_b = run_apply(b, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         self.assertEqual(code_b, 1, out_b)
         self.assertIn("STOP", out_b)
         self.assertIn("Race Co", out_b)
@@ -552,7 +552,7 @@ class RaceAndPushChecks(unittest.TestCase):
 
     def test_claim_is_on_the_remote_after_push(self):
         a = make_repo(self)
-        run_apply(a, "claim", self.ROW)
+        run_apply(a, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         remote = os.path.join(os.path.dirname(a), "remote.git")
         listing = subprocess.run(["git", "ls-tree", "-r", "--name-only", "main"], cwd=remote,
                                  capture_output=True, text=True).stdout
@@ -560,7 +560,7 @@ class RaceAndPushChecks(unittest.TestCase):
 
     def test_failed_push_leaves_no_claim(self):
         a = make_repo(self, rejecting=True)
-        code, out = run_apply(a, "claim", self.ROW)
+        code, out = run_apply(a, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         self.assertEqual(code, 1, out)
         self.assertIn("STOP", out)
         status = subprocess.run(["git", "status", "--porcelain"], cwd=a,
@@ -577,9 +577,9 @@ class RaceAndPushChecks(unittest.TestCase):
                             "url": "https://example.com/jobs/77?utm_source=hh", "track": "fe"})
         second = json.dumps({"date": datetime.date.today().isoformat(), "company": "Track Co", "title": "Frontend Developer",
                              "url": "https://example.com/jobs/77?fbclid=abc", "track": "fe"})
-        code, out = run_apply(a, "claim", first)
+        code, out = run_apply(a, "claim", "--inbox-check", "searched inbox for company and url", first)
         self.assertEqual(code, 0, out)
-        code, out = run_apply(a, "claim", second)
+        code, out = run_apply(a, "claim", "--inbox-check", "searched inbox for company and url", second)
         self.assertEqual(code, 1, out)
         self.assertIn("STOP", out)
 
@@ -593,7 +593,7 @@ class RaceAndPushChecks(unittest.TestCase):
                        "track": "fe", "date": datetime.date.today().isoformat(), "status": "sending",
                        "opened": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()},
                       handle)
-        code, out = run_apply(a, "claim", json.dumps({"date": datetime.date.today().isoformat(), "company": "Old Co",
+        code, out = run_apply(a, "claim", "--inbox-check", "searched inbox for company and url", json.dumps({"date": datetime.date.today().isoformat(), "company": "Old Co",
                                                       "title": "Frontend Developer", "url": url,
                                                       "track": "fe"}))
         self.assertEqual(code, 1, out)
@@ -614,7 +614,7 @@ class TrackAndDateChecks(unittest.TestCase):
         row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Iso Co",
                           "title": "Junior Front-End Developer",
                           "url": "https://example.com/jobs/iso-1", "track": "fe"})
-        code, out = run_apply(root, "claim", row)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", row)
         self.assertEqual(code, 0, out)
         name = os.listdir(os.path.join(root, "claims"))[0]
         with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
@@ -628,7 +628,7 @@ class TrackAndDateChecks(unittest.TestCase):
         row = json.dumps({"date": "Dec 28", "company": "Tracker Co",
                           "title": "Junior Front-End Developer",
                           "url": "https://example.com/jobs/td-1", "track": "fe"})
-        code, out = run_apply(root, "claim", row)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", row)
         self.assertEqual(code, 1, out)
         self.assertIn("YYYY-MM-DD", out)
         self.assertEqual(claim_files(root), [])
@@ -652,7 +652,7 @@ class SeniorAndOverrideChecks(unittest.TestCase):
         row = json.dumps({"date": datetime.date.today().isoformat(), "company": "КОНСОРТ",
                           "title": "Ведущий инженер-конструктор",
                           "url": "https://example.com/jobs/konsort-1", "track": "me"})
-        code, out = run_apply(root, "claim", "--allow-senior", row)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", "--allow-senior", row)
         self.assertEqual(code, 0, out)
         name = [n for n in os.listdir(os.path.join(root, "claims")) if n.endswith(".json")][0]
         with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
@@ -667,7 +667,7 @@ class SeniorAndOverrideChecks(unittest.TestCase):
         row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Acme",
                           "title": "Senior Product Manager",
                           "url": "https://example.com/jobs/pm-1", "track": "fe"})
-        code, out = run_apply(root, "claim", "--allow-senior", row)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", "--allow-senior", row)
         self.assertEqual(code, 1, out)
         self.assertEqual(claim_files(root), [])
 
@@ -686,6 +686,29 @@ class SeniorAndOverrideChecks(unittest.TestCase):
         self.assertIn("senior override on a title outside both families", out)
 
 
+class InboxGuardChecks(unittest.TestCase):
+    ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "Guard Co",
+                      "title": "Junior Front-End Developer",
+                      "url": "https://example.com/jobs/guard-1", "track": "fe"}, ensure_ascii=False)
+
+    def test_claim_without_inbox_check_fails(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "claim", self.ROW)
+        self.assertEqual(code, 1, out)
+        self.assertIn("inbox", out)
+        self.assertEqual(claim_files(root), [])
+
+    def test_claim_records_the_inbox_check(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "claim", "--inbox-check",
+                              "outlook search for Guard Co and the url: no confirmation", self.ROW)
+        self.assertEqual(code, 0, out)
+        name = claim_files(root)[0]
+        with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
+            claim = json.load(handle)
+        self.assertIn("no confirmation", claim["inbox_check"])
+
+
 class AbandonChecks(unittest.TestCase):
     ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "Система Геткурс",
                       "title": "Junior Front-End Developer",
@@ -699,14 +722,14 @@ class AbandonChecks(unittest.TestCase):
 
     def test_abandon_with_empty_reason_fails(self):
         root = make_repo(self)
-        run_apply(root, "claim", self.ROW)
+        run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         code, out = run_apply(root, "abandon", "https://example.com/jobs/getcourse-1", "  ")
         self.assertEqual(code, 1, out)
         self.assertIn("reason", out)
 
     def test_abandoned_claim_clears_pending_and_validates(self):
         root = make_repo(self)
-        run_apply(root, "claim", self.ROW)
+        run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", self.ROW)
         code, out = run_apply(root, "pending")
         self.assertEqual(code, 1, out)
         code, out = run_apply(root, "abandon", "https://example.com/jobs/getcourse-1",
