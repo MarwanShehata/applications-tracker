@@ -148,6 +148,42 @@ class FitChecks(unittest.TestCase):
         self.assertEqual(code, 1, out)
 
 
+class AiTrainingFamilyChecks(unittest.TestCase):
+    """AI-training and annotation contracts are an adjacent family for that lane."""
+
+    def test_arabic_stem_ai_trainer_passes_with_any(self):
+        code, out = run("fit", "--scope", "any", "Arabic STEM AI Trainer")
+        self.assertEqual(code, 0, out)
+        self.assertIn("AI training", out)
+
+    def test_ai_trainer_fails_core_scope_and_passes_any(self):
+        code, out = run("fit", "AI Trainer")
+        self.assertEqual(code, 1, out)
+        self.assertIn("adjacent", out)
+        code, out = run("fit", "--scope", "any", "AI Trainer")
+        self.assertEqual(code, 0, out)
+
+    def test_subject_matter_expert_is_not_rejected_as_senior(self):
+        code, out = run("fit", "--scope", "any", "Subject Matter Expert - Arabic")
+        self.assertEqual(code, 0, out)
+
+    def test_annotator_and_data_quality_pass_with_any(self):
+        for title in ("AI Annotator (Arabic)", "Data Quality Analyst",
+                      "Evaluator, AI models"):
+            code, out = run("fit", "--scope", "any", title)
+            self.assertEqual(code, 0, out)
+
+    def test_senior_ai_engineer_still_fails(self):
+        code, out = run("fit", "--scope", "any", "Senior AI Engineer")
+        self.assertEqual(code, 1, out)
+        self.assertIn("rejected", out)
+
+    def test_teacher_stays_rejected(self):
+        code, out = run("fit", "--scope", "any", "Arabic teacher")
+        self.assertEqual(code, 1, out)
+        self.assertIn("tutoring", out)
+
+
 class ScopeChecks(unittest.TestCase):
     """fit --scope any: core families plus adjacent junior work."""
 
