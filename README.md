@@ -15,4 +15,21 @@
 
 Exit code 0 means pass, 1 means fail, 2 means bad usage. `row` reads `data.js` from the repo copy next to the script, so run it from a checkout. The canonical URLs, the job-family keywords and the banned email tokens all sit at the top of `checks.py`.
 
-Tests: `python test_checks.py` (46 cases, about a second).
+Tests: `python test_checks.py` (68 cases, about three seconds).
+
+## The gate: apply.py
+
+Rows are written only by the gate. A hand-written row fails CI.
+
+    git pull
+    python apply.py claim '{"company":"Acme","title":"Junior Front-End Developer","url":"https://example.com/jobs/1","track":"fe"}'
+    # ... send the application ...
+    python apply.py done "https://example.com/jobs/1" "You have applied"
+    python apply.py pending
+    git push
+
+`claim` runs the checks (fit --scope any, the row against data.js) and then creates `claims/<sha256(url)[:16]>.json` with status `sending`, opened exclusively, so a second lane claiming the same vacancy gets STOP instead of a duplicate. `done` needs the claim and a non-empty proof, writes the tracker row and the submissions.log line through the same validated path, and commits row, log and claim in one commit. `pending` lists every claim still sending and exits 1 while any exist. Pull before claiming, push immediately after.
+
+CI (`.github/workflows/validate.yml`) runs the test suite and `python checks.py validate` on every push and fails on: a bad row (schema, date, track, status, or a duplicate posting), a sent claim with no matching row, a row with no matching claim, or a claim left `sending` for more than 60 minutes.
+
+`submissions.log` lines with `source=backfill` cover the 545 rows that predate the gate; everything after it comes from `apply.py done`.
