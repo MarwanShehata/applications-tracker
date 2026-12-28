@@ -11,8 +11,8 @@
     python checks.py fit --scope any "Специалист технической поддержки"
     python checks.py email letter.txt
 
-`fit` prints the bucket it landed in: core (frontend/JS or mechanical design), adjacent (junior support, helpdesk, QA, technical writing, assistants, data entry, annotation) or rejected (senior titles, out-of-track families, tutoring). Plain `fit` passes only core; `--scope any` also passes adjacent work.
+`fit` prints the bucket it landed in: core (frontend/JS or mechanical design), adjacent (junior support, helpdesk, QA, technical writing, data analyst, operations, assistants and coordinators, data entry, annotation) or rejected (senior titles, out-of-track families, tutoring). Plain `fit` passes only core; `--scope any` also passes adjacent work.
 
 Exit code 0 means pass, 1 means fail, 2 means bad usage. `row` reads `data.js` from the repo copy next to the script, so run it from a checkout. The canonical URLs, the job-family keywords and the banned email tokens all sit at the top of `checks.py`.
 
-Tests: `python test_checks.py` (40 cases, about a second).
+Tests: `python test_checks.py` (46 cases, about a second).
