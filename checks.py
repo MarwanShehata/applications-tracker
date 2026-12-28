@@ -339,6 +339,7 @@ def check_email(path):
 
 # --- data.js rows, the record, and the gate --------------------------------
 
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ROW_FIELD_RE = re.compile(r'(?:^|[{,])\s*([a-z]+):"((?:[^"\\]|\\.)*)"')
 
 
@@ -560,6 +561,8 @@ def check_validate():
         if fields.get("s") not in STATUS_VALUES:
             problems.append("row %d: status %r is not one of %s"
                             % (number, fields.get("s"), "/".join(STATUS_VALUES)))
+        if EMAIL_RE.search(line):
+            problems.append("row %d: contains an email address (redact it)" % number)
         if fields.get("u") and not re.match(r"^(https?://|mailto:)", fields["u"]):
             problems.append("row %d: url %r is not a URL" % (number, fields["u"]))
 
