@@ -248,7 +248,7 @@ def record(claim, name, proof):
     return True, "recorded"
 
 
-def cmd_done(url, proof):
+def cmd_done(url, proof, description=None):
     if not url or not proof.strip():
         print("done: FAIL - both a url and a non-empty proof are required")
         return 1
@@ -266,6 +266,9 @@ def cmd_done(url, proof):
     if claim.get("status") == "sent":
         print("done: FAIL - %s is already recorded as sent" % name)
         return 1
+
+    if description and description.strip():
+        claim["description"] = description.strip()
 
     ok, message = record(claim, name, proof.strip())
     if not ok:
@@ -384,7 +387,11 @@ USAGE = """usage: python apply.py <command> ...
                        --inbox-check is required: the inbox was searched for an existing
                        confirmation for this url or company+title
                        --allow-senior records a deliberate senior-in-family exception
-  done  <url> <proof>  record the send: writes the row, the log line and the claim, then pushes
+  done  [--description "<Arabic description>"] <url> <proof>
+                       record the send: writes the row, the log line and the claim, then pushes.
+                       The row needs the Arabic job description: it comes from the claim row, or
+                       from --description when the claim was opened without one. Without it, done
+                       refuses and nothing is written.
   abandon <url> <reason>
                        close a claim without recording it (no row, no log line)
   pending              list claims still in 'sending' (exit 1 if any)"""
@@ -414,10 +421,19 @@ def main(argv):
             return 2
         return cmd_claim(args[0], allow_senior, inbox_check)
     if command == "done":
-        if len(argv) != 4:
+        args = argv[2:]
+        description = None
+        while args and args[0].startswith("--"):
+            if args[0] == "--description" and len(args) > 1:
+                description = args[1]
+                args = args[2:]
+            else:
+                print(USAGE)
+                return 2
+        if len(args) != 2:
             print(USAGE)
             return 2
-        return cmd_done(argv[2], argv[3])
+        return cmd_done(args[0], args[1], description)
     if command == "abandon":
         if len(argv) != 4:
             print(USAGE)
