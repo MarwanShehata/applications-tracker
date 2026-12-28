@@ -500,6 +500,11 @@ def check_submit(options, commit=True):
         if not ok:
             return False, message + "\nsubmit: FAIL - nothing written, nothing logged"
 
+    if not (options.get("description") or "").strip():
+        return False, ("row: FAIL - description (ar) is empty; every row carries a short Arabic "
+                       "description of the job. Pass it as 'description' in the claim row, or with "
+                       "--description on done.\nsubmit: FAIL - nothing written, nothing logged")
+
     letter_sha = "-"
     if letter:
         ok, message = check_email(letter)
