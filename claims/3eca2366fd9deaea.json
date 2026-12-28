@@ -8,8 +8,10 @@
   "platform": "Greenhouse",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Greenhouse form",
+  "status": "sent",
   "opened": "2026-12-28T15:22:21+00:00",
-  "inbox_check": "lane searched both inboxes for this posting: no confirmation found."
+  "inbox_check": "lane searched both inboxes for this posting: no confirmation found.",
+  "proof": "submitted and confirmed 28 Dec 18:35 MSK; confirmation page says they follow up within a few business days. Mechanical CV, Cairo/Egypt, privacy acknowledgement. First attempt was refused by an invisible reCAPTCHA; succeeded on a fresh session.",
+  "closed": "2026-12-28T15:36:42+00:00"
 }
