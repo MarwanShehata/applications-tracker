@@ -8,8 +8,10 @@
   "platform": "LinkedIn",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Cover letter sent",
+  "status": "sent",
   "opened": "2026-12-28T14:11:43+00:00",
-  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found."
+  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found.",
+  "proof": "sent 17:13 MSK from his Outlook to careers@mystafflink.co, subject \"Design Engineer (remote) - Marwan Shehata, SolidWorks CSWP\", mechanical CV attached, message in Sent at 2026-12-28T14:13:20Z with hasAttachments=true.",
+  "closed": "2026-12-28T14:14:30+00:00"
 }
