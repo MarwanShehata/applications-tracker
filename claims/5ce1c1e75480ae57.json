@@ -9,7 +9,9 @@
   "description": "",
   "letter": "",
   "letter_label": "",
-  "status": "sending",
+  "status": "abandoned",
   "opened": "2026-12-28T14:57:26+00:00",
-  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this vacancy: nothing found."
+  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this vacancy: nothing found.",
+  "reason": "hh refused the send twice with no error; the employer questionnaire block on that vacancy renders empty, so the application cannot be completed. No submission made.",
+  "closed": "2026-12-28T15:01:48+00:00"
 }
