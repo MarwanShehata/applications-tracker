@@ -8,6 +8,7 @@ check reads it.
 import datetime
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -293,6 +294,292 @@ class EmailChecks(unittest.TestCase):
         code, out = run("email", path)
         self.assertEqual(code, 0, out)
         self.assertIn("email ok", out)
+
+
+def make_repo(testcase):
+    """A throwaway git checkout holding checks.py, data.js and submissions.log."""
+    root = tempfile.mkdtemp()
+    testcase.addCleanup(shutil.rmtree, root, True)
+    os.makedirs(os.path.join(root, "claims"), exist_ok=True)
+    for name in ("checks.py", "apply.py", "data.js", "submissions.log"):
+        source = os.path.join(HERE, name)
+        if os.path.exists(source):
+            shutil.copy(source, os.path.join(root, name))
+    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+    subprocess.run(["git", "config", "user.email", "checks@example.invalid"], cwd=root, check=True)
+    subprocess.run(["git", "config", "user.name", "checks"], cwd=root, check=True)
+    subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+    subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+    return root
+
+
+def run_in(root, *args):
+    proc = subprocess.run([sys.executable, os.path.join(root, "checks.py")] + list(args),
+                          capture_output=True, text=True, cwd=root)
+    return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
+
+
+def run_apply(root, *args):
+    proc = subprocess.run([sys.executable, os.path.join(root, "apply.py")] + list(args),
+                          capture_output=True, text=True, cwd=root)
+    return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
+
+
+def rows_in(root):
+    with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+        return sum(1 for line in handle if line.strip().startswith("{d:"))
+
+
+def log_lines_in(root):
+    path = os.path.join(root, "submissions.log")
+    if not os.path.exists(path):
+        return 0
+    with open(path, encoding="utf-8") as handle:
+        return sum(1 for line in handle if line.strip() and not line.startswith("#"))
+
+
+class SubmitChecks(unittest.TestCase):
+    def test_submit_writes_row_log_and_commit(self):
+        root = make_repo(self)
+        before_rows, before_log = rows_in(root), log_lines_in(root)
+        code, out = run_in(root, "submit", "--title", "Junior Front-End Developer",
+                           "--company", "Acme Robotics", "--url", "https://example.com/jobs/424242",
+                           "--track", "fe", "--link", "https://github.com/MarwanShehata")
+        self.assertEqual(code, 0, out)
+        self.assertIn("submit ok", out)
+        self.assertEqual(rows_in(root), before_rows + 1)
+        self.assertEqual(log_lines_in(root), before_log + 1)
+        subject = subprocess.run(["git", "log", "-1", "--pretty=%s"], cwd=root,
+                                 capture_output=True, text=True).stdout.strip()
+        self.assertTrue(subject.startswith("submit: Acme Robotics"), subject)
+        with open(os.path.join(root, "submissions.log"), encoding="utf-8") as handle:
+            self.assertIn("example.com/jobs/424242", handle.read())
+
+    def test_submit_rejects_out_of_scope_title_without_writing(self):
+        root = make_repo(self)
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            before = handle.read()
+        code, out = run_in(root, "submit", "--title", "Senior Product Manager",
+                           "--company", "Acme", "--url", "https://example.com/jobs/1", "--track", "fe")
+        self.assertEqual(code, 1, out)
+        self.assertIn("nothing written", out)
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            self.assertEqual(handle.read(), before)
+
+    def test_submit_rejects_duplicate_url(self):
+        root = make_repo(self)
+        before_rows = rows_in(root)
+        code, out = run_in(root, "submit", "--title", "Front End Developer",
+                           "--company", "Partisia Blockchain Applications",
+                           "--url", PARTISIA_URL, "--track", "fe")
+        self.assertEqual(code, 1, out)
+        self.assertIn("already in data.js", out)
+        self.assertEqual(rows_in(root), before_rows)
+
+    def test_submit_rejects_letter_with_eskd(self):
+        root = make_repo(self)
+        letter = os.path.join(root, "letter.txt")
+        with open(letter, "w", encoding="utf-8") as handle:
+            handle.write("Здравствуйте!\nРаботал по ЕСКД.\n")
+        before_rows = rows_in(root)
+        code, out = run_in(root, "submit", "--title", "Инженер-конструктор", "--company", "Acme",
+                           "--url", "https://example.com/jobs/2", "--track", "me", "--letter", letter)
+        self.assertEqual(code, 1, out)
+        self.assertIn("ЕСКД", out)
+        self.assertEqual(rows_in(root), before_rows)
+
+    def test_submit_rejects_bad_link(self):
+        root = make_repo(self)
+        code, out = run_in(root, "submit", "--title", "Frontend Developer", "--company", "Acme",
+                           "--url", "https://example.com/jobs/3", "--track", "fe",
+                           "--link", "https://github.com/marwanshahata")
+        self.assertEqual(code, 1, out)
+        self.assertIn("canonical", out)
+
+    def test_submit_records_letter_hash(self):
+        root = make_repo(self)
+        letter = os.path.join(root, "letter.txt")
+        with open(letter, "w", encoding="utf-8") as handle:
+            handle.write("Здравствуйте!\nПортфолио: https://marwanshehata.is-a.dev/\n")
+        code, out = run_in(root, "submit", "--title", "Инженер-конструктор", "--company", "Acme Design",
+                           "--url", "https://example.com/jobs/9", "--track", "me", "--letter", letter)
+        self.assertEqual(code, 0, out)
+        with open(os.path.join(root, "submissions.log"), encoding="utf-8") as handle:
+            last = [line for line in handle if line.strip() and not line.startswith("#")][-1]
+        fields = last.rstrip("\n").split("\t")
+        self.assertEqual(len(fields), 8, last)
+        self.assertEqual(len(fields[6]), 64, fields[6])
+
+    def test_submit_missing_flags_is_usage_error(self):
+        root = make_repo(self)
+        code, out = run_in(root, "submit", "--title", "Frontend Developer")
+        self.assertEqual(code, 2, out)
+
+
+class ApplyChecks(unittest.TestCase):
+    ROW = json.dumps({"date": "Dec 28", "company": "Acme Robotics",
+                      "title": "Junior Front-End Developer",
+                      "url": "https://example.com/jobs/777001", "track": "fe"}, ensure_ascii=False)
+
+    def test_claim_then_second_claim_stops(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "claim", self.ROW)
+        self.assertEqual(code, 0, out)
+        self.assertIn("claimed, you may send", out)
+        code, out = run_apply(root, "claim", self.ROW)
+        self.assertEqual(code, 1, out)
+        self.assertIn("STOP", out)
+
+    def test_claim_rejects_out_of_scope_title(self):
+        root = make_repo(self)
+        row = json.dumps({"date": "Dec 28", "company": "Acme", "title": "Senior Product Manager",
+                          "url": "https://example.com/jobs/777002", "track": "fe"})
+        code, out = run_apply(root, "claim", row)
+        self.assertEqual(code, 1, out)
+        self.assertFalse(os.listdir(os.path.join(root, "claims")))
+
+    def test_done_without_claim_fails(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "done", "https://example.com/jobs/777003", "confirmation")
+        self.assertEqual(code, 1, out)
+        self.assertIn("no claim", out)
+
+    def test_done_with_empty_proof_fails(self):
+        root = make_repo(self)
+        run_apply(root, "claim", self.ROW)
+        code, out = run_apply(root, "done", "https://example.com/jobs/777001", "   ")
+        self.assertEqual(code, 1, out)
+        self.assertIn("proof", out)
+
+    def test_pending_reports_and_clears(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "pending")
+        self.assertEqual(code, 0, out)
+        self.assertIn("none", out)
+        run_apply(root, "claim", self.ROW)
+        code, out = run_apply(root, "pending")
+        self.assertEqual(code, 1, out)
+        self.assertIn("example.com/jobs/777001", out)
+        code, out = run_apply(root, "done", "https://example.com/jobs/777001", "You have applied")
+        self.assertEqual(code, 0, out)
+        code, out = run_apply(root, "pending")
+        self.assertEqual(code, 0, out)
+
+    def test_done_writes_row_log_and_claim(self):
+        root = make_repo(self)
+        before = rows_in(root)
+        run_apply(root, "claim", self.ROW)
+        code, out = run_apply(root, "done", "https://example.com/jobs/777001", "You have applied")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(rows_in(root), before + 1)
+        claims = os.listdir(os.path.join(root, "claims"))
+        self.assertEqual(len([name for name in claims if name.endswith(".json")]), 1)
+        subject = subprocess.run(["git", "log", "-1", "--pretty=%s"], cwd=root,
+                                 capture_output=True, text=True).stdout.strip()
+        self.assertTrue(subject.startswith("apply: Acme Robotics"), subject)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+
+class ClaimValidationChecks(unittest.TestCase):
+    def _claim(self, root, name, payload):
+        path = os.path.join(root, "claims", name)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle, ensure_ascii=False)
+
+    def test_sent_claim_without_row_fails(self):
+        root = make_repo(self)
+        self._claim(root, "abcdef0123456789.json", {
+            "url": "https://example.com/ghost", "company": "Ghost Co", "title": "Frontend",
+            "track": "fe", "date": "Dec 28", "status": "sent", "proof": "ok",
+            "opened": "2026-12-28T09:00:00+00:00", "closed": "2026-12-28T09:05:00+00:00"})
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("sent but no matching row", out)
+
+    def test_row_without_claim_fails(self):
+        root = make_repo(self)
+        path = os.path.join(root, "data.js")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        text = text.replace("window.APPS = [\n",
+                            'window.APPS = [\n  {d:"Dec 28",p:"hh.ru",c:"No Claim Co",r:"Frontend Developer",'
+                            'ar:"x",cl:"x",u:"https://example.com/noclaim",s:"pending",t:"fe"},\n', 1)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("row without a claim", out)
+
+    def test_stale_sending_claim_fails(self):
+        root = make_repo(self)
+        opened = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=90))
+        self._claim(root, "stale0000000000.json", {
+            "url": "https://example.com/stale", "company": "Stale Co", "title": "Frontend",
+            "track": "fe", "date": "Dec 28", "status": "sending",
+            "opened": opened.replace(microsecond=0).isoformat()})
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("still 'sending'", out)
+        self.assertIn("stale0000000000.json", out)
+
+    def test_fresh_sending_claim_is_allowed(self):
+        root = make_repo(self)
+        self._claim(root, "fresh0000000000.json", {
+            "url": "https://example.com/fresh", "company": "Fresh Co", "title": "Frontend",
+            "track": "fe", "date": "Dec 28", "status": "sending",
+            "opened": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()})
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+
+class ValidateChecks(unittest.TestCase):
+    def test_clean_file_passes(self):
+        root = make_repo(self)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+        self.assertIn("validate ok", out)
+
+    def _append_row(self, root, line):
+        path = os.path.join(root, "data.js")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        text = text.replace("window.APPS = [\n", "window.APPS = [\n" + line + "\n", 1)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+
+    def test_duplicate_posting_fails(self):
+        root = make_repo(self)
+        self._append_row(root, '  {d:"Dec 28",p:"Ashby",c:"Partisia Blockchain Applications",'
+                               'r:"Front End Developer",ar:"x",cl:"x",u:"%s",s:"pending",t:"fe"},' % PARTISIA_URL)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("duplicate posting", out)
+
+    def test_malformed_row_fails(self):
+        root = make_repo(self)
+        self._append_row(root, '  {d:"Dec 32",p:"hh.ru",c:"Acme",r:"Frontend",ar:"x",cl:"x",'
+                               'u:"https://example.com/x1",s:"pending",t:"xx"},')
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("track", out)
+        self.assertIn("date", out)
+
+    def test_row_without_log_line_fails(self):
+        root = make_repo(self)
+        self._append_row(root, '  {d:"Dec 28",p:"hh.ru",c:"No Log Co",r:"Frontend Developer",ar:"x",'
+                               'cl:"x",u:"https://example.com/nolog",s:"pending",t:"fe"},')
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("row without a log line", out)
+
+    def test_log_line_without_row_fails(self):
+        root = make_repo(self)
+        with open(os.path.join(root, "submissions.log"), "a", encoding="utf-8") as handle:
+            handle.write("2026-12-28T10:00:00+00:00\tGhost Co\tFrontend\thttps://example.com/ghost\tfe\tDec 28\t-\tgate\n")
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("log line without a row", out)
 
 
 class Usage(unittest.TestCase):
