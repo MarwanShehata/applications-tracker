@@ -28,6 +28,8 @@ Rows are written only by the gate. A hand-written row fails CI.
     python apply.py pending
     git push
 
+**Until push-first claim lands, claims are local to a lane and do not lock the others.** The cross-lane duplicate guard today is `python checks.py row` against a freshly pulled data.js.
+
 `claim` runs the checks (fit --scope any, the row against data.js) and then creates `claims/<sha256(url)[:16]>.json` with status `sending`, opened exclusively, so a second lane claiming the same vacancy gets STOP instead of a duplicate. `done` needs the claim and a non-empty proof, writes the tracker row and the submissions.log line through the same validated path, and commits row, log and claim in one commit. `pending` lists every claim still sending and exits 1 while any exist. Pull before claiming, push immediately after.
 
 CI (`.github/workflows/validate.yml`) runs the test suite and `python checks.py validate` on every push and fails on: a bad row (schema, date, track, status, or a duplicate posting), a sent claim with no matching row, a row with no matching claim, or a claim left `sending` for more than 60 minutes.
