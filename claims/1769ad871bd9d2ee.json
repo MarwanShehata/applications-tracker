@@ -8,8 +8,10 @@
   "platform": "Workable",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Workable form",
+  "status": "sent",
   "opened": "2026-12-28T13:05:26+00:00",
-  "inbox_check": "lane checked claims/ and both mailboxes for a prior application to this url: nothing found."
+  "inbox_check": "lane checked claims/ and both mailboxes for a prior application to this url: nothing found.",
+  "proof": "success page https://apply.workable.com/bask-health-1/j/17FD548751/apply/?success with \"Thank you! Your application has been submitted successfully.\"",
+  "closed": "2026-12-28T13:09:32+00:00"
 }
