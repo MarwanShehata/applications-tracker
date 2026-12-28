@@ -707,6 +707,8 @@ def check_validate():
                 problems.append("row %d: missing field %r" % (number, required))
         if not _parse_row_date(fields.get("d", "")):
             problems.append("row %d: date %r is not a real date" % (number, fields.get("d", "")))
+        if not fields.get("ar", "").strip():
+            problems.append("row %d: description (ar) is empty" % number)
         if fields.get("t") not in TRACK_VALUES:
             problems.append("row %d: track %r is not one of %s"
                             % (number, fields.get("t"), "/".join(TRACK_VALUES)))
