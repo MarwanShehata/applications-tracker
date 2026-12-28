@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 28",p:"LinkedIn",c:"Stafflink",r:"Design Engineer (remote, full-time contract)",ar:"",cl:"Cover letter sent",u:"https://www.linkedin.com/posts/stafflinkofficial_hiring-designengineer-mechanicalengineering-activity-7475912830488244224-yAOy",s:"pending",t:"me"},
   {d:"Dec 28",p:"Workable",c:"Bask Health",r:"Creative Frontend Developer",ar:"",cl:"Workable form",u:"https://apply.workable.com/bask-health-1/j/17FD548751/",s:"pending",t:"fe"},
   {d:"Dec 28",p:"alion.io",c:"ООО «НГПА» (Zatvor)",r:"Ведущий инженер-конструктор",ar:"",cl:"Russian cover letter",u:"https://alion.io/job/zatvor-vedushchii-inzhener-konstruktor",s:"pending",t:"me"},
   {d:"Dec 28",p:"hh.ru",c:"ИТК",r:"Специалист первой линии технической поддержки (хостинг, VPS)",ar:"",cl:"Cover letter sent",u:"https://hh.ru/vacancy/140115116",s:"pending",t:"fe"},
