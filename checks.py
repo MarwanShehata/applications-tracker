@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 
 # --- canonical values (edit here only) -------------------------------------
 
@@ -100,6 +101,7 @@ TUTORING_TERMS = [
 TRACK_ALIASES = {
     "fe": "fe", "frontend": "fe", "front-end": "fe",
     "me": "me", "mechanical": "me",
+    "ot": "ot", "other": "ot", "adjacent": "ot",
 }
 
 # --- email rules (edit here only) -----------------------------------------
@@ -120,6 +122,20 @@ LOG_HEADER = (
 )
 
 CLAIMS_DIR = "claims"
+REMOVALS_LOG = "removals.log"
+REMOVALS_HEADER = (
+    "# removals.log - one line per row deliberately removed from data.js\n"
+    "# columns: timestamp | company | url | row_date | reason\n"
+)
+
+# query parameters that never identify a job
+TRACKING_PARAMS = {
+    "fbclid", "gclid", "yclid", "msclkid", "ref", "referrer", "source", "from",
+    "hhfrom", "hhtmfrom", "trk", "trackingid", "tracking_id", "mc_cid", "mc_eid",
+    "si", "spm", "share", "shared", "src", "campaign",
+}
+# query parameters that do identify a job and must survive normalisation
+JOB_PARAMS = {"gh_jid", "jobid", "vacancyid", "id", "jid", "job_id", "vacancy_id"}
 STALE_CLAIM_MINUTES = 60
 
 STATUS_VALUES = ["pending", "replied", "action", "interview", "rejected",
@@ -238,14 +254,15 @@ def check_row(raw):
 
     family = TRACK_ALIASES.get(track.lower())
     if not family:
-        return False, "row: FAIL - track %r is not one of fe/me (his two families)" % track
+        return False, ("row: FAIL - track %r is not one of fe/me/ot "
+                       "(fe frontend, me mechanical, ot adjacent or other)" % track)
 
     rows = _rows_from_data_js()
     if rows is None:
         return False, "row: FAIL - data.js not found next to checks.py (looked in %s)" % _data_js_path()
     for line in rows:
         match = DATA_ROW_URL_RE.search(line)
-        if match and match.group(1).strip() == url:
+        if match and match.group(1).strip() and url_key(match.group(1)) == url_key(url):
             return False, "row: FAIL - url already in data.js\n  existing: " + line.strip()[:300]
 
     return True, "row ok: %s | %s | %s | %s" % (date, company, title, family)
@@ -260,8 +277,6 @@ def classify_title(title):
         return "rejected", "tutoring/teaching is out of scope always (%r)" % tutoring[0]
 
     senior = _match_terms(SENIOR_TERMS, low)
-    if senior:
-        return "rejected", "senior-level role (%r)" % senior[0]
 
     junior = _match_terms(JUNIOR_TERMS, low)
     if junior:
@@ -286,9 +301,18 @@ def classify_title(title):
             frontend = ["full stack" + suffix]
 
     if frontend:
-        return "core", "frontend (%s)" % frontend[0]
+        reason = "frontend (%s)" % frontend[0]
+        if senior:
+            return "core-warning", reason
+        return "core", reason
     if mechanical:
-        return "core", "mechanical design (%s)" % mechanical[0]
+        reason = "mechanical design (%s)" % mechanical[0]
+        if senior:
+            return "core-warning", reason
+        return "core", reason
+
+    if senior:
+        return "rejected", "senior-level role outside both core families (%r)" % senior[0]
 
     adjacent = _match_terms(ADJACENT_TERMS, low)
     if adjacent:
@@ -302,6 +326,9 @@ def check_fit(title, scope="core"):
 
     if bucket == "core":
         return True, "fit ok: core - %s" % reason
+
+    if bucket == "core-warning":
+        return True, "fit ok: core, senior-level, allowed with warning - %s" % reason
 
     if bucket == "adjacent":
         if scope == "any":
@@ -409,7 +436,7 @@ def _read_log():
 
 def _log_key(parts):
     """The matching key between a row and a log line: company, url, row date."""
-    return (parts[1].strip(), parts[3].strip(), parts[5].strip())
+    return (parts[1].strip(), url_key(parts[3]), parts[5].strip())
 
 
 def _git(*args):
@@ -517,6 +544,62 @@ def check_submit(options, commit=True):
     return True, "submit ok: %s | %s | %s | row and log line committed (%s)" % (company, title, track, sha)
 
 
+def normalise_url(url):
+    """Canonical form for hashing and duplicate checks.
+
+    Lowercases scheme and host, drops tracking parameters, keeps job identifiers,
+    drops the fragment and a trailing slash on the path.
+    """
+    text = (url or "").strip()
+    if not text:
+        return ""
+    if text.lower().startswith("mailto:"):
+        return text.lower()
+    try:
+        parts = urllib.parse.urlsplit(text)
+    except ValueError:
+        return text
+
+    scheme = parts.scheme.lower()
+    netloc = parts.netloc.lower()
+    path = parts.path
+    if path.endswith("/"):
+        path = path.rstrip("/")
+    query = []
+    for key, value in urllib.parse.parse_qsl(parts.query, keep_blank_values=True):
+        lowered = key.lower()
+        if lowered in JOB_PARAMS:
+            query.append((key, value))
+            continue
+        if lowered in TRACKING_PARAMS or lowered.startswith("utm_"):
+            continue
+        query.append((key, value))
+    return urllib.parse.urlunsplit((scheme, netloc, path, urllib.parse.urlencode(query), ""))
+
+
+def url_key(url):
+    """The comparison key used for duplicates and record matching."""
+    return normalise_url(url)
+
+
+def read_removals():
+    """Rows deliberately removed: (company, url_key, row_date) -> reason."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), REMOVALS_LOG)
+    removals = {}
+    if not os.path.exists(path):
+        return removals
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) < 4:
+                continue
+            reason = parts[4] if len(parts) > 4 else ""
+            removals[(parts[1].strip(), url_key(parts[2]), parts[3].strip())] = reason
+    return removals
+
+
 def claims_dir():
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), CLAIMS_DIR)
 
@@ -547,6 +630,7 @@ def check_validate():
     """Validate every row in data.js and its match against submissions.log."""
     problems = []
     rows = _data_rows()
+    removals = read_removals()
 
     for number, line in rows:
         fields = _parse_row_fields(line)
@@ -572,7 +656,7 @@ def check_validate():
         url = fields.get("u", "")
         if not url:
             continue
-        key = (url, fields.get("c", ""), fields.get("r", ""))
+        key = (url_key(url), fields.get("c", ""), fields.get("r", ""))
         if key in seen:
             problems.append("row %d: duplicate posting of %r at %s (first at row %d)"
                             % (number, key[1], url, seen[key]))
@@ -581,7 +665,7 @@ def check_validate():
 
     import collections
     row_keys = collections.Counter(
-        (fields.get("c", "").strip(), fields.get("u", "").strip(), fields.get("d", "").strip())
+        (fields.get("c", "").strip(), url_key(fields.get("u", "")), fields.get("d", "").strip())
         for _, line in rows for fields in [_parse_row_fields(line)])
     log_keys = collections.Counter()
     log_lines = _read_log()
@@ -599,9 +683,9 @@ def check_validate():
                             % (key[0], key[1], key[2], count - have))
     for key, count in log_keys.items():
         have = row_keys.get(key, 0)
-        if count > have:
-            problems.append("log line without a row: company=%r url=%r date=%r (%d unmatched)"
-                            % (key[0], key[1], key[2], count - have))
+        if count > have and key not in removals:
+            problems.append("log line without a row: company=%r url=%r date=%r (%d unmatched, "
+                            "no removal marker in %s)" % (key[0], key[1], key[2], count - have, REMOVALS_LOG))
 
     backfill_keys = collections.Counter()
     for line in log_lines:
@@ -616,15 +700,24 @@ def check_validate():
         if claim.get("status") == "unreadable":
             problems.append("claim %s: unreadable JSON" % claim["file"])
             continue
-        key = (str(claim.get("company", "")).strip(), str(claim.get("url", "")).strip(),
+        key = (str(claim.get("company", "")).strip(), url_key(str(claim.get("url", ""))),
                str(claim.get("date", "")).strip())
+        override = claim.get("override")
+        if override:
+            bucket, _reason = classify_title(str(claim.get("title", "")))
+            if bucket not in ("core", "core-warning"):
+                problems.append("claim %s: senior override on a title outside both families (%r)"
+                                % (claim["file"], claim.get("title", "")))
         if claim.get("status") == "sent":
             if not claim.get("proof"):
                 problems.append("claim %s: marked sent without a proof" % claim["file"])
             sent_keys[key] += 1
-            if row_keys.get(key, 0) < 1:
-                problems.append("claim %s: sent but no matching row (company=%r url=%r date=%r)"
-                                % (claim["file"], key[0], key[1], key[2]))
+            if row_keys.get(key, 0) < 1 and key not in removals:
+                problems.append("claim %s: sent but no matching row and no removal marker "
+                                "(company=%r url=%r date=%r)" % (claim["file"], key[0], key[1], key[2]))
+        elif claim.get("status") == "abandoned":
+            if not str(claim.get("reason", "")).strip():
+                problems.append("claim %s: abandoned without a reason" % claim["file"])
         elif claim.get("status") == "sending":
             opened = str(claim.get("opened", ""))
             try:
@@ -653,9 +746,9 @@ def check_validate():
         if len(problems) > 40:
             out.append("  ... and %d more" % (len(problems) - 40))
         return False, "\n".join(out)
-    return True, ("validate ok: %d rows, %d log lines, %d claims, no schema, date, track, "
-                  "status, duplicate, claim or record mismatches"
-                  % (len(rows), len(log_lines), len(claims)))
+    return True, ("validate ok: %d rows, %d log lines, %d claims, %d removal markers, no schema, "
+                  "date, track, status, duplicate, claim or record mismatches"
+                  % (len(rows), len(log_lines), len(claims), len(removals)))
 
 
 USAGE = """usage: python checks.py <subcommand> ...
