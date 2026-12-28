@@ -14,9 +14,11 @@ Exit codes: 0 pass, 1 fail, 2 bad usage.
 
 import datetime
 import difflib
+import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 
 # --- canonical values (edit here only) -------------------------------------
@@ -107,6 +109,25 @@ BANNED_EMAIL_TOKENS = ["ЕСКД", "ГОСТ"]
 URL_RE = re.compile(r"https?://[^\s<>\"'\)\]]+")
 DATA_ROW_URL_RE = re.compile(r'u:"([^"]*)"')
 
+
+# --- record keeping --------------------------------------------------------
+
+SUBMISSIONS_LOG = "submissions.log"
+LOG_HEADER = (
+    "# submissions.log - written only by `python checks.py submit`\n"
+    "# columns: timestamp | company | title | url | track | row_date | letter_sha256 | source\n"
+    "# source=gate means the row went through the gate; source=backfill marks rows that predate it\n"
+)
+
+CLAIMS_DIR = "claims"
+STALE_CLAIM_MINUTES = 60
+
+STATUS_VALUES = ["pending", "replied", "action", "interview", "rejected",
+                 "ghosted", "comp", "accepted", "archived"]
+TRACK_VALUES = ["fe", "me", "ot"]
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 # --- helpers ---------------------------------------------------------------
 
@@ -316,13 +337,372 @@ def check_email(path):
     return True, "email ok: %s (%d lines, no banned tokens, no foreign URLs)" % (path, len(lines))
 
 
+# --- data.js rows, the record, and the gate --------------------------------
+
+ROW_FIELD_RE = re.compile(r'(?:^|[{,])\s*([a-z]+):"((?:[^"\\]|\\.)*)"')
+
+
+def _parse_row_fields(line):
+    return {key: value for key, value in ROW_FIELD_RE.findall(line)}
+
+
+def _parse_row_date(value):
+    """Accept 'Dec 27', 'Before Dec 23' and 'Feb 2025'. Return (month, day, year) or None."""
+    text = value.strip()
+    if text.lower().startswith("before "):
+        text = text[7:].strip()
+    match = re.match(r"^([A-Za-z]{3})[a-z]*\s+(\d{1,2})$", text)
+    if match:
+        month = match.group(1).title()
+        day = int(match.group(2))
+        if month in MONTHS and 1 <= day <= 31:
+            return month, day, None
+        return None
+    match = re.match(r"^([A-Za-z]{3})[a-z]*\s+(\d{4})$", text)
+    if match:
+        month = match.group(1).title()
+        if month in MONTHS:
+            return month, None, int(match.group(2))
+        return None
+    return None
+
+
+def _row_line(fields):
+    order = ["d", "p", "c", "r", "ar", "cl", "u", "s", "t"]
+    parts = []
+    for key in order:
+        parts.append('%s:%s' % (key, json.dumps(fields.get(key, ""), ensure_ascii=False)))
+    return "  {" + ",".join(parts) + "},"
+
+
+def _read_data_js():
+    path = _data_js_path()
+    with open(path, encoding="utf-8") as handle:
+        return handle.read()
+
+
+def _data_rows():
+    text = _read_data_js()
+    return [(number, line.strip()) for number, line in enumerate(text.split("\n"), 1)
+            if line.strip().startswith("{d:")]
+
+
+def _insert_row(text, row_line):
+    anchor = "window.APPS = [\n"
+    if anchor not in text:
+        raise ValueError("data.js has no 'window.APPS = [' line")
+    return text.replace(anchor, anchor + row_line + "\n", 1)
+
+
+def _log_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), SUBMISSIONS_LOG)
+
+
+def _read_log():
+    path = _log_path()
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as handle:
+        return [line.rstrip("\n") for line in handle if line.strip() and not line.startswith("#")]
+
+
+def _log_key(parts):
+    """The matching key between a row and a log line: company, url, row date."""
+    return (parts[1].strip(), parts[3].strip(), parts[5].strip())
+
+
+def _git(*args):
+    return subprocess.run(["git"] + list(args),
+                          cwd=os.path.dirname(os.path.abspath(__file__)),
+                          capture_output=True, text=True)
+
+
+def _today_row_date():
+    today = datetime.date.today()
+    return "%s %d" % (MONTHS[today.month - 1], today.day)
+
+
+def check_submit(options, commit=True):
+    """Validate one application and, if it passes, write the row and the log line."""
+    title = options["title"]
+    company = options["company"]
+    url = options["url"]
+    track = options["track"]
+    letter = options.get("letter")
+    links = options.get("links") or []
+
+    ok, message = check_fit(title, "any")
+    if not ok:
+        return False, message + "\nsubmit: FAIL - nothing written, nothing logged"
+
+    for link in links:
+        ok, message = check_url(link)
+        if not ok:
+            return False, message + "\nsubmit: FAIL - nothing written, nothing logged"
+
+    letter_sha = "-"
+    if letter:
+        ok, message = check_email(letter)
+        if not ok:
+            return False, message + "\nsubmit: FAIL - nothing written, nothing logged"
+        with open(letter, "rb") as handle:
+            letter_sha = hashlib.sha256(handle.read()).hexdigest()
+
+    row_date = options.get("date") or _today_row_date()
+    parsed_date = _parse_row_date(row_date)
+    if not parsed_date:
+        return False, ("row: FAIL - date %r is not a tracker date (expected e.g. 'Dec 28')\n"
+                       "submit: FAIL - nothing written, nothing logged" % row_date)
+    month, day, year = parsed_date
+    iso_date = "%04d-%02d-%02d" % (year or datetime.date.today().year,
+                                   MONTHS.index(month) + 1, day or 1)
+
+    row = {
+        "date": iso_date,
+        "company": company,
+        "title": title,
+        "url": url,
+        "track": track,
+    }
+    ok, message = check_row(json.dumps(row, ensure_ascii=False))
+    if not ok:
+        return False, message + "\nsubmit: FAIL - nothing written, nothing logged"
+
+    fields = {
+        "d": row_date,
+        "p": options.get("platform") or "hh.ru",
+        "c": company,
+        "r": title,
+        "ar": options.get("description") or "",
+        "cl": options.get("letter_label") or ("Cover letter sent" if letter else "No letter"),
+        "u": url,
+        "s": options.get("status") or "pending",
+        "t": track,
+    }
+
+    data_before = _read_data_js()
+    log_before = ""
+    if os.path.exists(_log_path()):
+        with open(_log_path(), encoding="utf-8") as handle:
+            log_before = handle.read()
+    else:
+        log_before = LOG_HEADER
+
+    data_after = _insert_row(data_before, _row_line(fields))
+    timestamp = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+    log_line = "\t".join([timestamp, company, title, url, track, fields["d"], letter_sha, "gate"])
+    log_after = log_before + ("" if log_before.endswith("\n") or not log_before else "\n") + log_line + "\n"
+
+    with open(_data_js_path(), "w", encoding="utf-8") as handle:
+        handle.write(data_after)
+    with open(_log_path(), "w", encoding="utf-8") as handle:
+        handle.write(log_after)
+
+    if not commit:
+        return True, "submit ok (row and log written, commit deferred)"
+
+    added = _git("add", "data.js", SUBMISSIONS_LOG)
+    committed = _git("commit", "-m", "submit: %s - %s" % (company, title))
+    if added.returncode != 0 or committed.returncode != 0:
+        with open(_data_js_path(), "w", encoding="utf-8") as handle:
+            handle.write(data_before)
+        with open(_log_path(), "w", encoding="utf-8") as handle:
+            handle.write(log_before)
+        detail = (committed.stderr or added.stderr or "").strip().splitlines()
+        return False, ("submit: FAIL - git could not record the submission (%s); files restored"
+                       % (detail[0] if detail else "unknown git error"))
+
+    sha = _git("rev-parse", "--short", "HEAD").stdout.strip()
+    return True, "submit ok: %s | %s | %s | row and log line committed (%s)" % (company, title, track, sha)
+
+
+def claims_dir():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), CLAIMS_DIR)
+
+
+def load_claims():
+    """Every claim file, with its filename added as 'file'."""
+    directory = claims_dir()
+    claims = []
+    if not os.path.isdir(directory):
+        return claims
+    for name in sorted(os.listdir(directory)):
+        if not name.endswith(".json"):
+            continue
+        path = os.path.join(directory, name)
+        try:
+            with open(path, encoding="utf-8") as handle:
+                data = json.load(handle)
+        except (OSError, ValueError):
+            claims.append({"file": name, "status": "unreadable"})
+            continue
+        if isinstance(data, dict):
+            data["file"] = name
+            claims.append(data)
+    return claims
+
+
+def check_validate():
+    """Validate every row in data.js and its match against submissions.log."""
+    problems = []
+    rows = _data_rows()
+
+    for number, line in rows:
+        fields = _parse_row_fields(line)
+        for required in ("d", "p", "c", "r", "s", "t"):
+            if not fields.get(required, "").strip():
+                problems.append("row %d: missing field %r" % (number, required))
+        if not _parse_row_date(fields.get("d", "")):
+            problems.append("row %d: date %r is not a real date" % (number, fields.get("d", "")))
+        if fields.get("t") not in TRACK_VALUES:
+            problems.append("row %d: track %r is not one of %s"
+                            % (number, fields.get("t"), "/".join(TRACK_VALUES)))
+        if fields.get("s") not in STATUS_VALUES:
+            problems.append("row %d: status %r is not one of %s"
+                            % (number, fields.get("s"), "/".join(STATUS_VALUES)))
+        if fields.get("u") and not re.match(r"^(https?://|mailto:)", fields["u"]):
+            problems.append("row %d: url %r is not a URL" % (number, fields["u"]))
+
+    seen = {}
+    for number, line in rows:
+        fields = _parse_row_fields(line)
+        url = fields.get("u", "")
+        if not url:
+            continue
+        key = (url, fields.get("c", ""), fields.get("r", ""))
+        if key in seen:
+            problems.append("row %d: duplicate posting of %r at %s (first at row %d)"
+                            % (number, key[1], url, seen[key]))
+        else:
+            seen[key] = number
+
+    import collections
+    row_keys = collections.Counter(
+        (fields.get("c", "").strip(), fields.get("u", "").strip(), fields.get("d", "").strip())
+        for _, line in rows for fields in [_parse_row_fields(line)])
+    log_keys = collections.Counter()
+    log_lines = _read_log()
+    for index, line in enumerate(log_lines, 1):
+        parts = line.split("\t")
+        if len(parts) < 6:
+            problems.append("log line %d: expected 6+ tab-separated columns" % index)
+            continue
+        log_keys[_log_key(parts)] += 1
+
+    for key, count in row_keys.items():
+        have = log_keys.get(key, 0)
+        if have < count:
+            problems.append("row without a log line: company=%r url=%r date=%r (%d missing)"
+                            % (key[0], key[1], key[2], count - have))
+    for key, count in log_keys.items():
+        have = row_keys.get(key, 0)
+        if count > have:
+            problems.append("log line without a row: company=%r url=%r date=%r (%d unmatched)"
+                            % (key[0], key[1], key[2], count - have))
+
+    backfill_keys = collections.Counter()
+    for line in log_lines:
+        parts = line.split("\t")
+        if len(parts) >= 8 and parts[7] == "backfill":
+            backfill_keys[_log_key(parts)] += 1
+
+    claims = load_claims()
+    sent_keys = collections.Counter()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for claim in claims:
+        if claim.get("status") == "unreadable":
+            problems.append("claim %s: unreadable JSON" % claim["file"])
+            continue
+        key = (str(claim.get("company", "")).strip(), str(claim.get("url", "")).strip(),
+               str(claim.get("date", "")).strip())
+        if claim.get("status") == "sent":
+            if not claim.get("proof"):
+                problems.append("claim %s: marked sent without a proof" % claim["file"])
+            sent_keys[key] += 1
+            if row_keys.get(key, 0) < 1:
+                problems.append("claim %s: sent but no matching row (company=%r url=%r date=%r)"
+                                % (claim["file"], key[0], key[1], key[2]))
+        elif claim.get("status") == "sending":
+            opened = str(claim.get("opened", ""))
+            try:
+                opened_at = datetime.datetime.fromisoformat(opened)
+            except ValueError:
+                problems.append("claim %s: 'sending' with unreadable opened timestamp %r"
+                                % (claim["file"], opened))
+                continue
+            age = (now - opened_at).total_seconds() / 60.0
+            if age > STALE_CLAIM_MINUTES:
+                problems.append("claim %s: still 'sending' after %d minutes (opened %s)"
+                                % (claim["file"], int(age), opened))
+        else:
+            problems.append("claim %s: unknown status %r" % (claim["file"], claim.get("status")))
+
+    for key, count in row_keys.items():
+        covered = min(sent_keys.get(key, 0), count) + backfill_keys.get(key, 0)
+        if covered < count:
+            problems.append("row without a claim: company=%r url=%r date=%r (%d uncovered)"
+                            % (key[0], key[1], key[2], count - covered))
+
+    if problems:
+        out = ["validate: FAIL - %d problem(s) in data.js / %s / %s"
+               % (len(problems), SUBMISSIONS_LOG, CLAIMS_DIR)]
+        out.extend("  " + problem for problem in problems[:40])
+        if len(problems) > 40:
+            out.append("  ... and %d more" % (len(problems) - 40))
+        return False, "\n".join(out)
+    return True, ("validate ok: %d rows, %d log lines, %d claims, no schema, date, track, "
+                  "status, duplicate, claim or record mismatches"
+                  % (len(rows), len(log_lines), len(claims)))
+
+
 USAGE = """usage: python checks.py <subcommand> ...
 
+  submit --title T --company C --url U --track fe|me|ot [--link URL]... [--letter FILE]
+                       the gate: validates the whole application, then writes the row into
+                       data.js, appends submissions.log and commits both. Nothing else may
+                       write rows.
+  validate             check every row in data.js and its match against submissions.log
   url   <url>          check a URL against the canonical values
   row   <json>         validate a tracker row and reject duplicate URLs
   fit   [--scope any] <job title>
                        core families by default; --scope any also allows adjacent junior work
   email <file>         check a letter for banned tokens and foreign URLs"""
+
+
+SUBMIT_FLAGS = {
+    "title": "title", "company": "company", "url": "url", "track": "track",
+    "letter": "letter", "platform": "platform", "description": "description",
+    "status": "status", "date": "date", "letter-label": "letter_label",
+}
+
+
+def _parse_submit_flags(args):
+    options = {"links": []}
+    index = 0
+    while index < len(args):
+        arg = args[index]
+        if arg == "--link":
+            if index + 1 >= len(args):
+                return None
+            options["links"].append(args[index + 1])
+            index += 2
+            continue
+        if not arg.startswith("--"):
+            return None
+        name = arg[2:]
+        if "=" in name:
+            name, value = name.split("=", 1)
+            index += 1
+        else:
+            if index + 1 >= len(args):
+                return None
+            value = args[index + 1]
+            index += 2
+        key = SUBMIT_FLAGS.get(name)
+        if not key:
+            return None
+        options[key] = value
+    return options
 
 
 def main(argv):
@@ -361,6 +741,17 @@ def main(argv):
             print(USAGE)
             return 2
         ok, message = check_fit(" ".join(args), scope)
+    elif command == "submit":
+        options = _parse_submit_flags(argv[2:])
+        if not options or not all(options.get(key) for key in ("title", "company", "url", "track")):
+            print(USAGE)
+            return 2
+        ok, message = check_submit(options)
+    elif command == "validate":
+        if len(argv) != 2:
+            print(USAGE)
+            return 2
+        ok, message = check_validate()
     elif command == "email":
         if len(argv) != 3:
             print(USAGE)
