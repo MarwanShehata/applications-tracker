@@ -463,7 +463,7 @@ class SubmitChecks(unittest.TestCase):
         before_rows, before_log = rows_in(root), log_lines_in(root)
         code, out = run_in(root, "submit", "--title", "Junior Front-End Developer",
                            "--company", "Acme Robotics", "--url", "https://example.com/jobs/424242",
-                           "--track", "fe", "--link", "https://github.com/MarwanShehata")
+                           "--track", "fe", "--description", "وظيفة اختبار", "--link", "https://github.com/MarwanShehata")
         self.assertEqual(code, 0, out)
         self.assertIn("submit ok", out)
         self.assertEqual(rows_in(root), before_rows + 1)
@@ -490,7 +490,7 @@ class SubmitChecks(unittest.TestCase):
         before_rows = rows_in(root)
         code, out = run_in(root, "submit", "--title", "Front End Developer",
                            "--company", "Partisia Blockchain Applications",
-                           "--url", PARTISIA_URL, "--track", "fe")
+                           "--url", PARTISIA_URL, "--track", "fe", "--description", "وظيفة اختبار")
         self.assertEqual(code, 1, out)
         self.assertIn("already in data.js", out)
         self.assertEqual(rows_in(root), before_rows)
@@ -502,7 +502,7 @@ class SubmitChecks(unittest.TestCase):
             handle.write("Здравствуйте!\nРаботал по ЕСКД.\n")
         before_rows = rows_in(root)
         code, out = run_in(root, "submit", "--title", "Инженер-конструктор", "--company", "Acme",
-                           "--url", "https://example.com/jobs/2", "--track", "me", "--letter", letter)
+                           "--url", "https://example.com/jobs/2", "--track", "me", "--description", "وظيفة اختبار", "--letter", letter)
         self.assertEqual(code, 1, out)
         self.assertIn("ЕСКД", out)
         self.assertEqual(rows_in(root), before_rows)
@@ -521,7 +521,7 @@ class SubmitChecks(unittest.TestCase):
         with open(letter, "w", encoding="utf-8") as handle:
             handle.write("Здравствуйте!\nПортфолио: https://marwanshehata.is-a.dev/\n")
         code, out = run_in(root, "submit", "--title", "Инженер-конструктор", "--company", "Acme Design",
-                           "--url", "https://example.com/jobs/9", "--track", "me", "--letter", letter)
+                           "--url", "https://example.com/jobs/9", "--track", "me", "--description", "وظيفة اختبار", "--letter", letter)
         self.assertEqual(code, 0, out)
         with open(os.path.join(root, "submissions.log"), encoding="utf-8") as handle:
             last = [line for line in handle if line.strip() and not line.startswith("#")][-1]
@@ -583,6 +583,30 @@ class ApplyChecks(unittest.TestCase):
         code, out = run_apply(root, "done", "https://example.com/jobs/777001", "You have applied")
         self.assertEqual(code, 0, out)
         code, out = run_apply(root, "pending")
+        self.assertEqual(code, 0, out)
+
+    def test_done_refuses_a_row_without_a_description(self):
+        root = make_repo(self)
+        bare = json.dumps({"date": datetime.date.today().isoformat(), "company": "Bare Co",
+                           "title": "Junior Front-End Developer",
+                           "url": "https://example.com/jobs/bare-1", "track": "fe"}, ensure_ascii=False)
+        run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", bare)
+        before = rows_in(root)
+        code, out = run_apply(root, "done", "https://example.com/jobs/bare-1", "You have applied")
+        self.assertEqual(code, 1, out)
+        self.assertIn("description (ar) is empty", out)
+        self.assertEqual(rows_in(root), before, "nothing may be written")
+
+    def test_done_accepts_a_description_flag(self):
+        root = make_repo(self)
+        bare = json.dumps({"date": datetime.date.today().isoformat(), "company": "Bare Co",
+                           "title": "Junior Front-End Developer",
+                           "url": "https://example.com/jobs/bare-2", "track": "fe"}, ensure_ascii=False)
+        run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", bare)
+        code, out = run_apply(root, "done", "--description", "وظيفة فرونت إند مبتدئة",
+                              "https://example.com/jobs/bare-2", "You have applied")
+        self.assertEqual(code, 0, out)
+        code, out = run_in(root, "validate")
         self.assertEqual(code, 0, out)
 
     def test_done_writes_row_log_and_claim(self):
@@ -684,7 +708,8 @@ class TrackAndDateChecks(unittest.TestCase):
         root = make_repo(self)
         row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Iso Co",
                           "title": "Junior Front-End Developer",
-                          "url": "https://example.com/jobs/iso-1", "track": "fe"})
+                          "url": "https://example.com/jobs/iso-1", "track": "fe",
+                          "description": "وظيفة فرونت إند مبتدئة للاختبار"})
         code, out = run_apply(root, "claim", "--inbox-check", "searched inbox for company and url", row)
         self.assertEqual(code, 0, out)
         name = os.listdir(os.path.join(root, "claims"))[0]
