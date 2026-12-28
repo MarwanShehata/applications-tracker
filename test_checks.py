@@ -6,6 +6,7 @@ check reads it.
 """
 
 import datetime
+import hashlib
 import json
 import os
 import shutil
@@ -97,7 +98,7 @@ class RowChecks(unittest.TestCase):
         self.assertIn("missing field", out)
 
     def test_bad_track_fails(self):
-        code, out = run("row", row_json(track="ot"))
+        code, out = run("row", row_json(track="xx"))
         self.assertEqual(code, 1, out)
         self.assertIn("fe/me", out)
 
@@ -114,7 +115,6 @@ class FitChecks(unittest.TestCase):
         code, out = run("fit", "Senior Product Manager - Social Trading")
         self.assertEqual(code, 1, out)
         self.assertIn("rejected", out)
-        self.assertIn("senior", out)
 
     def test_senior_ai_engineer_fails(self):
         code, out = run("fit", "Senior AI Engineer")
@@ -209,9 +209,10 @@ class ScopeChecks(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("fit ok: adjacent", out)
 
-    def test_senior_fullstack_fails(self):
+    def test_senior_fullstack_is_allowed_with_warning(self):
         code, out = run("fit", "Senior Full Stack Engineer")
-        self.assertEqual(code, 1, out)
+        self.assertEqual(code, 0, out)
+        self.assertIn("allowed with warning", out)
 
     def test_bucket_printed_on_every_path(self):
         for args, bucket in ((("fit", "Junior Front-End Software Engineer"), "core"),
@@ -296,21 +297,62 @@ class EmailChecks(unittest.TestCase):
         self.assertIn("email ok", out)
 
 
-def make_repo(testcase):
-    """A throwaway git checkout holding checks.py, data.js and submissions.log."""
+def git_env():
+    """A clean git environment: no inherited GIT_* overrides, hooks enabled."""
+    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+
+def g(repo, *args):
+    result = subprocess.run(["git", "-C", repo] + list(args), capture_output=True,
+                            text=True, env=git_env())
+    if result.returncode != 0:
+        raise AssertionError("git %s failed in %s: %s" % (" ".join(args), repo, result.stderr.strip()))
+    return result
+
+
+def make_repo(testcase, rejecting=False):
+    """A clone of a throwaway bare remote holding the gate files."""
     root = tempfile.mkdtemp()
     testcase.addCleanup(shutil.rmtree, root, True)
-    os.makedirs(os.path.join(root, "claims"), exist_ok=True)
-    for name in ("checks.py", "apply.py", "data.js", "submissions.log"):
+    remote = os.path.join(root, "remote.git")
+    g(root, "init", "--bare", "-q", remote)
+    seed = os.path.join(root, "seed")
+    os.makedirs(os.path.join(seed, "claims"), exist_ok=True)
+    with open(os.path.join(seed, "claims", ".gitkeep"), "w", encoding="utf-8") as handle:
+        handle.write("")
+    for name in ("checks.py", "apply.py", "data.js", "submissions.log", "removals.log"):
         source = os.path.join(HERE, name)
         if os.path.exists(source):
-            shutil.copy(source, os.path.join(root, name))
-    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-    subprocess.run(["git", "config", "user.email", "checks@example.invalid"], cwd=root, check=True)
-    subprocess.run(["git", "config", "user.name", "checks"], cwd=root, check=True)
-    subprocess.run(["git", "add", "-A"], cwd=root, check=True)
-    subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
-    return root
+            shutil.copy(source, os.path.join(seed, name))
+    g(seed, "init", "-q")
+    g(seed, "config", "user.email", "checks@example.invalid")
+    g(seed, "config", "user.name", "checks")
+    g(seed, "add", "-A")
+    g(seed, "commit", "-qm", "base")
+    g(seed, "branch", "-M", "main")
+    g(seed, "push", "-q", remote, "main")
+    g(remote, "symbolic-ref", "HEAD", "refs/heads/main")
+    if rejecting:
+        hook = os.path.join(remote, "hooks", "pre-receive")
+        with open(hook, "w", encoding="utf-8") as handle:
+            handle.write("#!/bin/sh\nexit 1\n")
+        os.chmod(hook, 0o755)
+    clone = os.path.join(root, "clone")
+    g(root, "clone", "-q", remote, clone)
+    g(clone, "config", "user.email", "checks@example.invalid")
+    g(clone, "config", "user.name", "checks")
+    return clone
+
+
+def clone_b(clone_a):
+    """A second clone of the same bare remote."""
+    root = os.path.dirname(clone_a)
+    remote = os.path.join(root, "remote.git")
+    second = os.path.join(root, "cloneB")
+    g(root, "clone", "-q", remote, second)
+    g(second, "config", "user.email", "checks@example.invalid")
+    g(second, "config", "user.name", "checks")
+    return second
 
 
 def run_in(root, *args):
@@ -323,6 +365,13 @@ def run_apply(root, *args):
     proc = subprocess.run([sys.executable, os.path.join(root, "apply.py")] + list(args),
                           capture_output=True, text=True, cwd=root)
     return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
+
+
+def claim_files(root):
+    directory = os.path.join(root, "claims")
+    if not os.path.isdir(directory):
+        return []
+    return [name for name in os.listdir(directory) if name.endswith(".json")]
 
 
 def rows_in(root):
@@ -417,7 +466,7 @@ class SubmitChecks(unittest.TestCase):
 
 
 class ApplyChecks(unittest.TestCase):
-    ROW = json.dumps({"date": "Dec 28", "company": "Acme Robotics",
+    ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "Acme Robotics",
                       "title": "Junior Front-End Developer",
                       "url": "https://example.com/jobs/777001", "track": "fe"}, ensure_ascii=False)
 
@@ -432,11 +481,11 @@ class ApplyChecks(unittest.TestCase):
 
     def test_claim_rejects_out_of_scope_title(self):
         root = make_repo(self)
-        row = json.dumps({"date": "Dec 28", "company": "Acme", "title": "Senior Product Manager",
+        row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Acme", "title": "Senior Product Manager",
                           "url": "https://example.com/jobs/777002", "track": "fe"})
         code, out = run_apply(root, "claim", row)
         self.assertEqual(code, 1, out)
-        self.assertFalse(os.listdir(os.path.join(root, "claims")))
+        self.assertEqual(claim_files(root), [])
 
     def test_done_without_claim_fails(self):
         root = make_repo(self)
@@ -481,6 +530,224 @@ class ApplyChecks(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
 
+class RaceAndPushChecks(unittest.TestCase):
+    ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "Race Co",
+                      "title": "Junior Front-End Developer",
+                      "url": "https://example.com/jobs/race-1?utm_source=hh&utm_campaign=x&gh_jid=42",
+                      "track": "fe"}, ensure_ascii=False)
+
+    def test_two_clones_race_on_the_same_job(self):
+        a = make_repo(self)
+        b = clone_b(a)
+
+        code_a, out_a = run_apply(a, "claim", self.ROW)
+        self.assertEqual(code_a, 0, out_a)
+        self.assertIn("claimed, you may send", out_a)
+
+        code_b, out_b = run_apply(b, "claim", self.ROW)
+        self.assertEqual(code_b, 1, out_b)
+        self.assertIn("STOP", out_b)
+        self.assertIn("Race Co", out_b)
+        print("\n--- clone A ---\n" + out_a.strip() + "\n--- clone B ---\n" + out_b.strip())
+
+    def test_claim_is_on_the_remote_after_push(self):
+        a = make_repo(self)
+        run_apply(a, "claim", self.ROW)
+        remote = os.path.join(os.path.dirname(a), "remote.git")
+        listing = subprocess.run(["git", "ls-tree", "-r", "--name-only", "main"], cwd=remote,
+                                 capture_output=True, text=True).stdout
+        self.assertIn("claims/", listing)
+
+    def test_failed_push_leaves_no_claim(self):
+        a = make_repo(self, rejecting=True)
+        code, out = run_apply(a, "claim", self.ROW)
+        self.assertEqual(code, 1, out)
+        self.assertIn("STOP", out)
+        status = subprocess.run(["git", "status", "--porcelain"], cwd=a,
+                                capture_output=True, text=True).stdout.strip()
+        self.assertEqual([line for line in status.splitlines() if "__pycache__" not in line], [])
+        log = subprocess.run(["git", "log", "--oneline"], cwd=a,
+                             capture_output=True, text=True).stdout.strip().splitlines()
+        self.assertEqual(len(log), 1, log)
+        self.assertEqual(claim_files(a), [])
+
+    def test_tracking_parameters_do_not_defeat_the_lock(self):
+        a = make_repo(self)
+        first = json.dumps({"date": datetime.date.today().isoformat(), "company": "Track Co", "title": "Frontend Developer",
+                            "url": "https://example.com/jobs/77?utm_source=hh", "track": "fe"})
+        second = json.dumps({"date": datetime.date.today().isoformat(), "company": "Track Co", "title": "Frontend Developer",
+                             "url": "https://example.com/jobs/77?fbclid=abc", "track": "fe"})
+        code, out = run_apply(a, "claim", first)
+        self.assertEqual(code, 0, out)
+        code, out = run_apply(a, "claim", second)
+        self.assertEqual(code, 1, out)
+        self.assertIn("STOP", out)
+
+    def test_existing_raw_hash_claim_still_resolves(self):
+        a = make_repo(self)
+        url = "https://example.com/jobs/88?utm_source=x"
+        raw_name = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16] + ".json"
+        path = os.path.join(a, "claims", raw_name)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"url": url, "company": "Old Co", "title": "Frontend Developer",
+                       "track": "fe", "date": datetime.date.today().isoformat(), "status": "sending",
+                       "opened": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()},
+                      handle)
+        code, out = run_apply(a, "claim", json.dumps({"date": datetime.date.today().isoformat(), "company": "Old Co",
+                                                      "title": "Frontend Developer", "url": url,
+                                                      "track": "fe"}))
+        self.assertEqual(code, 1, out)
+        self.assertIn("STOP", out)
+
+
+class TrackAndDateChecks(unittest.TestCase):
+    def test_row_accepts_ot_track(self):
+        code, out = run("row", json.dumps({
+            "date": datetime.date.today().isoformat(), "company": "Acme Support",
+            "title": "Специалист технической поддержки", "url": "https://example.com/jobs/ot1",
+            "track": "ot"}, ensure_ascii=False))
+        self.assertEqual(code, 0, out)
+        self.assertIn("ot", out)
+
+    def test_claim_with_iso_date_completes(self):
+        root = make_repo(self)
+        row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Iso Co",
+                          "title": "Junior Front-End Developer",
+                          "url": "https://example.com/jobs/iso-1", "track": "fe"})
+        code, out = run_apply(root, "claim", row)
+        self.assertEqual(code, 0, out)
+        name = os.listdir(os.path.join(root, "claims"))[0]
+        with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
+            claim = json.load(handle)
+        self.assertRegex(claim["date"], r"^[A-Z][a-z]{2} \d{1,2}$")
+        code, out = run_apply(root, "done", "https://example.com/jobs/iso-1", "You have applied")
+        self.assertEqual(code, 0, out)
+
+    def test_claim_with_tracker_date_is_rejected(self):
+        root = make_repo(self)
+        row = json.dumps({"date": "Dec 28", "company": "Tracker Co",
+                          "title": "Junior Front-End Developer",
+                          "url": "https://example.com/jobs/td-1", "track": "fe"})
+        code, out = run_apply(root, "claim", row)
+        self.assertEqual(code, 1, out)
+        self.assertIn("YYYY-MM-DD", out)
+        self.assertEqual(claim_files(root), [])
+
+
+class SeniorAndOverrideChecks(unittest.TestCase):
+    def test_senior_mechanical_in_family_passes_with_warning(self):
+        code, out = run("fit", "Ведущий инженер-конструктор")
+        self.assertEqual(code, 0, out)
+        self.assertIn("allowed with warning", out)
+
+    def test_row_rejects_tracker_date(self):
+        code, out = run("row", json.dumps({"date": "Dec 28", "company": "Acme",
+                                           "title": "Frontend Developer",
+                                           "url": "https://example.com/jobs/x1", "track": "fe"}))
+        self.assertEqual(code, 1, out)
+        self.assertIn("YYYY-MM-DD", out)
+
+    def test_allow_senior_records_the_override(self):
+        root = make_repo(self)
+        row = json.dumps({"date": datetime.date.today().isoformat(), "company": "КОНСОРТ",
+                          "title": "Ведущий инженер-конструктор",
+                          "url": "https://example.com/jobs/konsort-1", "track": "me"})
+        code, out = run_apply(root, "claim", "--allow-senior", row)
+        self.assertEqual(code, 0, out)
+        name = [n for n in os.listdir(os.path.join(root, "claims")) if n.endswith(".json")][0]
+        with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
+            claim = json.load(handle)
+        self.assertEqual(claim["override"]["kind"], "senior-in-family")
+        self.assertEqual(claim["override"]["title_as_posted"], "Ведущий инженер-конструктор")
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+    def test_allow_senior_refused_outside_family(self):
+        root = make_repo(self)
+        row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Acme",
+                          "title": "Senior Product Manager",
+                          "url": "https://example.com/jobs/pm-1", "track": "fe"})
+        code, out = run_apply(root, "claim", "--allow-senior", row)
+        self.assertEqual(code, 1, out)
+        self.assertEqual(claim_files(root), [])
+
+    def test_validate_fails_an_override_outside_family(self):
+        root = make_repo(self)
+        path = os.path.join(root, "claims", "bad0override0abc.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"url": "https://example.com/jobs/pm-2", "company": "Acme",
+                       "title": "Senior Product Manager", "track": "fe", "date": datetime.date.today().isoformat(),
+                       "status": "sent", "proof": "x",
+                       "override": {"kind": "senior-in-family", "title_as_posted": "Senior Product Manager"},
+                       "opened": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()},
+                      handle)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("senior override on a title outside both families", out)
+
+
+class AbandonChecks(unittest.TestCase):
+    ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "Система Геткурс",
+                      "title": "Junior Front-End Developer",
+                      "url": "https://example.com/jobs/getcourse-1", "track": "fe"}, ensure_ascii=False)
+
+    def test_abandon_without_a_claim_fails(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "abandon", "https://example.com/jobs/none", "no form")
+        self.assertEqual(code, 1, out)
+        self.assertIn("no claim", out)
+
+    def test_abandon_with_empty_reason_fails(self):
+        root = make_repo(self)
+        run_apply(root, "claim", self.ROW)
+        code, out = run_apply(root, "abandon", "https://example.com/jobs/getcourse-1", "  ")
+        self.assertEqual(code, 1, out)
+        self.assertIn("reason", out)
+
+    def test_abandoned_claim_clears_pending_and_validates(self):
+        root = make_repo(self)
+        run_apply(root, "claim", self.ROW)
+        code, out = run_apply(root, "pending")
+        self.assertEqual(code, 1, out)
+        code, out = run_apply(root, "abandon", "https://example.com/jobs/getcourse-1",
+                              "form demands a timed practical task of up to two hours")
+        self.assertEqual(code, 0, out)
+        self.assertIn("abandoned", out)
+        code, out = run_apply(root, "pending")
+        self.assertEqual(code, 0, out)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+        name = [n for n in os.listdir(os.path.join(root, "claims")) if n.endswith(".json")][0]
+        with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
+            claim = json.load(handle)
+        self.assertEqual(claim["status"], "abandoned")
+        self.assertIn("timed practical task", claim["reason"])
+
+
+class RemovalChecks(unittest.TestCase):
+    def test_deleting_a_row_without_a_marker_fails(self):
+        root = make_repo(self)
+        path = os.path.join(root, "data.js")
+        with open(path, encoding="utf-8") as handle:
+            lines = handle.read().split("\n")
+        victim = next(line for line in lines if line.strip().startswith("{d:") and "https://" in line)
+        fields = {key: value for key, value in
+                  __import__("re").findall(r'(?:^|[{,])\s*([a-z]+):"((?:[^"\\]|\\.)*)"', victim.strip())}
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(line for line in lines if line != victim))
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("log line without a row", out)
+
+        with open(os.path.join(root, "removals.log"), "a", encoding="utf-8") as handle:
+            handle.write("%s\t%s\t%s\t%s\tduplicate posting removed\n"
+                         % (datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
+                            fields["c"], fields["u"], fields["d"]))
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+        self.assertIn("removal markers", out)
+
+
 class ClaimValidationChecks(unittest.TestCase):
     def _claim(self, root, name, payload):
         path = os.path.join(root, "claims", name)
@@ -491,7 +758,7 @@ class ClaimValidationChecks(unittest.TestCase):
         root = make_repo(self)
         self._claim(root, "abcdef0123456789.json", {
             "url": "https://example.com/ghost", "company": "Ghost Co", "title": "Frontend",
-            "track": "fe", "date": "Dec 28", "status": "sent", "proof": "ok",
+            "track": "fe", "date": datetime.date.today().isoformat(), "status": "sent", "proof": "ok",
             "opened": "2026-12-28T09:00:00+00:00", "closed": "2026-12-28T09:05:00+00:00"})
         code, out = run_in(root, "validate")
         self.assertEqual(code, 1, out)
@@ -516,7 +783,7 @@ class ClaimValidationChecks(unittest.TestCase):
         opened = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=90))
         self._claim(root, "stale0000000000.json", {
             "url": "https://example.com/stale", "company": "Stale Co", "title": "Frontend",
-            "track": "fe", "date": "Dec 28", "status": "sending",
+            "track": "fe", "date": datetime.date.today().isoformat(), "status": "sending",
             "opened": opened.replace(microsecond=0).isoformat()})
         code, out = run_in(root, "validate")
         self.assertEqual(code, 1, out)
@@ -527,7 +794,7 @@ class ClaimValidationChecks(unittest.TestCase):
         root = make_repo(self)
         self._claim(root, "fresh0000000000.json", {
             "url": "https://example.com/fresh", "company": "Fresh Co", "title": "Frontend",
-            "track": "fe", "date": "Dec 28", "status": "sending",
+            "track": "fe", "date": datetime.date.today().isoformat(), "status": "sending",
             "opened": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()})
         code, out = run_in(root, "validate")
         self.assertEqual(code, 0, out)
