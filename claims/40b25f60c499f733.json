@@ -9,7 +9,9 @@
   "description": "",
   "letter": "",
   "letter_label": "",
-  "status": "sending",
+  "status": "abandoned",
   "opened": "2026-12-28T14:07:28+00:00",
-  "inbox_check": "lane re-fetched the posting live, found no tracker row and no inbox confirmation for this job."
+  "inbox_check": "lane re-fetched the posting live, found no tracker row and no inbox confirmation for this job.",
+  "reason": "employer forbids AI-assisted answers, no submission made.",
+  "closed": "2026-12-28T14:09:45+00:00"
 }
