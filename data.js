@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 28",p:"Company site",c:"Roasted.cv",r:"Junior Frontend Developer",ar:"",cl:"Cover letter sent",u:"https://roasted.cv/careers/frontend-junior",s:"pending",t:"fe"},
   {d:"Dec 28",p:"LinkedIn",c:"MechflowDesigns",r:"Mechanical Design Engineer (CAD)",ar:"",cl:"Cover letter sent",u:"https://www.linkedin.com/posts/mechflowdesigns_hiring-mechanical-design-engineer-cad-activity-7420925895923666944-3GIl",s:"pending",t:"me"},
   {d:"Dec 28",p:"LinkedIn",c:"Stafflink",r:"Design Engineer (remote, full-time contract)",ar:"",cl:"Cover letter sent",u:"https://www.linkedin.com/posts/stafflinkofficial_hiring-designengineer-mechanicalengineering-activity-7475912830488244224-yAOy",s:"pending",t:"me"},
   {d:"Dec 28",p:"Workable",c:"Bask Health",r:"Creative Frontend Developer",ar:"",cl:"Workable form",u:"https://apply.workable.com/bask-health-1/j/17FD548751/",s:"pending",t:"fe"},
