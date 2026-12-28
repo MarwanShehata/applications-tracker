@@ -112,7 +112,8 @@ class FitChecks(unittest.TestCase):
     def test_senior_product_manager_fails(self):
         code, out = run("fit", "Senior Product Manager - Social Trading")
         self.assertEqual(code, 1, out)
-        self.assertIn("outside his two families", out)
+        self.assertIn("rejected", out)
+        self.assertIn("senior", out)
 
     def test_senior_ai_engineer_fails(self):
         code, out = run("fit", "Senior AI Engineer")
@@ -132,9 +133,9 @@ class FitChecks(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("mechanical", out)
 
-    def test_fullstack_without_js_fails(self):
+    def test_fullstack_without_js_hint_still_passes(self):
         code, out = run("fit", "Full Stack Developer (Python/Django)")
-        self.assertEqual(code, 1, out)
+        self.assertEqual(code, 0, out)
 
     def test_fullstack_with_js_passes(self):
         code, out = run("fit", "Fullstack-разработчик (React/Node)")
@@ -143,6 +144,88 @@ class FitChecks(unittest.TestCase):
     def test_qa_title_fails(self):
         code, out = run("fit", "Инженер по тестированию, команда фронтенда")
         self.assertEqual(code, 1, out)
+
+
+class ScopeChecks(unittest.TestCase):
+    """fit --scope any: core families plus adjacent junior work."""
+
+    def test_support_fails_core_and_passes_any(self):
+        code, out = run("fit", "Специалист технической поддержки")
+        self.assertEqual(code, 1, out)
+        self.assertIn("adjacent", out)
+        code, out = run("fit", "--scope", "any", "Специалист технической поддержки")
+        self.assertEqual(code, 0, out)
+        self.assertIn("fit ok: adjacent", out)
+
+    def test_manual_qa_passes_any(self):
+        code, out = run("fit", "--scope", "any", "Manual QA Engineer")
+        self.assertEqual(code, 0, out)
+        self.assertIn("adjacent", out)
+
+    def test_technical_writer_passes_any(self):
+        code, out = run("fit", "--scope", "any", "Технический писатель (пользовательская документация)")
+        self.assertEqual(code, 0, out)
+
+    def test_senior_product_manager_fails_both(self):
+        for args in (("fit", "Senior Product Manager - Social Trading"),
+                     ("fit", "--scope", "any", "Senior Product Manager - Social Trading")):
+            code, out = run(*args)
+            self.assertEqual(code, 1, out)
+            self.assertIn("rejected", out)
+
+    def test_senior_ai_engineer_fails_both(self):
+        for args in (("fit", "Senior AI Engineer"), ("fit", "--scope", "any", "Senior AI Engineer")):
+            code, out = run(*args)
+            self.assertEqual(code, 1, out)
+
+    def test_senior_data_engineer_fails_both(self):
+        for args in (("fit", "Senior Data Engineer"), ("fit", "--scope", "any", "Senior Data Engineer")):
+            code, out = run(*args)
+            self.assertEqual(code, 1, out)
+
+    def test_data_engineer_fails_both(self):
+        for args in (("fit", "Data Engineer"), ("fit", "--scope", "any", "Data Engineer")):
+            code, out = run(*args)
+            self.assertEqual(code, 1, out)
+
+    def test_tutor_fails_both(self):
+        for args in (("fit", "Репетитор по математике"), ("fit", "--scope", "any", "Репетитор по математике")):
+            code, out = run(*args)
+            self.assertEqual(code, 1, out)
+            self.assertIn("rejected", out)
+
+    def test_fullstack_passes_plain_fit_without_js_hint(self):
+        code, out = run("fit", "Junior Full Stack Engineer, Merchant Tools")
+        self.assertEqual(code, 0, out)
+        self.assertIn("core", out)
+        self.assertIn("full stack", out)
+
+    def test_product_engineer_is_adjacent_not_core(self):
+        code, out = run("fit", "Junior Product Engineer, Interactive Experiences")
+        self.assertEqual(code, 1, out)
+        self.assertIn("adjacent", out)
+        code, out = run("fit", "--scope", "any", "Junior Product Engineer, Interactive Experiences")
+        self.assertEqual(code, 0, out)
+        self.assertIn("fit ok: adjacent", out)
+
+    def test_senior_fullstack_fails(self):
+        code, out = run("fit", "Senior Full Stack Engineer")
+        self.assertEqual(code, 1, out)
+
+    def test_bucket_printed_on_every_path(self):
+        for args, bucket in ((("fit", "Junior Front-End Software Engineer"), "core"),
+                             (("fit", "--scope", "any", "Manual QA Engineer"), "adjacent"),
+                             (("fit", "Senior Data Engineer"), "rejected")):
+            code, out = run(*args)
+            self.assertIn(bucket, out)
+
+    def test_bad_scope_is_usage_error(self):
+        code, out = run("fit", "--scope", "sometimes", "Frontend Developer")
+        self.assertEqual(code, 2, out)
+
+    def test_scope_without_title_is_usage_error(self):
+        code, out = run("fit", "--scope", "any")
+        self.assertEqual(code, 2, out)
 
 
 class EmailChecks(unittest.TestCase):
