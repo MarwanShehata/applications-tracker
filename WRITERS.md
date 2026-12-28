@@ -22,3 +22,4 @@ On 27-28 December a lane wrote a copy taken before another lane's commit, and th
 
 - **Never force-push.** Not on main, not on a branch, not to fix a rejection. If a push is rejected, pull and retry.
 - **Never edit a row in data.js by hand.** New rows come from `python apply.py done` only; a hand-written row fails CI.
+- **A row needs the Arabic job description.** Put it in the claim row's `description` field, or pass `done --description "<Arabic description>"`. `done` refuses to record a row without one, because an empty description fails CI.
