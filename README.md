@@ -27,13 +27,15 @@ Rows are written only by the gate. A hand-written row fails CI.
 **Never force-push**, and never edit a row in data.js by hand.
 
     git pull
-    python apply.py claim '{"company":"Acme","title":"Junior Front-End Developer","url":"https://example.com/jobs/1","track":"fe","date":"2026-12-28"}'
+    python apply.py claim --inbox-check "outlook: no confirmation for Acme or the url" '{"company":"Acme","title":"Junior Front-End Developer","url":"https://example.com/jobs/1","track":"fe","date":"2026-12-28"}'
     # ... send the application ...
     python apply.py done "https://example.com/jobs/1" "You have applied"
     python apply.py pending
     git push
 
 `claim` pulls, runs the checks (fit --scope any, the row against data.js), writes `claims/<sha256(url)[:16]>.json` with status `sending`, commits and pushes, and prints "claimed, you may send" only once the push succeeds. The claim is not valid until it is on the remote. If the push is rejected it undoes its own commit, pulls, and retries once, then STOPs.
+
+Before claiming, search the inbox for an existing confirmation for the same url, or the same company plus title. `claim` refuses without `--inbox-check "<what you searched>"`, so the duplicate guard does not depend on the tracker being current.
 
 `done` pulls, writes the tracker row and the submissions.log line, flips the claim to `sent`, commits and pushes. A done that does not reach the remote is not recorded, and it says so.
 
