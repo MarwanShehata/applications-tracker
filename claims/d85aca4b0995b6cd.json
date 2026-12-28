@@ -8,8 +8,10 @@
   "platform": "Company site",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Cover letter sent",
+  "status": "sent",
   "opened": "2026-12-28T14:19:41+00:00",
-  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found."
+  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found.",
+  "proof": "sent 17:20 MSK from his Outlook to careers@roasted.cv, subject \"Junior Frontend Developer - Marwan Shehata\", frontend CV attached, message in Sent at 2026-12-28T14:20:33Z with hasAttachments=true.",
+  "closed": "2026-12-28T14:21:14+00:00"
 }
