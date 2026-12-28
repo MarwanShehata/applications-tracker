@@ -18,6 +18,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import urllib.parse
@@ -626,9 +627,45 @@ def load_claims():
     return claims
 
 
+def js_syntax_problem(text):
+    """Why data.js would not parse as JavaScript, or None if it parses.
+
+    A row can satisfy every field check and still be invalid JavaScript, which
+    blanks the whole page, so this runs before anything else in validate.
+    """
+    node = shutil.which("node")
+    if node:
+        import tempfile
+        handle = tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8")
+        try:
+            handle.write(text)
+            handle.close()
+            result = subprocess.run([node, "--check", handle.name], capture_output=True, text=True)
+        finally:
+            os.unlink(handle.name)
+        if result.returncode == 0:
+            return None
+        detail = (result.stderr or "").strip().splitlines()
+        message = next((line.strip() for line in detail if line.strip().startswith("SyntaxError")), "")
+        where = detail[0].strip() if detail else "node --check failed"
+        if re.match(r"^/|^[A-Za-z]:", where):
+            where = ""
+        return "data.js does not parse as JavaScript (%s)" % (message or where or "node --check failed")
+    # No node here: reject any row whose value is not a plain quoted string.
+    for number, line in _data_rows():
+        bare = re.sub(r'"(?:[^"\\]|\\.)*"', '', line)
+        if re.search(r"[^A-Za-z0-9_{},:\s\[\]\-]", bare):
+            return ("data.js does not parse as JavaScript (row %d has a value that is not a quoted "
+                    "string; install node for a full parse)" % number)
+    return None
+
+
 def check_validate():
     """Validate every row in data.js and its match against submissions.log."""
     problems = []
+    syntax = js_syntax_problem(_read_data_js())
+    if syntax:
+        return False, "validate: FAIL - " + syntax
     rows = _data_rows()
     removals = read_removals()
 
