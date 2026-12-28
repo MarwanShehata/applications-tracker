@@ -17,3 +17,8 @@
 `grep -c '{d:"' data.js` prints the row count.
 
 On 27-28 December a lane wrote a copy taken before another lane's commit, and the 24 rows written in between were briefly at risk. Steps 1-3 are the fix.
+
+## Two hard rules
+
+- **Never force-push.** Not on main, not on a branch, not to fix a rejection. If a push is rejected, pull and retry.
+- **Never edit a row in data.js by hand.** New rows come from `python apply.py done` only; a hand-written row fails CI.
