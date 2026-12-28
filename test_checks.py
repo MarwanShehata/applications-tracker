@@ -9,6 +9,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -310,6 +311,38 @@ def g(repo, *args):
     return result
 
 
+def seed_tracker_files(seed):
+    """data.js and submissions.log trimmed to the backfilled rows.
+
+    A fresh clone carries no claim files, and a "gate" row is only valid with the
+    claim that recorded its send, so the fixture keeps just the rows the log marks
+    "backfill" (those need no claim). Rows are matched to log lines by their URL.
+    """
+    log_source = os.path.join(HERE, "submissions.log")
+    backfill_urls = set()
+    kept_lines = []
+    with open(log_source, encoding="utf-8") as handle:
+        for line in handle:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 8 and parts[7] == "backfill":
+                kept_lines.append(line if line.endswith("\n") else line + "\n")
+                backfill_urls.add(parts[3])
+    with open(os.path.join(seed, "submissions.log"), "w", encoding="utf-8") as handle:
+        handle.writelines(kept_lines)
+    with open(DATA, encoding="utf-8") as handle:
+        lines = handle.readlines()
+    kept_rows = []
+    for line in lines:
+        if not line.strip().startswith("{d:"):
+            kept_rows.append(line)
+            continue
+        match = re.search(r'u:"([^"]*)"', line)
+        if match and match.group(1) in backfill_urls:
+            kept_rows.append(line)
+    with open(os.path.join(seed, "data.js"), "w", encoding="utf-8") as handle:
+        handle.writelines(kept_rows)
+
+
 def make_repo(testcase, rejecting=False):
     """A clone of a throwaway bare remote holding the gate files."""
     root = tempfile.mkdtemp()
@@ -320,10 +353,11 @@ def make_repo(testcase, rejecting=False):
     os.makedirs(os.path.join(seed, "claims"), exist_ok=True)
     with open(os.path.join(seed, "claims", ".gitkeep"), "w", encoding="utf-8") as handle:
         handle.write("")
-    for name in ("checks.py", "apply.py", "data.js", "submissions.log", "removals.log"):
+    for name in ("checks.py", "apply.py", "removals.log"):
         source = os.path.join(HERE, name)
         if os.path.exists(source):
             shutil.copy(source, os.path.join(seed, name))
+    seed_tracker_files(seed)
     g(seed, "init", "-q")
     g(seed, "config", "user.email", "checks@example.invalid")
     g(seed, "config", "user.name", "checks")
