@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Two-phase claim protocol for the applications tracker.
 
-    python apply.py claim '<json row>'   claim a vacancy before sending
-    python apply.py done <url> <proof>   record the send: claim + tracker row, one commit
+    python apply.py claim '<json row>'   claim a vacancy before sending (pushed to the remote)
+    python apply.py done <url> <proof>   record the send: claim + row + log, pushed
     python apply.py pending              list claims still in 'sending'
 
-A claim is a file in claims/, committed in the repo, so the exclusive create is a
-real lock across lanes. Pull before claiming, push immediately after.
+A claim is a file in claims/, committed and pushed, so the exclusive create is a
+real lock across lanes: the claim is only valid once it is on the remote.
+Pull before claiming, and never force-push.
 
 Exit codes: 0 pass, 1 fail, 2 bad usage.
 """
@@ -15,6 +16,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -28,16 +30,57 @@ def claim_file(url):
     return hashlib.sha256(url.strip().encode("utf-8")).hexdigest()[:16] + ".json"
 
 
-def claim_path(url):
-    return os.path.join(CLAIMS, claim_file(url))
+def claim_names(url):
+    """Both the raw and the normalised hash, so existing claim files keep resolving."""
+    raw = claim_file(url)
+    normalised = claim_file(checks.normalise_url(url))
+    return [raw] if raw == normalised else [raw, normalised]
+
+
+def claim_path(name):
+    return os.path.join(CLAIMS, name)
+
+
+def existing_claim(url):
+    for name in claim_names(url):
+        path = claim_path(name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                return name, handle.read()
+    return None, None
 
 
 def now_iso():
     return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
 
 
+def git_env():
+    """Run git with a clean environment: inherited GIT_* overrides break repo-local commands."""
+    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+
 def git(*args):
-    return subprocess.run(["git"] + list(args), cwd=HERE, capture_output=True, text=True)
+    return subprocess.run(["git"] + list(args), cwd=HERE, capture_output=True, text=True,
+                          env=git_env())
+
+
+def pull():
+    result = git("pull", "--ff-only")
+    if result.returncode != 0:
+        result = git("pull", "--rebase")
+    detail = (result.stderr or result.stdout or "").strip().splitlines()
+    return result.returncode == 0, (detail[0] if detail else "")
+
+
+def push():
+    result = git("push")
+    detail = (result.stderr or result.stdout or "").strip().splitlines()
+    return result.returncode == 0, (detail[0] if detail else "")
+
+
+def undo_last_commit():
+    """Drop our own last commit, leaving the tree as it was before it."""
+    return git("reset", "--hard", "HEAD~1")
 
 
 def normalise_row(raw):
@@ -51,27 +94,60 @@ def normalise_row(raw):
         "url": str(data.get("url") or data.get("u") or "").strip(),
         "track": str(data.get("track") or data.get("t") or "").strip(),
     }
-    date_value = str(data.get("date") or data.get("d") or checks._today_row_date()).strip()
-    parsed = checks._parse_row_date(date_value)
-    if parsed:
-        month, day, year = parsed
-        iso = "%04d-%02d-%02d" % (year or datetime.date.today().year,
-                                  checks.MONTHS.index(month) + 1, day or 1)
-    else:
-        iso = date_value
-    fields["date"] = date_value
-    fields["iso_date"] = iso
+    date_value = str(data.get("date") or data.get("d") or datetime.date.today().isoformat()).strip()
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_value):
+        raise ValueError("date %r must be YYYY-MM-DD (this is the only accepted format)" % date_value)
+    try:
+        as_date = datetime.date.fromisoformat(date_value)
+    except ValueError:
+        raise ValueError("date %r is not a real calendar date" % date_value)
+    fields["iso_date"] = date_value
+    fields["date"] = "%s %d" % (checks.MONTHS[as_date.month - 1], as_date.day)
     for key in ("platform", "description", "letter", "letter_label", "status"):
         if data.get(key):
             fields[key] = str(data[key])
     return fields
 
 
-def cmd_claim(raw):
+def write_claim(row, override=None):
+    os.makedirs(CLAIMS, exist_ok=True)
+    name = claim_file(checks.normalise_url(row["url"]))
+    payload = {
+        "url": row["url"],
+        "url_key": checks.normalise_url(row["url"]),
+        "company": row["company"],
+        "title": row["title"],
+        "track": row["track"],
+        "date": row["date"],
+        "platform": row.get("platform", "hh.ru"),
+        "description": row.get("description", ""),
+        "letter": row.get("letter", ""),
+        "letter_label": row.get("letter_label", ""),
+        "status": "sending",
+        "opened": now_iso(),
+    }
+    if override:
+        payload["override"] = override
+    try:
+        with open(claim_path(name), "x", encoding="utf-8") as handle:
+            json.dump(payload, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+    except FileExistsError:
+        with open(claim_path(name), encoding="utf-8") as handle:
+            return name, handle.read()
+    return name, None
+
+
+def cmd_claim(raw, allow_senior=False):
     try:
         row = normalise_row(raw)
     except ValueError as exc:
         print("claim: FAIL - %s" % exc)
+        return 1
+
+    ok, detail = pull()
+    if not ok:
+        print("STOP - could not pull before claiming (%s); nothing claimed" % detail)
         return 1
 
     ok, message = checks.check_row(json.dumps({
@@ -85,48 +161,63 @@ def cmd_claim(raw):
         print(message)
         return 1
 
-    os.makedirs(CLAIMS, exist_ok=True)
-    path = claim_path(row["url"])
-    payload = {
-        "url": row["url"],
-        "company": row["company"],
-        "title": row["title"],
-        "track": row["track"],
-        "date": row["date"],
-        "platform": row.get("platform", "hh.ru"),
-        "description": row.get("description", ""),
-        "letter": row.get("letter", ""),
-        "letter_label": row.get("letter_label", ""),
-        "status": "sending",
-        "opened": now_iso(),
-    }
-    try:
-        with open(path, "x", encoding="utf-8") as handle:
-            json.dump(payload, handle, ensure_ascii=False, indent=2)
-            handle.write("\n")
-    except FileExistsError:
-        with open(path, encoding="utf-8") as handle:
-            existing = handle.read()
-        print("STOP - this url is already claimed, do not send again:\n%s" % existing)
+    bucket, _reason = checks.classify_title(row["title"])
+    override = None
+    if allow_senior:
+        if bucket not in ("core", "core-warning"):
+            print("claim: FAIL - --allow-senior only applies inside a core family; %r is %s"
+                  % (row["title"], bucket))
+            return 1
+        override = {"kind": "senior-in-family", "title_as_posted": row["title"]}
+
+    name, existing = existing_claim(row["url"])
+    if existing:
+        print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, existing))
         return 1
+
+    name, clash = write_claim(row, override)
+    if clash:
+        print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, clash))
+        return 1
+
+    git("add", os.path.join(checks.CLAIMS_DIR, name))
+    committed = git("commit", "-m", "claim: %s - %s" % (row["company"], row["title"]))
+    if committed.returncode != 0:
+        undo_last_commit()
+        detail = (committed.stderr or committed.stdout or "").strip().splitlines()
+        print("STOP - could not commit the claim (%s); nothing claimed" % (detail[0] if detail else "git error"))
+        return 1
+
+    pushed, detail = push()
+    if not pushed:
+        undo_last_commit()
+        ok, pull_detail = pull()
+        if not ok:
+            print("STOP - push rejected (%s) and the pull after it failed (%s); nothing claimed"
+                  % (detail, pull_detail))
+            return 1
+        name, existing = existing_claim(row["url"])
+        if existing:
+            print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, existing))
+            return 1
+        name, clash = write_claim(row, override)
+        if clash:
+            print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, clash))
+            return 1
+        git("add", os.path.join(checks.CLAIMS_DIR, name))
+        git("commit", "-m", "claim: %s - %s" % (row["company"], row["title"]))
+        pushed, detail = push()
+        if not pushed:
+            undo_last_commit()
+            print("STOP - push rejected twice (%s); nothing claimed" % detail)
+            return 1
+
     print("claimed, you may send")
     return 0
 
 
-def cmd_done(url, proof):
-    if not url or not proof.strip():
-        print("done: FAIL - both a url and a non-empty proof are required")
-        return 1
-    path = claim_path(url)
-    if not os.path.exists(path):
-        print("done: FAIL - no claim for %s; run 'apply.py claim' first" % url)
-        return 1
-    with open(path, encoding="utf-8") as handle:
-        claim = json.load(handle)
-    if claim.get("status") == "sent":
-        print("done: FAIL - %s is already recorded as sent" % claim_file(url))
-        return 1
-
+def record(claim, name, proof):
+    """Write the row and the log line, and flip the claim to sent."""
     options = {
         "title": claim["title"],
         "company": claim["company"],
@@ -140,33 +231,131 @@ def cmd_done(url, proof):
     }
     ok, message = checks.check_submit(options, commit=False)
     if not ok:
+        return False, message
+
+    claim["status"] = "sent"
+    claim["proof"] = proof
+    claim["closed"] = now_iso()
+    with open(claim_path(name), "w", encoding="utf-8") as handle:
+        json.dump(claim, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    return True, "recorded"
+
+
+def cmd_done(url, proof):
+    if not url or not proof.strip():
+        print("done: FAIL - both a url and a non-empty proof are required")
+        return 1
+
+    ok, detail = pull()
+    if not ok:
+        print("done: FAIL - could not pull before recording (%s)" % detail)
+        return 1
+
+    name, existing = existing_claim(url)
+    if not existing:
+        print("done: FAIL - no claim for %s; run 'apply.py claim' first" % url)
+        return 1
+    claim = json.loads(existing)
+    if claim.get("status") == "sent":
+        print("done: FAIL - %s is already recorded as sent" % name)
+        return 1
+
+    ok, message = record(claim, name, proof.strip())
+    if not ok:
         print(message)
         return 1
 
-    claim["status"] = "sent"
-    claim["proof"] = proof.strip()
+    git("add", "data.js", checks.SUBMISSIONS_LOG, os.path.join(checks.CLAIMS_DIR, name))
+    git("commit", "-m", "apply: %s - %s" % (claim["company"], claim["title"]))
+    pushed, detail = push()
+    if not pushed:
+        undo_last_commit()
+        ok, pull_detail = pull()
+        if not ok:
+            print("done: FAIL - push rejected (%s) and the pull after it failed (%s); nothing recorded"
+                  % (detail, pull_detail))
+            return 1
+        name, existing = existing_claim(url)
+        if not existing:
+            print("done: FAIL - push rejected and the claim disappeared after the pull; run claim again")
+            return 1
+        claim = json.loads(existing)
+        if claim.get("status") == "sent":
+            print("done: already recorded on the remote (%s)" % name)
+            return 0
+        ok, message = record(claim, name, proof.strip())
+        if not ok:
+            print(message)
+            return 1
+        git("add", "data.js", checks.SUBMISSIONS_LOG, os.path.join(checks.CLAIMS_DIR, name))
+        git("commit", "-m", "apply: %s - %s" % (claim["company"], claim["title"]))
+        pushed, detail = push()
+        if not pushed:
+            print("done: FAIL - PUSH REJECTED TWICE (%s). The row is committed locally but NOT on the "
+                  "remote, so it is not recorded. Push by hand before doing anything else." % detail)
+            return 1
+
+    sha = git("rev-parse", "--short", "HEAD").stdout.strip()
+    print("done: %s | %s | row, log and claim committed and pushed (%s)"
+          % (claim["company"], claim["title"], sha))
+    return 0
+
+
+def cmd_abandon(url, reason):
+    if not url or not reason.strip():
+        print("abandon: FAIL - both a url and a non-empty reason are required")
+        return 1
+
+    ok, detail = pull()
+    if not ok:
+        print("abandon: FAIL - could not pull before recording (%s)" % detail)
+        return 1
+
+    name, existing = existing_claim(url)
+    if not existing:
+        print("abandon: FAIL - no claim for %s; nothing to abandon" % url)
+        return 1
+    claim = json.loads(existing)
+    if claim.get("status") in ("sent", "abandoned"):
+        print("abandon: FAIL - %s is already %s" % (name, claim.get("status")))
+        return 1
+
+    claim["status"] = "abandoned"
+    claim["reason"] = reason.strip()
     claim["closed"] = now_iso()
-    with open(path, "w", encoding="utf-8") as handle:
+    with open(claim_path(name), "w", encoding="utf-8") as handle:
         json.dump(claim, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
 
-    added = git("add", "data.js", checks.SUBMISSIONS_LOG, os.path.join(checks.CLAIMS_DIR, claim_file(url)))
-    committed = git("commit", "-m", "apply: %s - %s" % (claim["company"], claim["title"]))
-    if added.returncode != 0 or committed.returncode != 0:
-        claim["status"] = "sending"
-        claim.pop("proof", None)
-        claim.pop("closed", None)
-        with open(path, "w", encoding="utf-8") as handle:
+    git("add", os.path.join(checks.CLAIMS_DIR, name))
+    git("commit", "-m", "abandon: %s - %s" % (claim.get("company", ""), claim.get("title", "")))
+    pushed, detail = push()
+    if not pushed:
+        undo_last_commit()
+        ok, pull_detail = pull()
+        if not ok:
+            print("abandon: FAIL - push rejected (%s) and the pull after it failed (%s)" % (detail, pull_detail))
+            return 1
+        name, existing = existing_claim(url)
+        if not existing:
+            print("abandon: FAIL - the claim disappeared after the pull")
+            return 1
+        claim = json.loads(existing)
+        claim["status"] = "abandoned"
+        claim["reason"] = reason.strip()
+        claim["closed"] = now_iso()
+        with open(claim_path(name), "w", encoding="utf-8") as handle:
             json.dump(claim, handle, ensure_ascii=False, indent=2)
             handle.write("\n")
-        git("checkout", "--", "data.js", checks.SUBMISSIONS_LOG)
-        detail = (committed.stderr or added.stderr or "").strip().splitlines()
-        print("done: FAIL - git could not record it (%s); files restored"
-              % (detail[0] if detail else "unknown git error"))
-        return 1
+        git("add", os.path.join(checks.CLAIMS_DIR, name))
+        git("commit", "-m", "abandon: %s - %s" % (claim.get("company", ""), claim.get("title", "")))
+        pushed, detail = push()
+        if not pushed:
+            print("abandon: FAIL - PUSH REJECTED TWICE (%s); the claim is still open" % detail)
+            return 1
 
-    sha = git("rev-parse", "--short", "HEAD").stdout.strip()
-    print("done: %s | %s | row, log and claim committed (%s)" % (claim["company"], claim["title"], sha))
+    print("abandoned: %s | %s | %s" % (claim.get("company", ""), claim.get("title", ""), reason.strip()))
     return 0
 
 
@@ -184,8 +373,12 @@ def cmd_pending():
 
 USAGE = """usage: python apply.py <command> ...
 
-  claim '<json row>'   claim a vacancy before sending (row: company, title, url, track, date)
-  done  <url> <proof>  record the send: writes the tracker row, the log line and the claim
+  claim [--allow-senior] '<json row>'
+                       claim a vacancy before sending (row: company, title, url, track, date).
+                       --allow-senior records a deliberate senior-in-family exception
+  done  <url> <proof>  record the send: writes the row, the log line and the claim, then pushes
+  abandon <url> <reason>
+                       close a claim without recording it (no row, no log line)
   pending              list claims still in 'sending' (exit 1 if any)"""
 
 
@@ -195,15 +388,25 @@ def main(argv):
         return 2
     command = argv[1]
     if command == "claim":
-        if len(argv) != 3:
+        args = argv[2:]
+        allow_senior = False
+        if args and args[0] == "--allow-senior":
+            allow_senior = True
+            args = args[1:]
+        if len(args) != 1:
             print(USAGE)
             return 2
-        return cmd_claim(argv[2])
+        return cmd_claim(args[0], allow_senior)
     if command == "done":
         if len(argv) != 4:
             print(USAGE)
             return 2
         return cmd_done(argv[2], argv[3])
+    if command == "abandon":
+        if len(argv) != 4:
+            print(USAGE)
+            return 2
+        return cmd_abandon(argv[2], argv[3])
     if command == "pending":
         if len(argv) != 2:
             print(USAGE)
