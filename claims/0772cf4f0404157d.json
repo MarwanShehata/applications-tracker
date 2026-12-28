@@ -8,8 +8,10 @@
   "platform": "alion.io",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Russian cover letter",
+  "status": "sent",
   "opened": "2026-12-28T12:07:56+00:00",
-  "inbox_check": "lane checked the mailbox for alion.io, Zatvor and this url: no prior mail for this job."
+  "inbox_check": "lane checked the mailbox for alion.io, Zatvor and this url: no prior mail for this job.",
+  "proof": "sent 15:09 MSK from MarwanShehata@outlook.com to ngpa@zatvor.info, subject \"Ведущий инженер-конструктор, удалённо — Марван Шехата (SolidWorks, ANSYS)\", Russian CV and design portfolio attached, verified in Sent with attachments.",
+  "closed": "2026-12-28T12:09:51+00:00"
 }
