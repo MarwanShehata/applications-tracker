@@ -6,10 +6,12 @@
   "track": "ot",
   "date": "Dec 29",
   "platform": "hh.ru",
-  "description": "",
+  "description": "اختبار ودعم فني لنظام 1С في «Прайм Финанс». المهام: اختبار وظائف النظام ودعم المستخدمين فيه. عمل عن بُعد من أي مكان. الراتب غير مذكور في الإعلان.",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Applied on hh.ru",
+  "status": "sent",
   "opened": "2026-12-29T04:15:35+00:00",
-  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic."
+  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic.",
+  "proof": "hh.ru confirmation state \"You have applied\". Applied with the Frontend-разработчик resume and the letter attached; the letter states plainly that he has no 1C experience.",
+  "closed": "2026-12-29T04:16:38+00:00"
 }
