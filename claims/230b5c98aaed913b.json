@@ -8,8 +8,10 @@
   "platform": "alion.io",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Russian cover letter",
+  "status": "sent",
   "opened": "2026-12-29T01:46:06+00:00",
-  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this vacancy: nothing found."
+  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this vacancy: nothing found.",
+  "proof": "sent 06:00 MSK from MarwanShehata@outlook.com to info@opentechnology.pro, subject \"Инженер-конструктор, удалённо — Марван Шехата (SolidWorks, ANSYS)\", Russian CV and design portfolio attached, verified in Sent.",
+  "closed": "2026-12-29T03:00:41+00:00"
 }
