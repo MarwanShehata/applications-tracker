@@ -779,10 +779,19 @@ def check_validate():
                str(claim.get("date", "")).strip())
         override = claim.get("override")
         if override:
+            kind = override.get("kind") if isinstance(override, dict) else ""
             bucket, _reason = classify_title(str(claim.get("title", "")))
-            if bucket not in ("core", "core-warning"):
-                problems.append("claim %s: senior override on a title outside both families (%r)"
-                                % (claim["file"], claim.get("title", "")))
+            if kind == "outside-family":
+                if not str(override.get("reason", "")).strip():
+                    problems.append("claim %s: outside-family override without a reason"
+                                    % claim["file"])
+            elif kind == "senior-in-family":
+                if bucket not in ("core", "core-warning"):
+                    problems.append("claim %s: senior override on a title outside both families (%r)"
+                                    % (claim["file"], claim.get("title", "")))
+            else:
+                problems.append("claim %s: override with unknown kind %r"
+                                % (claim["file"], kind))
         if claim.get("status") == "sent":
             if not claim.get("proof"):
                 problems.append("claim %s: marked sent without a proof" % claim["file"])
