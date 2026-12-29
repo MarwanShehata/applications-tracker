@@ -140,7 +140,7 @@ def write_claim(row, override=None, inbox_check=None):
     return name, None
 
 
-def cmd_claim(raw, allow_senior=False, inbox_check=None):
+def cmd_claim(raw, allow_senior=False, inbox_check=None, allow_outside=None):
     try:
         row = normalise_row(raw)
     except ValueError as exc:
@@ -160,8 +160,12 @@ def cmd_claim(raw, allow_senior=False, inbox_check=None):
         return 1
     ok, message = checks.check_fit(row["title"], "any")
     if not ok:
-        print(message)
-        return 1
+        if allow_outside is None:
+            print(message)
+            return 1
+        if not allow_outside.strip():
+            print("claim: FAIL - --allow-outside needs a reason; nothing claimed")
+            return 1
 
     if not inbox_check or not inbox_check.strip():
         print("claim: FAIL - inbox duplicate search not recorded; pass --inbox-check \"<what you searched>\"")
@@ -169,6 +173,9 @@ def cmd_claim(raw, allow_senior=False, inbox_check=None):
 
     bucket, _reason = checks.classify_title(row["title"])
     override = None
+    if allow_outside:
+        override = {"kind": "outside-family", "reason": allow_outside.strip(),
+                    "title_as_posted": row["title"], "fit_bucket": bucket}
     if allow_senior:
         if bucket not in ("core", "core-warning"):
             print("claim: FAIL - --allow-senior only applies inside a core family; %r is %s"
@@ -387,6 +394,8 @@ USAGE = """usage: python apply.py <command> ...
                        --inbox-check is required: the inbox was searched for an existing
                        confirmation for this url or company+title
                        --allow-senior records a deliberate senior-in-family exception
+                       --allow-outside "<reason>" records a deliberate out-of-family exception
+                       with its reason; validate rejects one that carries no reason
   done  [--description "<Arabic description>"] <url> <proof>
                        record the send: writes the row, the log line and the claim, then pushes.
                        The row needs the Arabic job description: it comes from the claim row, or
@@ -405,11 +414,15 @@ def main(argv):
     if command == "claim":
         args = argv[2:]
         allow_senior = False
+        allow_outside = None
         inbox_check = None
         while args and args[0].startswith("--"):
             if args[0] == "--allow-senior":
                 allow_senior = True
                 args = args[1:]
+            elif args[0] == "--allow-outside" and len(args) > 1:
+                allow_outside = args[1]
+                args = args[2:]
             elif args[0] == "--inbox-check" and len(args) > 1:
                 inbox_check = args[1]
                 args = args[2:]
@@ -419,7 +432,7 @@ def main(argv):
         if len(args) != 1:
             print(USAGE)
             return 2
-        return cmd_claim(args[0], allow_senior, inbox_check)
+        return cmd_claim(args[0], allow_senior, inbox_check, allow_outside)
     if command == "done":
         args = argv[2:]
         description = None
