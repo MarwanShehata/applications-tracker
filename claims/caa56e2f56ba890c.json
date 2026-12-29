@@ -1,0 +1,21 @@
+{
+  "url": "https://apply.workable.com/j/A03DB44E4B",
+  "url_key": "https://apply.workable.com/j/A03DB44E4B",
+  "company": "TJM Labs",
+  "title": "Software Engineer - Global, Remote",
+  "track": "fe",
+  "date": "Dec 29",
+  "platform": "Workable",
+  "description": "",
+  "letter": "",
+  "letter_label": "",
+  "status": "sending",
+  "opened": "2026-12-29T03:07:02+00:00",
+  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found.",
+  "override": {
+    "kind": "outside-family",
+    "reason": "early-career engineering role authorised on the posting body, not the title: the posting states it is less focused on years of experience, and the stack is React and TypeScript with Python alongside",
+    "title_as_posted": "Software Engineer - Global, Remote",
+    "fit_bucket": "rejected"
+  }
+}
