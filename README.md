@@ -41,6 +41,17 @@ Before claiming, search the inbox for an existing confirmation for the same url,
 
 `done` pulls, writes the tracker row and the submissions.log line, flips the claim to `sent`, commits and pushes. A done that does not reach the remote is not recorded, and it says so. `done` refuses a row without the Arabic job description: the text comes from the `description` field of the claim row, or from `done --description "<Arabic description>" <url> <proof>` when the claim was opened without one. Without it nothing is written and the lane is told the field is empty.
 
+## Status history
+
+Every status change is recorded with its timestamp in `status.log`, so the order and the rate of change stay readable later.
+
+- One line per change, tab-separated: `timestamp | company | url | row_date | status | source | note`. The timestamp is ISO 8601 with an offset, `source` says where the change came from (email, hh-chat, platform-page, call, ui, applied), and `note` is optional.
+- `python apply.py status <url> <row date> <new status> --source "<where>" [--note "..."] [--at "<ISO>"]` appends the line and sets the row's current status in the same commit. It refuses an unknown status, a missing source, a row it cannot find or one it finds twice, and a status the row already has.
+- `done` writes the opening `pending` / `applied` entry when it records a row, so every new application starts its history.
+- validate fails on a status line with the wrong number of columns, an unreadable timestamp, a timestamp with no offset, an unknown status, an empty source, a line whose company/url/date match no row, timestamps out of order for the same row, and a row whose current status disagrees with the last line for it.
+- The page shows a small timeline under the status of each row, read from `status.log` and merged with changes made in the browser, which are timestamped and kept in local storage.
+- Rows that predate this have no history and are left alone; validate only checks rows that have entries.
+
 `correct <url> <row date> [--company "<name>"] [--description "<Arabic>"]` changes only the named fields on one existing row and, when the company changes, the same field on that row's log line, in one commit. It refuses a row it cannot find, a row date that matches more than one row, a value the row already holds, a failed validate and a rejected push, and it never touches a field you did not name. The row date is YYYY-MM-DD like every other command.
 
 `abandon <url> "<reason>"` closes a claim that will not be sent: status `abandoned` with the reason, no row and no log line. It stops counting as stale and `pending` stops listing it. An abandoned claim does not block the job: `claim` accepts the same url again and replaces the abandoned file, which stays in git history.
