@@ -23,6 +23,8 @@ Rows are written only by the gate. A hand-written row fails CI.
 
 **Dates: every command takes YYYY-MM-DD and nothing else.** data.js stores the display form ("Dec 28") and the tools convert on the way in and out.
 **Tracks: fe = frontend, me = mechanical design, ot = adjacent or other** (support, QA, analyst, writer, coordinator).
+`claim --allow-outside "<reason>"` records a deliberate out-of-family exception: the reason is stored in the claim, and validate rejects an outside-family override that carries no reason. Use it only for a title the gate rejects on its wording while the posting itself is in scope.
+
 **Never edit a claim file.** If claim or done fails, report it and leave the claim open; editing a claim to get past done defeats the gate.
 **Never force-push**, and never edit a row in data.js by hand.
 
