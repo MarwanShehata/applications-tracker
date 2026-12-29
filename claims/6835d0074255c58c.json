@@ -8,8 +8,10 @@
   "platform": "Company site",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Company site form",
+  "status": "sent",
   "opened": "2026-12-29T03:03:15+00:00",
-  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found."
+  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found.",
+  "proof": "confirmation page \"Thank you for your application! Your application was successfully submitted.\"",
+  "closed": "2026-12-29T03:11:19+00:00"
 }
