@@ -6,7 +6,7 @@
 - **mechanical lane** - mechanical / design-track applications
 - **international lane** - non-Russian boards
 - **Russian boards sweep** - one-off passes over the other RU boards
-- **panel writer** - the open-items panel in `index.html`, plus corrections to `data.js`
+- **panel writer** - the open-items panel in `index.html`, plus corrections to `data.js`, which go through `python apply.py correct <url> <row date> --company "..." --description "..."`
 
 ## Rule before any write
 
