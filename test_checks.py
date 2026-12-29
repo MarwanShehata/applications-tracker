@@ -173,6 +173,16 @@ class AiTrainingFamilyChecks(unittest.TestCase):
             code, out = run("fit", "--scope", "any", title)
             self.assertEqual(code, 0, out)
 
+    def test_ai_evaluation_specialist_passes_with_any(self):
+        code, out = run("fit", "--scope", "any",
+                        "AI Evaluation Specialist (Arabic, Egypt) - remote")
+        self.assertEqual(code, 0, out)
+        self.assertIn("adjacent", out)
+
+    def test_evaluation_specialist_without_ai_context_still_fails(self):
+        code, out = run("fit", "--scope", "any", "Sales Evaluation Specialist")
+        self.assertEqual(code, 1, out)
+
     def test_senior_ai_engineer_still_fails(self):
         code, out = run("fit", "--scope", "any", "Senior AI Engineer")
         self.assertEqual(code, 1, out)
