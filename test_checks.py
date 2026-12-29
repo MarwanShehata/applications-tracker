@@ -701,6 +701,104 @@ class OutsideOverrideChecks(unittest.TestCase):
         self.assertIn("outside-family override without a reason", out)
 
 
+class CorrectChecks(unittest.TestCase):
+    """`correct` changes only the named fields, and the log line moves with the row."""
+
+    def _row(self, root, url):
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            for line in handle:
+                if line.strip().startswith("{d:") and url in line:
+                    return line.strip()
+        return ""
+
+    def _log_line(self, root, url):
+        with open(os.path.join(root, "submissions.log"), encoding="utf-8") as handle:
+            for line in handle:
+                if url in line:
+                    return line.rstrip("\n").split("\t")
+        return []
+
+    def _first_backfill(self, root):
+        with open(os.path.join(root, "submissions.log"), encoding="utf-8") as handle:
+            for line in handle:
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) >= 8 and parts[7] == "backfill":
+                    return parts[3], parts[1], parts[5]
+        return None, None, None
+
+    def _iso(self, row_date):
+        parsed = datetime.datetime.strptime(row_date, "%b %d")
+        return "2026-%02d-%02d" % (parsed.month, parsed.day)
+
+    def test_company_rename_moves_the_row_and_its_log_line(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        code, out = run_apply(root, "correct", url, self._iso(row_date), "--company", company + " Renamed")
+        self.assertEqual(code, 0, out)
+        self.assertIn(company + " Renamed", self._row(root, url))
+        self.assertEqual(self._log_line(root, url)[1], company + " Renamed")
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+    def test_description_change_leaves_the_log_line_alone(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        before = self._log_line(root, url)
+        code, out = run_apply(root, "correct", url, self._iso(row_date), "--description", "وصف جديد للاختبار")
+        self.assertEqual(code, 0, out)
+        self.assertIn("وصف جديد للاختبار", self._row(root, url))
+        self.assertEqual(self._log_line(root, url), before)
+
+    def test_unknown_url_is_refused(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "correct", "https://example.com/jobs/not-here", "2026-12-26", "--company", "X")
+        self.assertEqual(code, 1, out)
+        self.assertIn("no row", out)
+
+    def test_wrong_date_is_refused(self):
+        root = make_repo(self)
+        url, _company, _row_date = self._first_backfill(root)
+        code, out = run_apply(root, "correct", url, "2026-01-01", "--company", "X")
+        self.assertEqual(code, 1, out)
+        self.assertIn("no row", out)
+
+    def test_nothing_to_change_is_refused(self):
+        root = make_repo(self)
+        url, _company, row_date = self._first_backfill(root)
+        code, out = run_apply(root, "correct", url, self._iso(row_date))
+        self.assertEqual(code, 1, out)
+        self.assertIn("nothing to change", out)
+
+    def test_non_iso_date_is_refused(self):
+        root = make_repo(self)
+        url, _company, _row_date = self._first_backfill(root)
+        code, out = run_apply(root, "correct", url, "Dec 26", "--company", "X")
+        self.assertEqual(code, 1, out)
+        self.assertIn("YYYY-MM-DD", out)
+
+    def test_ambiguous_rows_are_refused(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        path = os.path.join(root, "data.js")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        probe = ('  {d:"%s",p:"hh.ru",c:"%s",r:"Duplicate probe",ar:"وصف",cl:"x",u:"%s",s:"pending",t:"ot"},\n'
+                 % (row_date, company, url))
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text.replace("window.APPS = [\n", "window.APPS = [\n" + probe, 1))
+        code, out = run_apply(root, "correct", url, self._iso(row_date), "--company", "X")
+        self.assertEqual(code, 1, out)
+        self.assertIn("refusing to guess", out)
+
+    def test_a_failed_validate_leaves_the_files_untouched(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        before = self._row(root, url)
+        code, out = run_apply(root, "correct", url, self._iso(row_date), "--company", "  ")
+        self.assertEqual(code, 1, out)
+        self.assertEqual(self._row(root, url), before)
+
+
 class RaceAndPushChecks(unittest.TestCase):
     ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "Race Co",
                       "title": "Junior Front-End Developer",
