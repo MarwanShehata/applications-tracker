@@ -6,10 +6,10 @@
   "track": "ot",
   "date": "Dec 29",
   "platform": "Lever",
-  "description": "",
+  "description": "التجنيد في مجموعة RWS TrainAI العالمية للعمل عن بُعد بعقود مؤقتة على مشاريع تدريب بيانات الذكاء الاصطناعي مستقبلًا. تشمل الفرص تقييم النصوص والصوت والصور والفيديو وفق معايير محددة، وجمع وإنشاء بيانات نصية وصوتية ومرئية لتدريب النماذج. لا تتطلب خبرة سابقة، ويُقبل المبتدئون؛ الأجر يحدده المشروع لاحقًا.",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Lever form",
+  "status": "sent",
   "opened": "2026-12-29T03:58:10+00:00",
   "inbox_check": "lane found no RWS account and no RWS mail in memory, Gmail or Outlook; no prior application for this url.",
   "override": {
@@ -17,5 +17,7 @@
     "reason": "RWS TrainAI global talent pool for future paid AI-training projects: the title is a pool headline with no role word, so the AI-training family cannot match it, while the posting itself is AI-training work at an AI-training platform.",
     "title_as_posted": "Future Opportunities - join the global TrainAI talent pool",
     "fit_bucket": "rejected"
-  }
+  },
+  "proof": "Lever confirmation page said \"Application submitted!\" No confirmation number displayed; no confirmation email arrived. Applied with the approved English frontend CV, country Egypt, location Cairo, native Arabic (Egypt), fluent English, Bachelor's degree, the two-year future-jobs contact consent taken, and the EEO fields left blank.",
+  "closed": "2026-12-29T04:06:19+00:00"
 }
