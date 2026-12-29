@@ -110,7 +110,9 @@ AI_TRAINING_STRONG = [
     "model evaluator", "ai rater", "ai data", "prompt writer", "prompt evaluator",
 ]
 
-AI_TRAINING_ROLE_WORDS = ["trainer", "annotator", "evaluator", "rater", "reviewer"]
+# the role noun counts too: contracts are often titled "AI Evaluation Specialist"
+# rather than with the agent noun "evaluator"
+AI_TRAINING_ROLE_WORDS = ["trainer", "annotator", "evaluator", "evaluation", "rater", "reviewer"]
 
 AI_TRAINING_CONTEXT_WORDS = ["ai", "llm", "stem", "arabic", "data", "model",
                              "language", "contract", "annotation"]
