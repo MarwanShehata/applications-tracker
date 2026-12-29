@@ -9,7 +9,9 @@
   "description": "",
   "letter": "",
   "letter_label": "",
-  "status": "sending",
+  "status": "abandoned",
   "opened": "2026-12-29T03:44:45+00:00",
-  "inbox_check": "lane checked for OpenTrain items: the account exists and holds a pending Chat Response Reviewer (Arabic) invitation for a different listing; nothing for this url and no prior application for this job."
+  "inbox_check": "lane checked for OpenTrain items: the account exists and holds a pending Chat Response Reviewer (Arabic) invitation for a different listing; nothing for this url and no prior application for this job.",
+  "reason": "OpenTrain will not let the country be changed without an Egyptian phone number, a code and a location share, and the listing needs his own AI interview before it can be submitted; the work is parked on the user, so the claim is closed and will be made fresh when he unblocks the account.",
+  "closed": "2026-12-29T04:02:21+00:00"
 }
