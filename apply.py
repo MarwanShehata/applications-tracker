@@ -361,7 +361,7 @@ def cmd_status(url, row_date, new_status, source, note=None, at=None):
     return 0 if attempt() else 1
 
 
-def record(claim, name, proof, applied_at=None):
+def record(claim, name, proof, applied_at=None, opening_status="pending", opening_source="applied"):
     """Write the row and the log line, and flip the claim to sent."""
     override = claim.get("override") or {}
     allow_outside = None
@@ -377,6 +377,7 @@ def record(claim, name, proof, applied_at=None):
         "description": claim.get("description"),
         "letter": claim.get("letter") or None,
         "letter_label": claim.get("letter_label") or None,
+        "status": opening_status,
     }
     ok, message = checks.check_submit(options, commit=False, allow_outside=allow_outside)
     if not ok:
@@ -389,13 +390,13 @@ def record(claim, name, proof, applied_at=None):
         json.dump(claim, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
     append_status(claim["company"], claim["url"], claim.get("date", ""),
-                  "pending", "applied",
-                  "row recorded when the application was sent", only_if_missing=True,
+                  opening_status, opening_source,
+                  "first known event for this application", only_if_missing=True,
                   at=applied_at)
     return True, "recorded"
 
 
-def cmd_done(url, proof, description=None, applied_at=None):
+def cmd_done(url, proof, description=None, applied_at=None, opening_status="pending", opening_source="applied"):
     if not url or not proof.strip():
         print("done: FAIL - both a url and a non-empty proof are required")
         return 1
@@ -427,7 +428,15 @@ def cmd_done(url, proof, description=None, applied_at=None):
             print("done: FAIL - --applied-at %r needs a timezone offset" % applied_at)
             return 1
         applied_at = applied_at.strip()
-    ok, message = record(claim, name, proof.strip(), applied_at)
+    if opening_status not in checks.STATUS_VALUES:
+        print("done: FAIL - --opening-status %r is not one of %s"
+              % (opening_status, "/".join(checks.STATUS_VALUES)))
+        return 1
+    if not (opening_source or "").strip():
+        print("done: FAIL - --opening-source cannot be empty")
+        return 1
+    claim["status"] = opening_status
+    ok, message = record(claim, name, proof.strip(), applied_at, opening_status, opening_source.strip())
     if not ok:
         print(message)
         return 1
@@ -661,9 +670,12 @@ USAGE = """usage: python apply.py <command> ...
                        --allow-senior records a deliberate senior-in-family exception
                        --allow-outside "<reason>" records a deliberate out-of-family exception
                        with its reason; validate rejects one that carries no reason
-  done  [--description "<Arabic description>"] [--applied-at "<ISO timestamp>"] <url> <proof>
+  done  [--description "<Arabic description>"] [--applied-at "<ISO timestamp>"]
+        [--opening-status <status>] [--opening-source "<where>"] <url> <proof>
                        --applied-at stamps the opening status entry with when the application
                        actually went out, for a record that arrives later than the send.
+                       --opening-status and --opening-source are for a row whose first known
+                       event is not the application itself (default: pending / applied).
                        record the send: writes the row, the log line and the claim, then pushes.
                        The row needs the Arabic job description: it comes from the claim row, or
                        from --description when the claim was opened without one. Without it, done
@@ -713,6 +725,8 @@ def main(argv):
         args = argv[2:]
         description = None
         applied_at = None
+        opening_status = "pending"
+        opening_source = "applied"
         positional = []
         index = 0
         while index < len(args):
@@ -721,6 +735,12 @@ def main(argv):
                 index += 2
             elif args[index] == "--applied-at" and index + 1 < len(args):
                 applied_at = args[index + 1]
+                index += 2
+            elif args[index] == "--opening-status" and index + 1 < len(args):
+                opening_status = args[index + 1]
+                index += 2
+            elif args[index] == "--opening-source" and index + 1 < len(args):
+                opening_source = args[index + 1]
                 index += 2
             elif args[index].startswith("--"):
                 print(USAGE)
@@ -731,7 +751,8 @@ def main(argv):
         if len(positional) != 2:
             print(USAGE)
             return 2
-        return cmd_done(positional[0], positional[1], description, applied_at)
+        return cmd_done(positional[0], positional[1], description, applied_at,
+                        opening_status, opening_source)
     if command == "correct":
         company = None
         description = None
