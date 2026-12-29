@@ -9,7 +9,9 @@
   "description": "",
   "letter": "",
   "letter_label": "",
-  "status": "sending",
+  "status": "abandoned",
   "opened": "2026-12-29T15:01:00+00:00",
-  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic."
+  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic.",
+  "reason": "The lane never reported back after the claim, so the 60-minute claim window expired and validate started failing on it. Abandoned to restore a green head; if the application did go out, re-claim the url and record it - an abandoned claim no longer blocks a re-claim.",
+  "closed": "2026-12-29T19:09:55+00:00"
 }
