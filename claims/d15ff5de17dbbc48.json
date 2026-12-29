@@ -1,15 +1,17 @@
 {
   "url": "https://apply.workable.com/t63/j/FD2552C04E/",
   "url_key": "https://apply.workable.com/t63/j/FD2552C04E",
-  "company": "T63",
+  "company": "T63 (Talent 360 ME)",
   "title": "3D Data Annotation Specialist",
   "track": "ot",
   "date": "Dec 29",
   "platform": "Workable",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Workable form",
+  "status": "sent",
   "opened": "2026-12-29T03:03:15+00:00",
-  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found."
+  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this job: nothing found.",
+  "proof": "confirmation page \"Thank you! Your application has been submitted successfully.\", copy to his Outlook.",
+  "closed": "2026-12-29T03:11:19+00:00"
 }
