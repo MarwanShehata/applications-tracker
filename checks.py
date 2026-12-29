@@ -484,8 +484,12 @@ def _today_row_date():
     return "%s %d" % (MONTHS[today.month - 1], today.day)
 
 
-def check_submit(options, commit=True):
-    """Validate one application and, if it passes, write the row and the log line."""
+def check_submit(options, commit=True, allow_outside=None):
+    """Validate one application and, if it passes, write the row and the log line.
+
+    allow_outside carries the reason recorded on an out-of-family claim, so a
+    claim that was accepted with a recorded override can still be recorded.
+    """
     title = options["title"]
     company = options["company"]
     url = options["url"]
@@ -495,7 +499,8 @@ def check_submit(options, commit=True):
 
     ok, message = check_fit(title, "any")
     if not ok:
-        return False, message + "\nsubmit: FAIL - nothing written, nothing logged"
+        if not (allow_outside or "").strip():
+            return False, message + "\nsubmit: FAIL - nothing written, nothing logged"
 
     for link in links:
         ok, message = check_url(link)
