@@ -4,6 +4,7 @@
     python apply.py claim '<json row>'   claim a vacancy before sending (pushed to the remote)
     python apply.py done <url> <proof>   record the send: claim + row + log, pushed
     python apply.py pending              list claims still in 'sending'
+    python apply.py correct <url> <date> change named fields on one existing row and its log line
 
 A claim is a file in claims/, committed and pushed, so the exclusive create is a
 real lock across lanes: the claim is only valid once it is on the remote.
@@ -331,6 +332,121 @@ def cmd_done(url, proof, description=None):
     return 0
 
 
+def cmd_correct(url, row_date, company=None, description=None):
+    """Change named fields on one existing row and its log line, together."""
+    if not url or not row_date:
+        print("correct: FAIL - a url and a row date are required")
+        return 1
+    new_company = company.strip() if company else None
+    new_description = description.strip() if description else None
+    if not (new_company or new_description):
+        print("correct: FAIL - nothing to change; pass --company and/or --description")
+        return 1
+    try:
+        as_date = datetime.date.fromisoformat(row_date.strip())
+    except ValueError:
+        print("correct: FAIL - row date %r must be YYYY-MM-DD" % row_date)
+        return 1
+    tracker_date = "%s %d" % (checks.MONTHS[as_date.month - 1], as_date.day)
+
+    def attempt():
+        text = checks._read_data_js()
+        key = checks.url_key(url)
+        matches = []
+        for number, line in checks._data_rows():
+            fields = checks._parse_row_fields(line)
+            if checks.url_key(fields.get("u", "")) == key and fields.get("d", "").strip() == tracker_date:
+                matches.append((number, line, fields))
+        if not matches:
+            print("correct: FAIL - no row for %s dated %s; nothing changed" % (url, tracker_date))
+            return False
+        if len(matches) > 1:
+            print("correct: FAIL - %d rows match %s dated %s (rows %s); refusing to guess"
+                  % (len(matches), url, tracker_date,
+                     ", ".join(str(number) for number, _, _ in matches)))
+            return False
+        number, line, fields = matches[0]
+        old_company = fields.get("c", "").strip()
+        changed = dict(fields)
+        if new_company:
+            changed["c"] = new_company
+        if new_description:
+            changed["ar"] = new_description
+        if changed == fields:
+            print("correct: FAIL - row %d already holds those values; nothing changed" % number)
+            return False
+        new_line = checks._row_line(changed)
+        if line not in text:
+            print("correct: FAIL - could not locate row %d in data.js; nothing changed" % number)
+            return False
+        new_text = text.replace(line, new_line, 1)
+
+        log_path = checks._log_path()
+        log_before = ""
+        if os.path.exists(log_path):
+            with open(log_path, encoding="utf-8") as handle:
+                log_before = handle.read()
+        log_lines = log_before.split("\n")
+        hits = [index for index, entry in enumerate(log_lines)
+                if entry.strip() and not entry.startswith("#")
+                and checks._log_key(entry.split("\t")) == (old_company, key, tracker_date)]
+        if new_company and len(hits) != 1:
+            print("correct: FAIL - %d log lines match the row (%s %s %s); refusing to guess"
+                  % (len(hits), old_company, url, tracker_date))
+            return False
+        log_after = log_before
+        if new_company:
+            parts = log_lines[hits[0]].split("\t")
+            parts[1] = new_company
+            log_lines[hits[0]] = "\t".join(parts)
+            log_after = "\n".join(log_lines)
+
+        with open(checks._data_js_path(), "w", encoding="utf-8") as handle:
+            handle.write(new_text)
+        if new_company:
+            with open(log_path, "w", encoding="utf-8") as handle:
+                handle.write(log_after)
+        ok, message = checks.check_validate()
+        if not ok:
+            with open(checks._data_js_path(), "w", encoding="utf-8") as handle:
+                handle.write(text)
+            with open(log_path, "w", encoding="utf-8") as handle:
+                handle.write(log_before)
+            print(message)
+            print("correct: FAIL - validate refused the change; files restored")
+            return False
+
+        git("add", "data.js", checks.SUBMISSIONS_LOG)
+        committed = git("commit", "-m", "correct: %s - %s" % (new_company or old_company, url))
+        if committed.returncode != 0:
+            git("reset", "--hard", "HEAD")
+            detail = (committed.stderr or committed.stdout or "").strip().splitlines()
+            print("correct: FAIL - git could not record the change (%s); files restored"
+                  % (detail[0] if detail else "git error"))
+            return False
+        pushed, detail = push()
+        if not pushed:
+            undo_last_commit()
+            print("correct: push rejected (%s)" % detail)
+            return False
+        sha = git("rev-parse", "--short", "HEAD").stdout.strip()
+        print("correct ok: %s | %s | row %d | committed (%s)"
+              % (new_company or old_company, tracker_date, number, sha))
+        return True
+
+    ok, detail = pull()
+    if not ok:
+        print("correct: FAIL - could not pull before correcting (%s); nothing changed" % detail)
+        return 1
+    if attempt():
+        return 0
+    ok, detail = pull()
+    if not ok:
+        print("correct: FAIL - retry could not pull (%s); nothing changed" % detail)
+        return 1
+    return 0 if attempt() else 1
+
+
 def cmd_abandon(url, reason):
     if not url or not reason.strip():
         print("abandon: FAIL - both a url and a non-empty reason are required")
@@ -414,6 +530,10 @@ USAGE = """usage: python apply.py <command> ...
                        The row needs the Arabic job description: it comes from the claim row, or
                        from --description when the claim was opened without one. Without it, done
                        refuses and nothing is written.
+  correct <url> <row date> [--company "<name>"] [--description "<Arabic>"]
+                       change only the named fields on one existing row and its log line,
+                       in one commit, after validate; refuses a missing or ambiguous row.
+                       The row date is YYYY-MM-DD, as everywhere else.
   abandon <url> <reason>
                        close a claim without recording it (no row, no log line)
   pending              list claims still in 'sending' (exit 1 if any)"""
@@ -460,6 +580,29 @@ def main(argv):
             print(USAGE)
             return 2
         return cmd_done(args[0], args[1], description)
+    if command == "correct":
+        company = None
+        description = None
+        positional = []
+        args = argv[2:]
+        index = 0
+        while index < len(args):
+            if args[index] == "--company" and index + 1 < len(args):
+                company = args[index + 1]
+                index += 2
+            elif args[index] == "--description" and index + 1 < len(args):
+                description = args[index + 1]
+                index += 2
+            elif args[index].startswith("--"):
+                print(USAGE)
+                return 2
+            else:
+                positional.append(args[index])
+                index += 1
+        if len(positional) != 2:
+            print(USAGE)
+            return 2
+        return cmd_correct(positional[0], positional[1], company, description)
     if command == "abandon":
         if len(argv) != 4:
             print(USAGE)
@@ -476,4 +619,3 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
-
