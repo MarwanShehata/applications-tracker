@@ -361,7 +361,7 @@ def cmd_status(url, row_date, new_status, source, note=None, at=None):
     return 0 if attempt() else 1
 
 
-def record(claim, name, proof):
+def record(claim, name, proof, applied_at=None):
     """Write the row and the log line, and flip the claim to sent."""
     override = claim.get("override") or {}
     allow_outside = None
@@ -390,11 +390,12 @@ def record(claim, name, proof):
         handle.write("\n")
     append_status(claim["company"], claim["url"], claim.get("date", ""),
                   "pending", "applied",
-                  "row recorded when the application was sent", only_if_missing=True)
+                  "row recorded when the application was sent", only_if_missing=True,
+                  at=applied_at)
     return True, "recorded"
 
 
-def cmd_done(url, proof, description=None):
+def cmd_done(url, proof, description=None, applied_at=None):
     if not url or not proof.strip():
         print("done: FAIL - both a url and a non-empty proof are required")
         return 1
@@ -416,7 +417,17 @@ def cmd_done(url, proof, description=None):
     if description and description.strip():
         claim["description"] = description.strip()
 
-    ok, message = record(claim, name, proof.strip())
+    if applied_at:
+        try:
+            parsed = datetime.datetime.fromisoformat(applied_at.strip())
+        except ValueError:
+            print("done: FAIL - --applied-at %r is not ISO 8601" % applied_at)
+            return 1
+        if parsed.tzinfo is None:
+            print("done: FAIL - --applied-at %r needs a timezone offset" % applied_at)
+            return 1
+        applied_at = applied_at.strip()
+    ok, message = record(claim, name, proof.strip(), applied_at)
     if not ok:
         print(message)
         return 1
@@ -650,7 +661,9 @@ USAGE = """usage: python apply.py <command> ...
                        --allow-senior records a deliberate senior-in-family exception
                        --allow-outside "<reason>" records a deliberate out-of-family exception
                        with its reason; validate rejects one that carries no reason
-  done  [--description "<Arabic description>"] <url> <proof>
+  done  [--description "<Arabic description>"] [--applied-at "<ISO timestamp>"] <url> <proof>
+                       --applied-at stamps the opening status entry with when the application
+                       actually went out, for a record that arrives later than the send.
                        record the send: writes the row, the log line and the claim, then pushes.
                        The row needs the Arabic job description: it comes from the claim row, or
                        from --description when the claim was opened without one. Without it, done
@@ -699,17 +712,26 @@ def main(argv):
     if command == "done":
         args = argv[2:]
         description = None
-        while args and args[0].startswith("--"):
-            if args[0] == "--description" and len(args) > 1:
-                description = args[1]
-                args = args[2:]
-            else:
+        applied_at = None
+        positional = []
+        index = 0
+        while index < len(args):
+            if args[index] == "--description" and index + 1 < len(args):
+                description = args[index + 1]
+                index += 2
+            elif args[index] == "--applied-at" and index + 1 < len(args):
+                applied_at = args[index + 1]
+                index += 2
+            elif args[index].startswith("--"):
                 print(USAGE)
                 return 2
-        if len(args) != 2:
+            else:
+                positional.append(args[index])
+                index += 1
+        if len(positional) != 2:
             print(USAGE)
             return 2
-        return cmd_done(args[0], args[1], description)
+        return cmd_done(positional[0], positional[1], description, applied_at)
     if command == "correct":
         company = None
         description = None
