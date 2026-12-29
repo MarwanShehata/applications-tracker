@@ -147,6 +147,32 @@ REMOVALS_HEADER = (
     "# columns: timestamp | company | url | row_date | reason\n"
 )
 
+STATUS_LOG = "status.log"
+STATUS_HEADER = (
+    "# status.log - append-only history of application status changes\n"
+    "# columns: timestamp | company | url | row_date | status | source | note\n"
+    "# source says where the change came from: email, hh-chat, platform-page, call, ui, applied\n"
+)
+
+
+def status_log_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), STATUS_LOG)
+
+
+def read_status_log():
+    """Every status-change line as (line number, columns); comments and blanks skipped."""
+    path = status_log_path()
+    entries = []
+    if not os.path.exists(path):
+        return entries
+    with open(path, encoding="utf-8") as handle:
+        for number, line in enumerate(handle, 1):
+            if not line.strip() or line.startswith("#"):
+                continue
+            entries.append((number, line.rstrip("\n").split("\t")))
+    return entries
+
+
 # query parameters that never identify a job
 TRACKING_PARAMS = {
     "fbclid", "gclid", "yclid", "msclkid", "ref", "referrer", "source", "from",
@@ -775,6 +801,52 @@ def check_validate():
         if len(parts) >= 8 and parts[7] == "backfill":
             backfill_keys[_log_key(parts)] += 1
 
+    row_status = {}
+    for _, line in rows:
+        fields = _parse_row_fields(line)
+        row_status[(fields.get("c", "").strip(), url_key(fields.get("u", "")),
+                    fields.get("d", "").strip())] = fields.get("s", "")
+
+    status_entries = read_status_log()
+    latest_status = {}
+    last_stamp = {}
+    for number, parts in status_entries:
+        if len(parts) != 7:
+            problems.append("status line %d: expected 7 tab-separated columns, got %d"
+                            % (number, len(parts)))
+            continue
+        stamp_text, company, url, row_date, status, source, _note = [item.strip() for item in parts]
+        try:
+            stamp = datetime.datetime.fromisoformat(stamp_text)
+        except ValueError:
+            problems.append("status line %d: timestamp %r is not ISO 8601" % (number, stamp_text))
+            continue
+        if stamp.tzinfo is None:
+            problems.append("status line %d: timestamp %r has no timezone offset" % (number, stamp_text))
+        if status not in STATUS_VALUES:
+            problems.append("status line %d: status %r is not one of %s"
+                            % (number, status, "/".join(STATUS_VALUES)))
+        if not source:
+            problems.append("status line %d: source is empty (say where the change came from)" % number)
+        key = (company, url_key(url), row_date)
+        if key not in row_status:
+            problems.append("status line %d: no row for company=%r url=%r date=%r"
+                            % (number, company, url, row_date))
+            continue
+        previous = last_stamp.get(key)
+        if previous and stamp < previous:
+            problems.append("status line %d: %s is earlier than the entry before it (%s)"
+                            % (number, stamp_text, previous.isoformat()))
+        last_stamp[key] = stamp
+        latest_status[key] = status
+
+    for key, status in latest_status.items():
+        current = row_status.get(key, "")
+        if current != status:
+            problems.append("row status %r does not match the last status line %r "
+                            "(company=%r url=%r date=%r)"
+                            % (current, status, key[0], key[1], key[2]))
+
     claims = load_claims()
     sent_keys = collections.Counter()
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -837,9 +909,9 @@ def check_validate():
         if len(problems) > 40:
             out.append("  ... and %d more" % (len(problems) - 40))
         return False, "\n".join(out)
-    return True, ("validate ok: %d rows, %d log lines, %d claims, %d removal markers, no schema, "
-                  "date, track, status, duplicate, claim or record mismatches"
-                  % (len(rows), len(log_lines), len(claims), len(removals)))
+    return True, ("validate ok: %d rows, %d log lines, %d claims, %d status entries, "
+                  "%d removal markers, no schema, date, track, status, duplicate, claim or record mismatches"
+                  % (len(rows), len(log_lines), len(claims), len(status_entries), len(removals)))
 
 
 USAGE = """usage: python checks.py <subcommand> ...
