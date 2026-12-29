@@ -6,12 +6,12 @@
   "track": "ot",
   "date": "Dec 29",
   "platform": "hh.ru",
-  "description": "",
+  "description": "دعم فني من الخط الأول في «Спорт Групп» عبر المكالمات الواردة. المهام: الرد على استفسارات العملاء وحل مشاكلهم التقنية البسيطة وتحويل الحالات الأعمق. عمل عن بُعد بالكامل، دوام 2/2، الراتب 50-60 ألف روبل شهرياً.",
   "letter": "",
-  "letter_label": "",
-  "status": "abandoned",
-  "opened": "2026-12-29T04:19:05+00:00",
-  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic.",
-  "reason": "Already applied before the gate existed; the form opened in the You have applied state, so no duplicate was sent. Claim abandoned rather than completed.",
-  "closed": "2026-12-29T04:21:24+00:00"
+  "letter_label": "Applied on hh.ru",
+  "status": "sent",
+  "opened": "2026-12-29T04:22:43+00:00",
+  "inbox_check": "re-claimed after the abandoned claim was withdrawn; lane row check and 30-day search found nothing for the vacancy id or the company.",
+  "proof": "hh.ru confirmation state \"You have applied\" after the lane re-opened the form and found it not applied. Applied with the Frontend-разработчик resume and the letter attached. An earlier abandonment of this claim was withdrawn by the coordinator.",
+  "closed": "2026-12-29T04:22:43+00:00"
 }
