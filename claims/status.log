@@ -1,0 +1,3 @@
+# status.log - append-only history of application status changes
+# columns: timestamp | company | url | row_date | status | source | note
+# source says where the change came from: email, hh-chat, platform-page, call, ui, applied
