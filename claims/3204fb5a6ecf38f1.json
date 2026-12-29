@@ -6,10 +6,12 @@
   "track": "ot",
   "date": "Dec 29",
   "platform": "hh.ru",
-  "description": "",
+  "description": "دعم عملاء لمنصة Геткурс (GetCourse) في «Система Геткурс» — منصة لإدارة المدارس والبيع عبر الإنترنت. المهام: مساعدة العملاء في إعداد المنصة والدورات والرسائل التسويقية وحل مشاكلهم التقنية. عمل عن بُعد بالكامل، الراتب 52-62.9 ألف روبل شهرياً.",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Applied on hh.ru",
+  "status": "sent",
   "opened": "2026-12-29T04:18:00+00:00",
-  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic."
+  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic.",
+  "proof": "hh.ru confirmation state \"You have applied\". Applied with the Frontend-разработчик resume and the letter attached.",
+  "closed": "2026-12-29T04:18:55+00:00"
 }
