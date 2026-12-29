@@ -6,10 +6,12 @@
   "track": "ot",
   "date": "Dec 29",
   "platform": "insiderOne",
-  "description": "",
+  "description": "أخصائي تقييم ذكاء اصطناعي بالعربية المصرية، عن بُعد من مصر، الأجر ٢٠–٣٥ دولارًا في الساعة وحوالي ١٠–٢٠ ساعة أسبوعيًا. المهام: كتابة مهام واقعية لتقييم نماذج الذكاء الاصطناعي، ومراجعة إجابات العربية نحوًا ومعنىً، وتقييمها وفق معايير وتفسير الدرجات، ومراجعة أعمال مقيمين آخرين. لم تُذكر أدوات محددة؛ آخر موعد للتقديم ٥ يناير.",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "insiderOne form",
+  "status": "sent",
   "opened": "2026-12-29T03:52:30+00:00",
-  "inbox_check": "lane found no Priberry or insiderOne account or mail in memory, Gmail or Outlook; no prior application for this url."
+  "inbox_check": "lane found no Priberry or insiderOne account or mail in memory, Gmail or Outlook; no prior application for this url.",
+  "proof": "insiderOne confirmation page said \"You've applied\" and \"Priberry has your application.\" No confirmation number. This is step 1 of 5: he has to prove 2 of 3 skills by 31 Dec India time or the application can close. Applied with Cairo/Egypt location, an Egyptian (+20) phone number, LinkedIn, Arabic and English at C1, the renamed approved English frontend CV, and the Career ID set to private.",
+  "closed": "2026-12-29T04:04:12+00:00"
 }
