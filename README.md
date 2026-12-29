@@ -23,7 +23,7 @@ Rows are written only by the gate. A hand-written row fails CI.
 
 **Dates: every command takes YYYY-MM-DD and nothing else.** data.js stores the display form ("Dec 28") and the tools convert on the way in and out.
 **Tracks: fe = frontend, me = mechanical design, ot = adjacent or other** (support, QA, analyst, writer, coordinator).
-`claim --allow-outside "<reason>"` records a deliberate out-of-family exception: the reason is stored in the claim, and validate rejects an outside-family override that carries no reason. `done` honours that stored reason when it writes the row, so a claim accepted with an override can still be recorded; a title with no override is still refused. Use it only for a title the gate rejects on its wording while the posting itself is in scope.
+`claim --allow-outside "<reason>"` records a deliberate out-of-family exception: the reason is stored in the claim, and validate rejects an outside-family override that carries no reason. Use it only for a title the gate rejects on its wording while the posting itself is in scope.
 
 **Never edit a claim file.** If claim or done fails, report it and leave the claim open; editing a claim to get past done defeats the gate.
 **Never force-push**, and never edit a row in data.js by hand.
@@ -41,7 +41,7 @@ Before claiming, search the inbox for an existing confirmation for the same url,
 
 `done` pulls, writes the tracker row and the submissions.log line, flips the claim to `sent`, commits and pushes. A done that does not reach the remote is not recorded, and it says so. `done` refuses a row without the Arabic job description: the text comes from the `description` field of the claim row, or from `done --description "<Arabic description>" <url> <proof>` when the claim was opened without one. Without it nothing is written and the lane is told the field is empty.
 
-`abandon <url> "<reason>"` closes a claim that will not be sent: status `abandoned` with the reason, no row and no log line. It stops counting as stale and `pending` stops listing it.
+`abandon <url> "<reason>"` closes a claim that will not be sent: status `abandoned` with the reason, no row and no log line. It stops counting as stale and `pending` stops listing it. An abandoned claim does not block the job: `claim` accepts the same url again and replaces the abandoned file, which stays in git history.
 
 `--allow-senior` on claim records a deliberate exception (`"override": {"kind": "senior-in-family", ...}`) and only works when the title is inside a core family. CI accepts a recorded override and still fails one on a title outside both families.
 
