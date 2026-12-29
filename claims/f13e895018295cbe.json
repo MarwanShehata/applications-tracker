@@ -9,7 +9,9 @@
   "description": "",
   "letter": "",
   "letter_label": "",
-  "status": "sending",
+  "status": "abandoned",
   "opened": "2026-12-29T04:19:05+00:00",
-  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic."
+  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic.",
+  "reason": "Already applied before the gate existed; the form opened in the You have applied state, so no duplicate was sent. Claim abandoned rather than completed.",
+  "closed": "2026-12-29T04:21:24+00:00"
 }
