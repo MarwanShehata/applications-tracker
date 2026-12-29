@@ -185,8 +185,17 @@ def cmd_claim(raw, allow_senior=False, inbox_check=None, allow_outside=None):
 
     name, existing = existing_claim(row["url"])
     if existing:
-        print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, existing))
-        return 1
+        status = ""
+        try:
+            status = json.loads(existing).get("status", "")
+        except ValueError:
+            status = ""
+        if status != "abandoned":
+            print("STOP - this url is already claimed, do not send again (%s):\n%s" % (name, existing))
+            return 1
+        # an abandoned claim can be claimed again: the old file is replaced here and
+        # stays in git history, so a parked job never blocks its own re-claim
+        os.remove(claim_path(name))
 
     name, clash = write_claim(row, override, inbox_check)
     if clash:
@@ -467,3 +476,4 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
+
