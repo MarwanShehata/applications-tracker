@@ -231,6 +231,10 @@ def cmd_claim(raw, allow_senior=False, inbox_check=None, allow_outside=None):
 
 def record(claim, name, proof):
     """Write the row and the log line, and flip the claim to sent."""
+    override = claim.get("override") or {}
+    allow_outside = None
+    if isinstance(override, dict) and override.get("kind") == "outside-family":
+        allow_outside = override.get("reason")
     options = {
         "title": claim["title"],
         "company": claim["company"],
@@ -242,7 +246,7 @@ def record(claim, name, proof):
         "letter": claim.get("letter") or None,
         "letter_label": claim.get("letter_label") or None,
     }
-    ok, message = checks.check_submit(options, commit=False)
+    ok, message = checks.check_submit(options, commit=False, allow_outside=allow_outside)
     if not ok:
         return False, message
 
