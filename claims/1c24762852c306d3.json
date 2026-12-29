@@ -8,8 +8,10 @@
   "platform": "hh.ru",
   "description": "",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Russian cover letter",
+  "status": "sent",
   "opened": "2026-12-29T01:12:01+00:00",
-  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this vacancy: nothing found."
+  "inbox_check": "lane checked the tracker and the mailbox for a prior application to this vacancy: nothing found.",
+  "proof": "\"You have applied\", form closed, Frontend-разработчик resume, five employer questions answered, covering letter in.",
+  "closed": "2026-12-29T01:44:43+00:00"
 }
