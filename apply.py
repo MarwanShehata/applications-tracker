@@ -5,6 +5,7 @@
     python apply.py done <url> <proof>   record the send: claim + row + log, pushed
     python apply.py pending              list claims still in 'sending'
     python apply.py correct <url> <date> change named fields on one existing row and its log line
+    python apply.py status <url> <date> <status> --source "..."  record a status change with its timestamp
 
 A claim is a file in claims/, committed and pushed, so the exclusive create is a
 real lock across lanes: the claim is only valid once it is on the remote.
@@ -239,6 +240,127 @@ def cmd_claim(raw, allow_senior=False, inbox_check=None, allow_outside=None):
     return 0
 
 
+def append_status(company, url, row_date, status, source, note="", only_if_missing=False, at=None):
+    """Append one line to status.log, creating it with its header when absent."""
+    key = (company.strip(), checks.url_key(url), row_date.strip())
+    if only_if_missing:
+        for _number, parts in checks.read_status_log():
+            if len(parts) == 7 and (parts[1].strip(), checks.url_key(parts[2]), parts[3].strip()) == key:
+                return False
+    path = checks.status_log_path()
+    header = ""
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        header = checks.STATUS_HEADER
+    with open(path, "a", encoding="utf-8") as handle:
+        handle.write(header)
+        handle.write("\t".join([at or now_iso(), company, url, row_date, status, source, note]) + "\n")
+    return True
+
+
+def cmd_status(url, row_date, new_status, source, note=None, at=None):
+    """Record a status change: one status.log line and the row's current status, together."""
+    if not url or not row_date or not new_status:
+        print("status: FAIL - a url, a row date and the new status are required")
+        return 1
+    if not (source or "").strip():
+        print("status: FAIL - say where the change came from with --source")
+        return 1
+    if new_status not in checks.STATUS_VALUES:
+        print("status: FAIL - %r is not one of %s" % (new_status, "/".join(checks.STATUS_VALUES)))
+        return 1
+    try:
+        as_date = datetime.date.fromisoformat(row_date.strip())
+    except ValueError:
+        print("status: FAIL - row date %r must be YYYY-MM-DD" % row_date)
+        return 1
+    tracker_date = "%s %d" % (checks.MONTHS[as_date.month - 1], as_date.day)
+    stamp = at.strip() if at else now_iso()
+    try:
+        parsed = datetime.datetime.fromisoformat(stamp)
+    except ValueError:
+        print("status: FAIL - timestamp %r is not ISO 8601" % stamp)
+        return 1
+    if parsed.tzinfo is None:
+        print("status: FAIL - timestamp %r needs a timezone offset" % stamp)
+        return 1
+
+    def attempt():
+        text = checks._read_data_js()
+        key = checks.url_key(url)
+        matches = []
+        for number, line in checks._data_rows():
+            fields = checks._parse_row_fields(line)
+            if checks.url_key(fields.get("u", "")) == key and fields.get("d", "").strip() == tracker_date:
+                matches.append((number, line, fields))
+        if not matches:
+            print("status: FAIL - no row for %s dated %s; nothing recorded" % (url, tracker_date))
+            return False
+        if len(matches) > 1:
+            print("status: FAIL - %d rows match %s dated %s; refusing to guess"
+                  % (len(matches), url, tracker_date))
+            return False
+        number, line, fields = matches[0]
+        if fields.get("s", "").strip() == new_status:
+            print("status: FAIL - row %d is already %r; nothing recorded" % (number, new_status))
+            return False
+        changed = dict(fields)
+        changed["s"] = new_status
+        new_line = checks._row_line(changed)
+        new_text = text.replace(line, new_line, 1)
+
+        log_before = ""
+        path = checks.status_log_path()
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                log_before = handle.read()
+
+        append_status(fields.get("c", "").strip(), fields.get("u", ""), tracker_date,
+                      new_status, source.strip(), (note or "").strip(), at=stamp)
+        with open(checks._data_js_path(), "w", encoding="utf-8") as handle:
+            handle.write(new_text)
+
+        ok, message = checks.check_validate()
+        if not ok:
+            with open(checks._data_js_path(), "w", encoding="utf-8") as handle:
+                handle.write(text)
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(log_before)
+            print(message)
+            print("status: FAIL - validate refused the change; files restored")
+            return False
+
+        git("add", "data.js", checks.STATUS_LOG)
+        committed = git("commit", "-m", "status: %s - %s - %s"
+                        % (fields.get("c", "").strip(), new_status, url))
+        if committed.returncode != 0:
+            git("reset", "--hard", "HEAD")
+            detail = (committed.stderr or committed.stdout or "").strip().splitlines()
+            print("status: FAIL - git could not record the change (%s); files restored"
+                  % (detail[0] if detail else "git error"))
+            return False
+        pushed, detail = push()
+        if not pushed:
+            undo_last_commit()
+            print("status: push rejected (%s)" % detail)
+            return False
+        sha = git("rev-parse", "--short", "HEAD").stdout.strip()
+        print("status ok: %s | %s -> %s | %s | committed (%s)"
+              % (fields.get("c", "").strip(), fields.get("s", ""), new_status, stamp, sha))
+        return True
+
+    ok, detail = pull()
+    if not ok:
+        print("status: FAIL - could not pull before recording (%s); nothing changed" % detail)
+        return 1
+    if attempt():
+        return 0
+    ok, detail = pull()
+    if not ok:
+        print("status: FAIL - retry could not pull (%s); nothing changed" % detail)
+        return 1
+    return 0 if attempt() else 1
+
+
 def record(claim, name, proof):
     """Write the row and the log line, and flip the claim to sent."""
     override = claim.get("override") or {}
@@ -266,6 +388,9 @@ def record(claim, name, proof):
     with open(claim_path(name), "w", encoding="utf-8") as handle:
         json.dump(claim, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
+    append_status(claim["company"], claim["url"], claim.get("date", ""),
+                  "pending", "applied",
+                  "row recorded when the application was sent", only_if_missing=True)
     return True, "recorded"
 
 
@@ -296,7 +421,7 @@ def cmd_done(url, proof, description=None):
         print(message)
         return 1
 
-    git("add", "data.js", checks.SUBMISSIONS_LOG, os.path.join(checks.CLAIMS_DIR, name))
+    git("add", "data.js", checks.SUBMISSIONS_LOG, checks.STATUS_LOG, os.path.join(checks.CLAIMS_DIR, name))
     git("commit", "-m", "apply: %s - %s" % (claim["company"], claim["title"]))
     pushed, detail = push()
     if not pushed:
@@ -318,7 +443,7 @@ def cmd_done(url, proof, description=None):
         if not ok:
             print(message)
             return 1
-        git("add", "data.js", checks.SUBMISSIONS_LOG, os.path.join(checks.CLAIMS_DIR, name))
+        git("add", "data.js", checks.SUBMISSIONS_LOG, checks.STATUS_LOG, os.path.join(checks.CLAIMS_DIR, name))
         git("commit", "-m", "apply: %s - %s" % (claim["company"], claim["title"]))
         pushed, detail = push()
         if not pushed:
@@ -534,6 +659,11 @@ USAGE = """usage: python apply.py <command> ...
                        change only the named fields on one existing row and its log line,
                        in one commit, after validate; refuses a missing or ambiguous row.
                        The row date is YYYY-MM-DD, as everywhere else.
+  status <url> <row date> <new status> --source "<email|hh-chat|platform-page|call|ui|lane>" [--note "..."] [--at "<ISO>"]
+                       record a status change: appends one status.log line and sets the row's
+                       current status, in one commit, after validate. Refuses an unknown status,
+                       a missing source, a row it cannot find, an ambiguous row, and a status the
+                       row already has. The row date is YYYY-MM-DD.
   abandon <url> <reason>
                        close a claim without recording it (no row, no log line)
   pending              list claims still in 'sending' (exit 1 if any)"""
@@ -603,6 +733,33 @@ def main(argv):
             print(USAGE)
             return 2
         return cmd_correct(positional[0], positional[1], company, description)
+    if command == "status":
+        args = argv[2:]
+        source = None
+        note = None
+        at = None
+        positional = []
+        index = 0
+        while index < len(args):
+            if args[index] == "--source" and index + 1 < len(args):
+                source = args[index + 1]
+                index += 2
+            elif args[index] == "--note" and index + 1 < len(args):
+                note = args[index + 1]
+                index += 2
+            elif args[index] == "--at" and index + 1 < len(args):
+                at = args[index + 1]
+                index += 2
+            elif args[index].startswith("--"):
+                print(USAGE)
+                return 2
+            else:
+                positional.append(args[index])
+                index += 1
+        if len(positional) != 3:
+            print(USAGE)
+            return 2
+        return cmd_status(positional[0], positional[1], positional[2], source, note, at)
     if command == "abandon":
         if len(argv) != 4:
             print(USAGE)
