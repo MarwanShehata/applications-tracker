@@ -75,6 +75,10 @@
   .todo li input[type=checkbox] { margin-top: 4px; flex: 0 0 auto; accent-color: #15803d; cursor: pointer; }
   .todo li input:checked + span, .todo li input:checked ~ .tl { text-decoration: line-through; opacity: .5; }
   select.status.action { background: #ea580c; color: #fff7ed; }
+  .tl { margin-top: 3px; display: flex; flex-direction: column; gap: 1px; font-size: .64rem; color: #94a3b8; line-height: 1.25; }
+  .tl-i { white-space: nowrap; }
+  .tl-i em { font-style: normal; color: #64748b; }
+  .tl-more { color: #64748b; }
   .todo ul { gap: 7px; }
   .todo li details { background: #0f172a; border: 1px solid #24314d; border-radius: 9px; padding: 0 11px; }
   .todo li summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px 0; list-style: none; font-size: .85rem; color: #cbd5e1; line-height: 1.5; }
@@ -199,6 +203,50 @@
   var MONTHS = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem("trackerStatus") || "{}"); } catch(e) {}
+  // status history: entries from status.log in the repo, plus this browser's own changes
+  var HISTORY = {};
+  try { HISTORY = JSON.parse(localStorage.getItem("trackerHistory") || "{}"); } catch(eh) {}
+  var REPO_HISTORY = {};
+  function histKey(a){ return a.d + "|" + a.c + "|" + (a.u || ""); }
+  function histFor(a){
+    var k = histKey(a);
+    var out = (REPO_HISTORY[k] || []).concat(HISTORY[k] || []);
+    out.sort(function(x, y){ return x.ts < y.ts ? -1 : (x.ts > y.ts ? 1 : 0); });
+    return out;
+  }
+  function shortStamp(ts){
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(ts || "");
+    if (!m) return ts || "";
+    var mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][parseInt(m[2], 10) - 1];
+    return parseInt(m[3], 10) + " " + mon + " " + m[4] + ":" + m[5];
+  }
+  function timelineHtml(a){
+    var items = histFor(a);
+    if (!items.length) return "";
+    var shown = items.slice(-3);
+    var extra = items.length - shown.length;
+    var full = items.map(function(x){
+      return shortStamp(x.ts) + " \u00b7 " + (LABELS[x.s] || x.s) + (x.src ? " \u00b7 " + x.src : "");
+    }).join("\n");
+    return '<div class="tl" title="' + esc(full) + '">' + shown.map(function(x){
+      return '<span class="tl-i">' + esc(shortStamp(x.ts)) + " \u00b7 " + esc(LABELS[x.s] || x.s) +
+             (x.src ? ' <em>' + esc(x.src) + "</em>" : "") + "</span>";
+    }).join("") + (extra > 0 ? '<span class="tl-i tl-more">+' + extra + " earlier</span>" : "") + "</div>";
+  }
+  function loadHistory(){
+    if (!window.fetch || !/^https?:/.test(location.protocol)) return;
+    fetch("status.log", { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(txt){
+      if (!txt) return;
+      txt.split("\n").forEach(function(line){
+        if (!line.trim() || line.charAt(0) === "#") return;
+        var p = line.split("\t");
+        if (p.length < 6) return;
+        var k = p[3] + "|" + p[1] + "|" + p[2];
+        (REPO_HISTORY[k] = REPO_HISTORY[k] || []).push({ ts: p[0], s: p[4], src: p[5] });
+      });
+      render();
+    }).catch(function(){});
+  }
 
   function daysSince(txt){
     var m = /^([A-Z][a-z]{2}) (\d{1,2})$/.exec((txt || "").trim());
@@ -371,7 +419,7 @@
           ORDER.map(function(k){
             return '<option value="'+k+'"'+(k===state?" selected":"")+">"+(LABELS[k]||k)+"</option>";
           }).join("") +
-        "</select></td>" +
+        "</select>" + timelineHtml(a) + "</td>" +
         '<td class="hide-s"><button class="ckbtn" data-i="'+i+'">'+ckDone(a,state)+'</button></td>' +
       "</tr>" +
       '<tr class="ckd" data-for="'+i+'" style="display:none"><td colspan="11">'+ckHtml(a,state,i)+"</td></tr>";
@@ -391,6 +439,9 @@
     sel.className = "status " + sel.value;
     saved[keyOf(APPS[i])] = sel.value;
     try { localStorage.setItem("trackerStatus", JSON.stringify(saved)); } catch(e2) {}
+    var hk = histKey(APPS[i]);
+    (HISTORY[hk] = HISTORY[hk] || []).push({ ts: new Date().toISOString(), s: sel.value, src: "ui" });
+    try { localStorage.setItem("trackerHistory", JSON.stringify(HISTORY)); } catch(e4) {}
     stats(); drawSum(); render();
   });
 
@@ -408,6 +459,7 @@
 
   stats(); drawSum();
   render();
+  loadHistory();
 
   document.getElementById("sum").addEventListener("click", function(e){
     var el = e.target.closest ? e.target.closest(".sumc") : null;
