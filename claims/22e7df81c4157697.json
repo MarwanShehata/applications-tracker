@@ -6,10 +6,12 @@
   "track": "ot",
   "date": "Dec 29",
   "platform": "hh.ru",
-  "description": "",
+  "description": "مهندس ضمان جودة (QA Engineer) في NM Technologies HK Limited. المهام: اختبار تطبيقات الويب وواجهات REST API، إعداد حالات الاختبار وتوثيق العيوب، واختبارات الانحدار قبل الإصدار. العمل عن بُعد ضمن التوقيت الموسكوي. الشركة مسجّلة في هونغ كونغ، والراتب غير مذكور في الإعلان.",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Applied on hh.ru",
+  "status": "sent",
   "opened": "2026-12-29T04:07:45+00:00",
-  "inbox_check": "lane searched 30 days for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic."
+  "inbox_check": "lane searched 30 days for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic.",
+  "proof": "hh.ru confirmation state \"You have applied\"; the form closed on that state. Applied with the Frontend-разработчик resume and the letter attached.",
+  "closed": "2026-12-29T04:09:47+00:00"
 }
