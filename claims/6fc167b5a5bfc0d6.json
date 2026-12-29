@@ -6,10 +6,12 @@
   "track": "ot",
   "date": "Dec 29",
   "platform": "hh.ru",
-  "description": "",
+  "description": "دعم فني لنظام مراقبة الملصقات (КИЗ-контроль) في «Центр Производства Одежды»، شركة تصنيع ملابس. المهام: مساعدة المستخدمين في النظام وتكاملاته ومتابعة الطلبات حتى الحل. عمل عن بُعد، مع إمكانية الجمع مع عمل آخر إذا سمح حجم الطلبات. الراتب غير مذكور في الإعلان.",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Applied on hh.ru",
+  "status": "sent",
   "opened": "2026-12-29T04:10:00+00:00",
-  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic."
+  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic.",
+  "proof": "hh.ru confirmation state \"You have applied\"; the form closed on that state. Applied with the Frontend-разработчик resume and the letter attached.",
+  "closed": "2026-12-29T04:12:02+00:00"
 }
