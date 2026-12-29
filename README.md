@@ -41,6 +41,8 @@ Before claiming, search the inbox for an existing confirmation for the same url,
 
 `done` pulls, writes the tracker row and the submissions.log line, flips the claim to `sent`, commits and pushes. A done that does not reach the remote is not recorded, and it says so. `done` refuses a row without the Arabic job description: the text comes from the `description` field of the claim row, or from `done --description "<Arabic description>" <url> <proof>` when the claim was opened without one. Without it nothing is written and the lane is told the field is empty.
 
+`correct <url> <row date> [--company "<name>"] [--description "<Arabic>"]` changes only the named fields on one existing row and, when the company changes, the same field on that row's log line, in one commit. It refuses a row it cannot find, a row date that matches more than one row, a value the row already holds, a failed validate and a rejected push, and it never touches a field you did not name. The row date is YYYY-MM-DD like every other command.
+
 `abandon <url> "<reason>"` closes a claim that will not be sent: status `abandoned` with the reason, no row and no log line. It stops counting as stale and `pending` stops listing it. An abandoned claim does not block the job: `claim` accepts the same url again and replaces the abandoned file, which stays in git history.
 
 `--allow-senior` on claim records a deliberate exception (`"override": {"kind": "senior-in-family", ...}`) and only works when the title is inside a core family. CI accepts a recorded override and still fails one on a title outside both families.
