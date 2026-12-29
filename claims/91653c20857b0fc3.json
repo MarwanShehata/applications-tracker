@@ -9,9 +9,10 @@
   "description": "مهندس واجهات أمامية (React / Next.js) في ErthDev. لم يُحفظ وصف الإعلان لأن الصف أُضيف بعد وصول قرار الرفض؛ وصل الرفض بالبريد الإلكتروني في ٢٩ ديسمبر ٢٠٢٦، وتاريخ التقديم الأصلي غير معروف.",
   "letter": "",
   "letter_label": "No letter recorded",
-  "status": "sent",
+  "status": "abandoned",
   "opened": "2026-12-29T20:10:13+00:00",
   "inbox_check": "no ErthDev row existed and the lane that applied never recorded it; the rejection email is the only trace in hand.",
   "proof": "Rejection email from noreply@erthdev.com at 2026-12-29T15:00:00Z, status \"Not Selected\". No row existed for ErthDev, so this row was added after the fact with the rejection as its opening entry; the original application date is not known.",
-  "closed": "2026-12-29T20:10:13+00:00"
+  "closed": "2026-12-29T20:22:04+00:00",
+  "reason": "Row re-dated and re-pointed: the application went out on 13 Dec through the careers form, and the real posting url is the one the frontend lane supplied. Replaced by a fresh claim with both."
 }
