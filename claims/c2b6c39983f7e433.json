@@ -6,12 +6,12 @@
   "track": "ot",
   "date": "Dec 29",
   "platform": "hh.ru",
-  "description": "",
+  "description": "دعم فني ومكالمات في مركز اتصال «АльфаЛайн» لخدمة عملاء شركات الاتصالات المتنقلة. المهام: الرد على المكالمات وحل مشاكل الشبكة والحساب والفواتير. عمل عن بُعد من المنزل بالكامل — مكان هادئ وحاسوب وسماعة وإنترنت مستقر. الراتب 27-40 ألف روبل شهرياً.",
   "letter": "",
-  "letter_label": "",
-  "status": "abandoned",
-  "opened": "2026-12-29T15:01:00+00:00",
-  "inbox_check": "lane row check and 30-day search for the vacancy id and the company: nothing found; the mailbox cannot see Yandex traffic.",
-  "reason": "The lane never reported back after the claim, so the 60-minute claim window expired and validate started failing on it. Abandoned to restore a green head; if the application did go out, re-claim the url and record it - an abandoned claim no longer blocks a re-claim.",
-  "closed": "2026-12-29T19:09:55+00:00"
+  "letter_label": "Applied on hh.ru",
+  "status": "sent",
+  "opened": "2026-12-29T19:15:45+00:00",
+  "inbox_check": "lane confirmed the send at 18:02 MSK; the earlier claim was abandoned when it went quiet and is re-claimed here.",
+  "proof": "hh.ru showed \"You have applied\" at 18:02 MSK on 29 Dec 2026 for vacancy 140348979, with the Frontend-разработчик resume and the letter submitted. The lane confirmed it; the record reached the tracker later than the send.",
+  "closed": "2026-12-29T19:15:45+00:00"
 }
