@@ -75,10 +75,10 @@
   .todo li input[type=checkbox] { margin-top: 4px; flex: 0 0 auto; accent-color: #15803d; cursor: pointer; }
   .todo li input:checked + span, .todo li input:checked ~ .tl { text-decoration: line-through; opacity: .5; }
   select.status.action { background: #ea580c; color: #fff7ed; }
-  .tl { margin-top: 3px; display: flex; flex-direction: column; gap: 1px; font-size: .64rem; color: #94a3b8; line-height: 1.25; }
-  .tl-i { white-space: nowrap; }
-  .tl-i em { font-style: normal; color: #64748b; }
-  .tl-more { color: #64748b; }
+  .stl { margin-top: 3px; display: flex; flex-direction: column; gap: 1px; font-size: .64rem; color: #94a3b8; line-height: 1.25; }
+  .stl-i { white-space: nowrap; }
+  .stl-i em { font-style: normal; color: #64748b; }
+  .stl-more { color: #64748b; }
   .todo ul { gap: 7px; }
   .todo li details { background: #0f172a; border: 1px solid #24314d; border-radius: 9px; padding: 0 11px; }
   .todo li summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px 0; list-style: none; font-size: .85rem; color: #cbd5e1; line-height: 1.5; }
@@ -228,10 +228,10 @@
     var full = items.map(function(x){
       return shortStamp(x.ts) + " \u00b7 " + (LABELS[x.s] || x.s) + (x.src ? " \u00b7 " + x.src : "");
     }).join("\n");
-    return '<div class="tl" title="' + esc(full) + '">' + shown.map(function(x){
-      return '<span class="tl-i">' + esc(shortStamp(x.ts)) + " \u00b7 " + esc(LABELS[x.s] || x.s) +
+    return '<div class="stl" title="' + esc(full) + '">' + shown.map(function(x){
+      return '<span class="stl-i">' + esc(shortStamp(x.ts)) + " \u00b7 " + esc(LABELS[x.s] || x.s) +
              (x.src ? ' <em>' + esc(x.src) + "</em>" : "") + "</span>";
-    }).join("") + (extra > 0 ? '<span class="tl-i tl-more">+' + extra + " earlier</span>" : "") + "</div>";
+    }).join("") + (extra > 0 ? '<span class="stl-i stl-more">+' + extra + " earlier</span>" : "") + "</div>";
   }
   function loadHistory(){
     if (!window.fetch || !/^https?:/.test(location.protocol)) return;
