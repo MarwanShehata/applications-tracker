@@ -907,6 +907,28 @@ class StatusHistoryChecks(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("no timezone offset", out)
 
+    def test_done_can_open_the_history_with_a_later_status(self):
+        root = make_repo(self)
+        row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Found Co",
+                          "title": "Junior Front-End Developer",
+                          "url": "https://example.com/jobs/found-1", "track": "fe"}, ensure_ascii=False)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox", row)
+        self.assertEqual(code, 0, out)
+        code, out = run_apply(root, "done", "--description", "وظيفة للاختبار",
+                              "--opening-status", "rejected", "--opening-source", "email",
+                              "--applied-at", "2026-12-29T15:00:00+00:00",
+                              "https://example.com/jobs/found-1", "rejection email, row added late")
+        self.assertEqual(code, 0, out)
+        lines = self._status_lines(root)
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(lines[0][4], "rejected")
+        self.assertEqual(lines[0][5], "email")
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            rowline = [l for l in handle if l.strip().startswith("{d:") and "found-1" in l][0]
+        self.assertIn('s:"rejected"', rowline)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
     def test_done_can_stamp_the_opening_entry_with_the_send_time(self):
         root = make_repo(self)
         row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Late Co",
