@@ -625,6 +625,48 @@ class ApplyChecks(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
 
+class OutsideOverrideChecks(unittest.TestCase):
+    """An out-of-family claim needs a recorded reason, and validate enforces it."""
+
+    ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "TJM Labs",
+                      "title": "Software Engineer - Global, Remote",
+                      "url": "https://example.com/jobs/outside-1", "track": "fe",
+                      "description": "وظيفة هندسة برمجيات للاختبار"}, ensure_ascii=False)
+
+    def test_outside_title_is_refused_without_the_flag(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox", self.ROW)
+        self.assertEqual(code, 1, out)
+        self.assertIn("rejected", out)
+        self.assertEqual(claim_files(root), [])
+
+    def test_outside_claim_records_the_reason_and_validates(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox",
+                              "--allow-outside", "early-career role authorised on the posting body",
+                              self.ROW)
+        self.assertEqual(code, 0, out)
+        name = claim_files(root)[0]
+        with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
+            claim = json.load(handle)
+        self.assertEqual(claim["override"]["kind"], "outside-family")
+        self.assertIn("early-career", claim["override"]["reason"])
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+    def test_validate_rejects_an_outside_override_without_a_reason(self):
+        root = make_repo(self)
+        path = os.path.join(root, "claims", "bad0outside0abc.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"url": "https://example.com/jobs/outside-2", "company": "TJM Labs",
+                       "title": "Software Engineer - Global, Remote", "track": "fe",
+                       "date": "Dec 29", "status": "abandoned", "reason": "test",
+                       "override": {"kind": "outside-family"}}, handle)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("outside-family override without a reason", out)
+
+
 class RaceAndPushChecks(unittest.TestCase):
     ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "Race Co",
                       "title": "Junior Front-End Developer",
