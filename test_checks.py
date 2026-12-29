@@ -886,6 +886,24 @@ class AbandonChecks(unittest.TestCase):
                       "title": "Junior Front-End Developer",
                       "url": "https://example.com/jobs/getcourse-1", "track": "fe"}, ensure_ascii=False)
 
+    def test_abandoned_claim_can_be_claimed_again(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "claim", "--inbox-check",
+                              "searched inbox for company and url", self.ROW)
+        self.assertEqual(code, 0, out)
+        code, out = run_apply(root, "abandon", "https://example.com/jobs/getcourse-1",
+                              "parked on the user until the account is unblocked")
+        self.assertEqual(code, 0, out)
+        code, out = run_apply(root, "claim", "--inbox-check",
+                              "searched again before re-claiming", self.ROW)
+        self.assertEqual(code, 0, out)
+        name = claim_files(root)[0]
+        with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
+            claim = json.load(handle)
+        self.assertEqual(claim["status"], "sending")
+        self.assertIn("searched again", claim["inbox_check"])
+        self.assertNotIn("reason", claim)
+
     def test_abandon_without_a_claim_fails(self):
         root = make_repo(self)
         code, out = run_apply(root, "abandon", "https://example.com/jobs/none", "no form")
