@@ -6,10 +6,12 @@
   "track": "ot",
   "date": "Dec 29",
   "platform": "Greenhouse",
-  "description": "مدرّب ذكاء اصطناعي متخصص في البرمجة باللغة العربية، عقد عن بُعد من مصر. يناقش مهام هندسة البرمجيات مع النموذج بالعربية، ويتحقق من صحة المنطق والكود، ويقيّم استخدام اللغة، ويسجل الأخطاء القابلة للتكرار ويقترح تحسينات على الأوامر ومقاييس التقييم. يشمل العمل الخوارزميات وهياكل البيانات والتطوير الأمامي والخلفي والسحابة والأنظمة؛ الأجر ٨–٦٥ دولارًا في الساعة حسب الخبرة والموقع.",
+  "description": "مختص برمجة يتحدث العربية بطلاقة، يعمل عن بُعد من مصر كمتعاقد لتدريب نماذج الذكاء الاصطناعي. تشمل المهام محاورة النموذج في سيناريوهات هندسة البرمجيات بالعربية، تدقيق المنطق وجودة الكود واللغة، توثيق الأخطاء القابلة لإعادة الإنتاج واقتراح تحسينات للتقييم وهندسة الأوامر. تشمل الموضوعات الخوارزميات وهياكل البيانات والواجهات الأمامية والخلفية والبنية السحابية والأنظمة؛ الأجر المعلن 8–65 دولارًا للساعة ويُحدد وفق الخبرة والموقع.",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Greenhouse form",
+  "status": "sent",
   "opened": "2026-12-29T03:19:47+00:00",
-  "inbox_check": "lane found no coding-role row and no separate confirmation; the Meridial STEM row is a different posting and a different url, so this is a distinct claim."
+  "inbox_check": "lane found no coding-role row and no separate confirmation; the Meridial STEM row is a different posting and a different url, so this is a distinct claim.",
+  "proof": "Greenhouse confirmation page: \"Thank you. Your application has been submitted. We will be in touch in the next few business days.\" No confirmation number displayed. Submitted with the English frontend CV, LinkedIn and native Egyptian Arabic profile.",
+  "closed": "2026-12-29T03:24:29+00:00"
 }
