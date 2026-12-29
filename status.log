@@ -1,3 +1,6 @@
 # status.log - append-only history of application status changes
 # columns: timestamp | company | url | row_date | status | source | note
 # source says where the change came from: email, hh-chat, platform-page, call, ui, applied
+2026-12-29T17:13:00+03:00	Крит	https://hh.ru/vacancy/140245730	Dec 27	rejected	hh-chat	standard no
+2026-12-29T16:59:00+03:00	ROSSKO	https://hh.ru/vacancy/140408661	Dec 23	rejected	hh-chat	position already filled
+2026-12-29T15:27:00+03:00	Синтера	https://hh.ru/vacancy/141042617	Dec 23	rejected	hh-chat	standard no
