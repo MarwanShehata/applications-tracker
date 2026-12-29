@@ -790,6 +790,34 @@ class CorrectChecks(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("refusing to guess", out)
 
+    def test_url_change_moves_the_row_the_log_line_and_the_claim(self):
+        root = make_repo(self)
+        row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Move Co",
+                          "title": "Junior Front-End Developer",
+                          "url": "https://example.com/jobs/move-1", "track": "fe"}, ensure_ascii=False)
+        run_apply(root, "claim", "--inbox-check", "searched inbox", row)
+        code, out = run_apply(root, "done", "--description", "وظيفة للاختبار",
+                              "https://example.com/jobs/move-1", "applied on the site")
+        self.assertEqual(code, 0, out)
+        iso = datetime.date.today().isoformat()
+        code, out = run_apply(root, "correct", "https://example.com/jobs/move-1", iso,
+                              "--url", "https://example.com/jobs/move-2")
+        self.assertEqual(code, 0, out)
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertIn("move-2", text)
+        self.assertNotIn("move-1", text)
+        with open(os.path.join(root, "submissions.log"), encoding="utf-8") as handle:
+            log = handle.read()
+        self.assertIn("move-2", log)
+        self.assertNotIn("move-1", log)
+        name = claim_files(root)[0]
+        with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
+            claim = json.load(handle)
+        self.assertEqual(claim["url"], "https://example.com/jobs/move-2")
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
     def test_a_failed_validate_leaves_the_files_untouched(self):
         root = make_repo(self)
         url, company, row_date = self._first_backfill(root)
