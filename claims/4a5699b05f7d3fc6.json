@@ -9,7 +9,9 @@
   "description": "",
   "letter": "",
   "letter_label": "",
-  "status": "sending",
+  "status": "sent",
   "opened": "2026-12-29T03:30:05+00:00",
-  "inbox_check": "lane searched Gmail and Outlook for TSMG, this title and this url: no prior application found; the only hit was an unrelated 2025 LinkedIn alert."
+  "inbox_check": "lane searched Gmail and Outlook for TSMG, this title and this url: no prior application found; the only hit was an unrelated 2025 LinkedIn alert.",
+  "proof": "Lever confirmation page said \"Application submitted!\" No confirmation number displayed. Applied with the TSMG copy of the approved English frontend CV, Cairo location, LinkedIn/GitHub/portfolio links, and a short factual comment about software work plus Clickworker Arabic UHRS evaluation. Required data-processing consent agreed; training marketing declined.",
+  "closed": "2026-12-29T03:36:33+00:00"
 }
