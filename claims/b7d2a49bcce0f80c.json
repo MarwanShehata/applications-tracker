@@ -8,8 +8,10 @@
   "platform": "Ashby",
   "description": "مساهم تدريب بيانات الذكاء الاصطناعي بالعربية المصرية، عقد عن بُعد من مصر. تشمل المهام تقييم مخرجات الذكاء الاصطناعي، تصحيح النصوص، مراجعة الوسائط وتسجيل الصوت عند الحاجة، مع تعليقات منظمة ومعايرة للجودة. ساعات العمل مرنة ومتقطعة؛ غالبًا تحتاج المهام المتاحة ساعتين يوميًا أو ١٠ ساعات أسبوعيًا، ولا يحدد الإعلان أجرًا أو يضمن ساعات.",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Application form",
+  "status": "sent",
   "opened": "2026-12-29T03:19:47+00:00",
-  "inbox_check": "lane checked the tracker and both inboxes: no prior LILT row, no prior mail, and no ashbyhq lilt-production url in data.js (the form's 90-day reapply warning is therefore clear)."
+  "inbox_check": "lane checked the tracker and both inboxes: no prior LILT row, no prior mail, and no ashbyhq lilt-production url in data.js (the form's 90-day reapply warning is therefore clear).",
+  "proof": "Ashby confirmation page: \"Your application was successfully submitted. We'll contact you if there are next steps.\" No confirmation number displayed. Submitted with the English frontend CV, LinkedIn and native Egyptian Arabic profile (Clickworker Arabic UHRS search relevance since Oct 2024).",
+  "closed": "2026-12-29T03:21:36+00:00"
 }
