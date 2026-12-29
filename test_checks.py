@@ -664,6 +664,30 @@ class OutsideOverrideChecks(unittest.TestCase):
         code, out = run_in(root, "validate")
         self.assertEqual(code, 0, out)
 
+    def test_done_honours_the_recorded_outside_override(self):
+        root = make_repo(self)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox",
+                              "--allow-outside", "early-career role authorised on the posting body",
+                              self.ROW)
+        self.assertEqual(code, 0, out)
+        before_rows = rows_in(root)
+        code, out = run_apply(root, "done", "--description", "وظيفة هندسة برمجيات للاختبار",
+                              "https://example.com/jobs/outside-1", "submitted on the site form")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(rows_in(root), before_rows + 1, out)
+        name = claim_files(root)[0]
+        with open(os.path.join(root, "claims", name), encoding="utf-8") as handle:
+            claim = json.load(handle)
+        self.assertEqual(claim["status"], "sent")
+
+    def test_done_still_refuses_an_outside_title_without_an_override(self):
+        root = make_repo(self)
+        code, out = run_in(root, "submit", "--title", "Software Engineer - Global, Remote",
+                           "--company", "TJM Labs", "--url", "https://example.com/jobs/outside-3",
+                           "--track", "fe", "--description", "وظيفة هندسة برمجيات للاختبار")
+        self.assertEqual(code, 1, out)
+        self.assertIn("rejected", out)
+
     def test_validate_rejects_an_outside_override_without_a_reason(self):
         root = make_repo(self)
         path = os.path.join(root, "claims", "bad0outside0abc.json")
