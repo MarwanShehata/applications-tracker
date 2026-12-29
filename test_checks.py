@@ -799,6 +799,132 @@ class CorrectChecks(unittest.TestCase):
         self.assertEqual(self._row(root, url), before)
 
 
+class StatusHistoryChecks(unittest.TestCase):
+    """Every status change carries its timestamp, and validate holds the history honest."""
+
+    def _first_backfill(self, root):
+        with open(os.path.join(root, "submissions.log"), encoding="utf-8") as handle:
+            for line in handle:
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) >= 8 and parts[7] == "backfill":
+                    return parts[3], parts[1], parts[5]
+        return None, None, None
+
+    def _iso(self, row_date):
+        parsed = datetime.datetime.strptime(row_date, "%b %d")
+        return "2026-%02d-%02d" % (parsed.month, parsed.day)
+
+    def _status_lines(self, root):
+        path = os.path.join(root, "status.log")
+        if not os.path.exists(path):
+            return []
+        with open(path, encoding="utf-8") as handle:
+            return [line.rstrip("\n").split("\t") for line in handle
+                    if line.strip() and not line.startswith("#")]
+
+    def test_status_change_appends_a_timestamped_line_and_moves_the_row(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        code, out = run_apply(root, "status", url, self._iso(row_date), "replied",
+                              "--source", "email", "--note", "acknowledgement from the recruiter")
+        self.assertEqual(code, 0, out)
+        lines = self._status_lines(root)
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(lines[0][4], "replied")
+        self.assertEqual(lines[0][5], "email")
+        self.assertIn("acknowledgement", lines[0][6])
+        self.assertRegex(lines[0][0], r"^\d{4}-\d{2}-\d{2}T")
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            row = [l for l in handle if l.strip().startswith("{d:") and url in l][0]
+        self.assertIn('s:"replied"', row)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+    def test_unknown_status_is_refused(self):
+        root = make_repo(self)
+        url, _company, row_date = self._first_backfill(root)
+        code, out = run_apply(root, "status", url, self._iso(row_date), "ghosted-forever",
+                              "--source", "email")
+        self.assertEqual(code, 1, out)
+        self.assertIn("not one of", out)
+
+    def test_missing_source_is_refused(self):
+        root = make_repo(self)
+        url, _company, row_date = self._first_backfill(root)
+        code, out = run_apply(root, "status", url, self._iso(row_date), "replied")
+        self.assertEqual(code, 1, out)
+        self.assertIn("source", out)
+
+    def test_setting_the_status_the_row_already_has_is_refused(self):
+        root = make_repo(self)
+        url, _company, row_date = self._first_backfill(root)
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            row = [l for l in handle if l.strip().startswith("{d:") and url in l][0]
+        current = re.search(r's:"([^"]*)"', row).group(1)
+        code, out = run_apply(root, "status", url, self._iso(row_date), current,
+                              "--source", "email")
+        self.assertEqual(code, 1, out)
+        self.assertIn("already", out)
+
+    def test_a_status_line_for_a_missing_row_fails_validate(self):
+        root = make_repo(self)
+        with open(os.path.join(root, "status.log"), "w", encoding="utf-8") as handle:
+            handle.write("2026-12-29T10:00:00+03:00\tNobody Ltd\thttps://example.com/jobs/none\tDec 29\t"
+                         "replied\temail\t\n")
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("no row for", out)
+
+    def test_a_row_whose_status_disagrees_with_the_history_fails_validate(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        with open(os.path.join(root, "status.log"), "w", encoding="utf-8") as handle:
+            handle.write("2026-12-29T10:00:00+03:00\t%s\t%s\t%s\treplied\temail\t\n"
+                         % (company, url, row_date))
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("does not match the last status line", out)
+
+    def test_out_of_order_timestamps_fail_validate(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        with open(os.path.join(root, "status.log"), "w", encoding="utf-8") as handle:
+            handle.write("2026-12-29T12:00:00+03:00\t%s\t%s\t%s\treplied\temail\t\n"
+                         % (company, url, row_date))
+            handle.write("2026-12-29T09:00:00+03:00\t%s\t%s\t%s\tinterview\tcall\t\n"
+                         % (company, url, row_date))
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("earlier than the entry before it", out)
+
+    def test_a_timestamp_without_an_offset_fails_validate(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        with open(os.path.join(root, "status.log"), "w", encoding="utf-8") as handle:
+            handle.write("2026-12-29T10:00:00\t%s\t%s\t%s\treplied\temail\t\n"
+                         % (company, url, row_date))
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("no timezone offset", out)
+
+    def test_done_opens_the_history_with_the_applied_entry(self):
+        root = make_repo(self)
+        row = json.dumps({"date": datetime.date.today().isoformat(), "company": "History Co",
+                          "title": "Junior Front-End Developer",
+                          "url": "https://example.com/jobs/history-1", "track": "fe"}, ensure_ascii=False)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox", row)
+        self.assertEqual(code, 0, out)
+        code, out = run_apply(root, "done", "--description", "وظيفة للاختبار",
+                              "https://example.com/jobs/history-1", "applied on the site")
+        self.assertEqual(code, 0, out)
+        lines = self._status_lines(root)
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(lines[0][4], "pending")
+        self.assertEqual(lines[0][5], "applied")
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+
 class RaceAndPushChecks(unittest.TestCase):
     ROW = json.dumps({"date": datetime.date.today().isoformat(), "company": "Race Co",
                       "title": "Junior Front-End Developer",
