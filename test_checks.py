@@ -907,6 +907,33 @@ class StatusHistoryChecks(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("no timezone offset", out)
 
+    def test_done_can_stamp_the_opening_entry_with_the_send_time(self):
+        root = make_repo(self)
+        row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Late Co",
+                          "title": "Junior Front-End Developer",
+                          "url": "https://example.com/jobs/late-1", "track": "fe"}, ensure_ascii=False)
+        code, out = run_apply(root, "claim", "--inbox-check", "searched inbox", row)
+        self.assertEqual(code, 0, out)
+        code, out = run_apply(root, "done", "--description", "وظيفة للاختبار",
+                              "--applied-at", "2026-12-29T18:02:00+03:00",
+                              "https://example.com/jobs/late-1", "applied on the site")
+        self.assertEqual(code, 0, out)
+        lines = self._status_lines(root)
+        self.assertEqual(lines[0][0], "2026-12-29T18:02:00+03:00")
+        self.assertEqual(lines[0][5], "applied")
+
+    def test_done_refuses_a_bad_applied_at(self):
+        root = make_repo(self)
+        row = json.dumps({"date": datetime.date.today().isoformat(), "company": "Late Co",
+                          "title": "Junior Front-End Developer",
+                          "url": "https://example.com/jobs/late-2", "track": "fe"}, ensure_ascii=False)
+        run_apply(root, "claim", "--inbox-check", "searched inbox", row)
+        code, out = run_apply(root, "done", "--description", "وظيفة للاختبار",
+                              "--applied-at", "yesterday",
+                              "https://example.com/jobs/late-2", "applied on the site")
+        self.assertEqual(code, 1, out)
+        self.assertIn("ISO 8601", out)
+
     def test_done_opens_the_history_with_the_applied_entry(self):
         root = make_repo(self)
         row = json.dumps({"date": datetime.date.today().isoformat(), "company": "History Co",
