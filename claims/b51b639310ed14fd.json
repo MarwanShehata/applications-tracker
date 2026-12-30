@@ -1,0 +1,23 @@
+{
+  "url": "https://hh.ru/vacancy/138604967",
+  "url_key": "https://hh.ru/vacancy/138604967",
+  "company": "ЦНИИ РТК",
+  "title": "Инженер 2 категории (нормоконтроль)",
+  "track": "me",
+  "date": "Dec 30",
+  "platform": "hh.ru",
+  "description": "وظيفة مهندس من الفئة الثانية (مراقبة معايير الوثائق الفنية) في ЦНИИ РТК في سان بطرسبرغ، براتب من 100 ألف روبل بعد الضريبة. المهام: مراجعة وثائق التصميم والتحقق من مطابقتها للمعايير، والعمل مع فريق التصميم. المطلوب خبرة في التصميم الميكانيكي وSolidWorks، والإعلان منشور في 21 ديسمبر.",
+  "letter": "",
+  "letter_label": "Russian cover letter",
+  "status": "sent",
+  "opened": "2026-12-30T04:24:42+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "the application genuinely went out: hh shows it applied with the Инженер-конструктор resume and a letter; the title is a second-category (not junior) mechanical design role, so the gate cannot place it in the junior families and the record still has to exist",
+    "title_as_posted": "Инженер 2 категории (нормоконтроль)",
+    "fit_bucket": "rejected"
+  },
+  "inbox_check": "no prior mail for this company or url was found; the evidence is the hh confirmation",
+  "proof": "hh shows the application submitted for this vacancy with the Инженер-конструктор resume and a Russian cover letter",
+  "closed": "2026-12-30T04:24:42+00:00"
+}
