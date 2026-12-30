@@ -2,6 +2,7 @@
 // s: pending | replied | comp | interview | accepted | archived | rejected
 // t: fe (frontend) | me (mechanical) | ot (other)
 window.APPS = [
+  {d:"Dec 30",p:"hh.ru",c:"Мир технологий",r:"Frontend-разработчик (React/Next.js)",ar:"وظيفة مطور فرونت إند (React وNext.js) في شركة «Мир технологий»، عن بُعد بالكامل وبدوام كامل. العمل على واجهات React وTypeScript وNext.js مع بناء مكونات قابلة لإعادة الاستخدام وربطها بواجهات API. الشركة نشرت الإعلان في 28 ديسمبر.",cl:"Russian cover letter (portfolio link)",u:"https://hh.ru/vacancy/141133624",s:"pending",t:"fe"},
   {d:"Dec 30",p:"Company site",c:"ИТ Контакт",r:"Специалист клиентской поддержки / Customer Support, Junior",ar:"وظيفة أخصائي دعم عملاء (Customer Support, Junior) في ИТ Контакт، قُدِّم الطلب عبر نموذج التوظيف على موقع الشركة وظهر تأكيد الإرسال على الشاشة.",cl:"Company form",u:"https://itcontact.ru/vacancies/",s:"pending",t:"ot"},
   {d:"Dec 30",p:"Email",c:"Лартех",r:"Стажировка / Junior",ar:"وظيفة تدريب أو مستوى مبتدئ في Лартех، قُدِّم طلب مباشر (unsolicited) بالبريد الإلكتروني إلى بريد الشركة، ولا يوجد إعلان وظيفة منشور.",cl:"Email application",u:"https://lar.tech/",s:"pending",t:"fe"},
   {d:"Dec 30",p:"Email",c:"НТЦ ПРОТЕЙ",r:"Junior разработчик",ar:"وظيفة مطوّر مبتدئ (junior) في НТЦ ПРОТЕЙ، قُدِّم طلب مباشر (unsolicited) بالبريد الإلكتروني إلى بريد الشركة، ولا يوجد إعلان وظيفة منشور.",cl:"Email application",u:"https://protei.ru/",s:"pending",t:"fe"},

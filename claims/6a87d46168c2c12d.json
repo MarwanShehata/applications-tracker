@@ -8,8 +8,10 @@
   "platform": "hh.ru",
   "description": "وظيفة مطور فرونت إند (React وNext.js) في شركة «Мир технологий»، عن بُعد بالكامل وبدوام كامل. العمل على واجهات React وTypeScript وNext.js مع بناء مكونات قابلة لإعادة الاستخدام وربطها بواجهات API. الشركة نشرت الإعلان في 28 ديسمبر.",
   "letter": "",
-  "letter_label": "",
-  "status": "sending",
+  "letter_label": "Russian cover letter (portfolio link)",
+  "status": "sent",
   "opened": "2026-12-30T03:38:33+00:00",
-  "inbox_check": "the hh lane searched the mailbox for this company and url: no prior mail for this job"
+  "inbox_check": "the hh lane searched the mailbox for this company and url: no prior mail for this job",
+  "proof": "hh shows the application submitted for this vacancy with the Frontend-разработчик resume and the letter attached, portfolio link included; the lane confirmed it on hh on 30 Dec",
+  "closed": "2026-12-30T03:39:39+00:00"
 }
