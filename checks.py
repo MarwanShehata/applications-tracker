@@ -159,6 +159,39 @@ def status_log_path():
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), STATUS_LOG)
 
 
+STATUS_STRAY_RE = re.compile(r"^status \(\d+\)\.log$")
+
+
+def _stray_status_logs():
+    """Files anywhere in the tree named like a renamed status.log ('status (2).log')."""
+    root = os.path.dirname(os.path.abspath(__file__))
+    found = []
+    for base, dirs, files in os.walk(root):
+        dirs[:] = [name for name in dirs if name not in (".git", "__pycache__")]
+        for name in files:
+            if STATUS_STRAY_RE.match(name):
+                found.append(os.path.relpath(os.path.join(base, name), root))
+    return sorted(found)
+
+
+def _previous_status_entry_count():
+    """Entries in status.log at the newest earlier commit that still had the file.
+
+    Walks back past commits that deleted the file, so a delete followed by a short
+    re-add cannot hide lost history. None when no earlier commit has the file.
+    """
+    revs = _git("rev-list", "--max-count=30", "HEAD")
+    if revs.returncode != 0:
+        return None
+    for sha in revs.stdout.split()[1:]:
+        shown = _git("show", "%s:%s" % (sha, STATUS_LOG))
+        if shown.returncode != 0:
+            continue
+        return sum(1 for line in shown.stdout.splitlines()
+                   if line.strip() and not line.startswith("#"))
+    return None
+
+
 def read_status_log():
     """Every status-change line as (line number, columns); comments and blanks skipped."""
     path = status_log_path()
@@ -808,6 +841,17 @@ def check_validate():
                     fields.get("d", "").strip())] = fields.get("s", "")
 
     status_entries = read_status_log()
+    if not os.path.exists(status_log_path()):
+        problems.append("status.log is missing (the status history is gone)")
+    elif not status_entries:
+        problems.append("status.log has no entries")
+    else:
+        previous_entries = _previous_status_entry_count()
+        if previous_entries is not None and len(status_entries) < previous_entries:
+            problems.append("status.log has %d entries but the previous commit had %d "
+                            "(history was lost)" % (len(status_entries), previous_entries))
+    for stray in _stray_status_logs():
+        problems.append("%s: stray status log file (an upload landed under the wrong name)" % stray)
     latest_status = {}
     last_stamp = {}
     for number, parts in status_entries:

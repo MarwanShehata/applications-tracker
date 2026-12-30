@@ -387,6 +387,19 @@ def seed_tracker_files(seed):
             kept_rows.append(line)
     with open(os.path.join(seed, "data.js"), "w", encoding="utf-8") as handle:
         handle.writelines(kept_rows)
+    status_source = os.path.join(HERE, "status.log")
+    if os.path.exists(status_source):
+        kept_status = []
+        with open(status_source, encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip() or line.startswith("#"):
+                    kept_status.append(line)
+                    continue
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) >= 4 and parts[2] in backfill_urls:
+                    kept_status.append(line if line.endswith("\n") else line + "\n")
+        with open(os.path.join(seed, "status.log"), "w", encoding="utf-8") as handle:
+            handle.writelines(kept_status)
 
 
 def make_repo(testcase, rejecting=False):
@@ -865,13 +878,16 @@ class StatusHistoryChecks(unittest.TestCase):
         parsed = datetime.datetime.strptime(row_date, "%b %d")
         return "2026-%02d-%02d" % (parsed.month, parsed.day)
 
-    def _status_lines(self, root):
+    def _status_lines(self, root, url=None):
         path = os.path.join(root, "status.log")
         if not os.path.exists(path):
             return []
         with open(path, encoding="utf-8") as handle:
-            return [line.rstrip("\n").split("\t") for line in handle
-                    if line.strip() and not line.startswith("#")]
+            lines = [line.rstrip("\n").split("\t") for line in handle
+                     if line.strip() and not line.startswith("#")]
+        if url is not None:
+            lines = [parts for parts in lines if len(parts) > 2 and parts[2] == url]
+        return lines
 
     def test_status_change_appends_a_timestamped_line_and_moves_the_row(self):
         root = make_repo(self)
@@ -879,7 +895,7 @@ class StatusHistoryChecks(unittest.TestCase):
         code, out = run_apply(root, "status", url, self._iso(row_date), "replied",
                               "--source", "email", "--note", "acknowledgement from the recruiter")
         self.assertEqual(code, 0, out)
-        lines = self._status_lines(root)
+        lines = self._status_lines(root, url)
         self.assertEqual(len(lines), 1)
         self.assertEqual(lines[0][4], "replied")
         self.assertEqual(lines[0][5], "email")
@@ -913,8 +929,7 @@ class StatusHistoryChecks(unittest.TestCase):
                               "--note", "backfilled from the employer message")
         self.assertEqual(code, 0, out)
         lines = self._status_lines(root)
-        self.assertEqual(len(lines), 1)
-        self.assertEqual(lines[0][0], "2026-12-20T09:00:00+03:00")
+        self.assertEqual(lines[-1][0], "2026-12-20T09:00:00+03:00")
         with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
             after_row = [l for l in handle if l.strip().startswith("{d:") and url in l][0]
         self.assertEqual(before_row, after_row)
@@ -932,7 +947,7 @@ class StatusHistoryChecks(unittest.TestCase):
                               "--source", "email", "--at", "2026-12-20T09:00:00+03:00")
         self.assertEqual(code, 1, out)
         self.assertIn("does not change a row's status", out)
-        self.assertEqual(self._status_lines(root), [])
+        self.assertEqual(self._status_lines(root, url), [])
 
     def test_history_needs_a_timestamp(self):
         root = make_repo(self)
@@ -1020,7 +1035,7 @@ class StatusHistoryChecks(unittest.TestCase):
                               "--applied-at", "2026-12-29T15:00:00+00:00",
                               "https://example.com/jobs/found-1", "rejection email, row added late")
         self.assertEqual(code, 0, out)
-        lines = self._status_lines(root)
+        lines = self._status_lines(root, "https://example.com/jobs/found-1")
         self.assertEqual(len(lines), 1)
         self.assertEqual(lines[0][4], "rejected")
         self.assertEqual(lines[0][5], "email")
@@ -1041,7 +1056,8 @@ class StatusHistoryChecks(unittest.TestCase):
                               "--applied-at", "2026-12-29T18:02:00+03:00",
                               "https://example.com/jobs/late-1", "applied on the site")
         self.assertEqual(code, 0, out)
-        lines = self._status_lines(root)
+        lines = self._status_lines(root, "https://example.com/jobs/late-1")
+        self.assertEqual(len(lines), 1)
         self.assertEqual(lines[0][0], "2026-12-29T18:02:00+03:00")
         self.assertEqual(lines[0][5], "applied")
 
@@ -1067,7 +1083,7 @@ class StatusHistoryChecks(unittest.TestCase):
         code, out = run_apply(root, "done", "--description", "وظيفة للاختبار",
                               "https://example.com/jobs/history-1", "applied on the site")
         self.assertEqual(code, 0, out)
-        lines = self._status_lines(root)
+        lines = self._status_lines(root, "https://example.com/jobs/history-1")
         self.assertEqual(len(lines), 1)
         self.assertEqual(lines[0][4], "pending")
         self.assertEqual(lines[0][5], "applied")
@@ -1434,6 +1450,49 @@ class ValidateChecks(unittest.TestCase):
         code, out = run_in(root, "validate")
         self.assertEqual(code, 1, out)
         self.assertIn("description (ar) is empty", out)
+
+    def test_missing_status_log_fails(self):
+        root = make_repo(self)
+        os.remove(os.path.join(root, "status.log"))
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("status.log is missing", out)
+
+    def test_empty_status_log_fails(self):
+        root = make_repo(self)
+        path = os.path.join(root, "status.log")
+        with open(path, encoding="utf-8") as handle:
+            header = [line for line in handle if line.startswith("#")]
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.writelines(header)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("status.log has no entries", out)
+
+    def test_status_log_losing_entries_fails(self):
+        root = make_repo(self)
+        path = os.path.join(root, "status.log")
+        with open(path, encoding="utf-8") as handle:
+            lines = handle.readlines()
+        entries = [i for i, line in enumerate(lines)
+                   if line.strip() and not line.startswith("#")]
+        self.assertGreaterEqual(len(entries), 2, "the fixture needs two status entries")
+        dropped = lines.pop(entries[-1])
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.writelines(lines)
+        g(root, "commit", "-qam", "drop one status entry")
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("history was lost", out)
+        self.assertIn("previous commit had", out)
+
+    def test_stray_status_log_file_fails(self):
+        root = make_repo(self)
+        shutil.copy(os.path.join(root, "status.log"), os.path.join(root, "status (2).log"))
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 1, out)
+        self.assertIn("stray status log file", out)
+        self.assertIn("status (2).log", out)
 
     def test_row_with_an_email_fails(self):
         root = make_repo(self)
