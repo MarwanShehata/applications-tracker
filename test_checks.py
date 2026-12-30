@@ -22,6 +22,14 @@ DATA = os.path.join(HERE, "data.js")
 
 PARTISIA_URL = "https://jobs.ashbyhq.com/partisiablockchain/7fc355e5-6020-4386-bd3c-d95d66149b08"
 
+# The real addresses, and one-letter variants built here on purpose: the gate has to
+# reject a near miss, but the repo must never hold a wrong address anyone can copy.
+PORTFOLIO_HOST = "marwanshehata.is-a.dev"
+GITHUB_HANDLE = "MarwanShehata"
+MISSPELT_PORTFOLIO = "https://" + PORTFOLIO_HOST.replace("shehata", "shahata") + "/"
+MISSPELT_GITHUB = "https://github.com/" + GITHUB_HANDLE.lower().replace("shehata", "shahata")
+MISSPELT_LINKEDIN = "https://www.linkedin.com/in/" + GITHUB_HANDLE.replace("Shehata", "Shahata")
+
 
 def run(*args):
     proc = subprocess.run([sys.executable, CHECKS] + list(args),
@@ -43,12 +51,12 @@ def row_json(**overrides):
 
 class UrlChecks(unittest.TestCase):
     def test_misspelt_portfolio_fails(self):
-        code, out = run("url", "https://marwanshahata.is-a.dev/")
+        code, out = run("url", MISSPELT_PORTFOLIO)
         self.assertEqual(code, 1, out)
-        self.assertIn("marwanshehata.is-a.dev", out)
+        self.assertIn(PORTFOLIO_HOST, out)
 
     def test_misspelt_linkedin_fails_with_character_diff(self):
-        code, out = run("url", "https://www.linkedin.com/in/MarwanShahata")
+        code, out = run("url", MISSPELT_LINKEDIN)
         self.assertEqual(code, 1, out)
         self.assertIn("MarwanShehata", out)
         self.assertIn("^", out)
@@ -332,7 +340,7 @@ class EmailChecks(unittest.TestCase):
         self.assertIn("ГОСТ", out)
 
     def test_foreign_url_fails(self):
-        path = self._write("Портфолио: https://marwanshahata.is-a.dev/\n")
+        path = self._write("Портфолио: " + MISSPELT_PORTFOLIO + "\n")
         code, out = run("email", path)
         self.assertEqual(code, 1, out)
         self.assertIn("line 1", out)
@@ -534,7 +542,7 @@ class SubmitChecks(unittest.TestCase):
         root = make_repo(self)
         code, out = run_in(root, "submit", "--title", "Frontend Developer", "--company", "Acme",
                            "--url", "https://example.com/jobs/3", "--track", "fe",
-                           "--link", "https://github.com/marwanshahata")
+                           "--link", MISSPELT_GITHUB)
         self.assertEqual(code, 1, out)
         self.assertIn("canonical", out)
 
