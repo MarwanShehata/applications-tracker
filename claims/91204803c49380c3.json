@@ -1,0 +1,23 @@
+{
+  "url": "https://wuzzuf.net/jobs/p/vrn3xoqjkp3g-mid-level-backend-engineer-nodejs-nestjs-confidential-company-cairo-egypt",
+  "url_key": "https://wuzzuf.net/jobs/p/vrn3xoqjkp3g-mid-level-backend-engineer-nodejs-nestjs-confidential-company-cairo-egypt",
+  "company": "confidential Company",
+  "title": "Mid-level Backend Engineer (Node.js & NestJS)",
+  "track": "ot",
+  "date": "Dec 30",
+  "platform": "Wuzzuf",
+  "description": "وظيفة مهندس باك إند متوسط الخبرة (Node.js وNestJS) في شركة تعلن عن نفسها باسم confidential Company، بالقاهرة، بدوام كامل وعن بُعد، وخبرة من 2 إلى 4 سنوات، والراتب غير معلن. المهام: بناء وصيانة خدمات على منصة microservices بـ Node.js وNestJS تتواصل عبر RabbitMQ وتعمل في Docker وتخدم عملاء ويب وموبايل في السعودية والخليج، وتسليم ميزات كاملة داخل معمارية قائمة، واستخدام أدوات تطوير بالذكاء الاصطناعي يوميًا.",
+  "letter": "",
+  "letter_label": "Wuzzuf application",
+  "status": "sent",
+  "opened": "2026-12-30T07:55:32+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "the application genuinely went out, the Wuzzuf page shows Applied; the title is a mid-level Node.js backend role, outside both the frontend and mechanical families, and it is recorded as other work",
+    "title_as_posted": "Mid-level Backend Engineer (Node.js & NestJS)",
+    "fit_bucket": "rejected"
+  },
+  "inbox_check": "the Wuzzuf applications page for this job shows Applied; no mailbox message for it was found",
+  "proof": "the Wuzzuf applications page shows this application as Applied",
+  "closed": "2026-12-30T07:55:33+00:00"
+}
