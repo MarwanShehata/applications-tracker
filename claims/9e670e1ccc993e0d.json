@@ -1,0 +1,17 @@
+{
+  "url": "https://www.infotecs.ru/",
+  "url_key": "https://www.infotecs.ru",
+  "company": "ИнфоТеКС",
+  "title": "Стажировка (frontend)",
+  "track": "fe",
+  "date": "Dec 30",
+  "platform": "Email",
+  "description": "شركة ИнфоТеКС (أمن معلومات روسية) — استمارة على بريد برنامج التدريب المذكور في صفحة التدريب الخاصة بهم للالتحاق بتدريب frontend بدوام ٢٠ ساعة أسبوعياً، مع السيرة الذاتية للفرونت إند وطلب معرفة الدفعة المتاحة.",
+  "letter": "",
+  "letter_label": "Russian letter (internship programme)",
+  "status": "sent",
+  "opened": "2026-12-30T13:00:32+00:00",
+  "inbox_check": "searched the connected Gmail for the company name and the role title: nothing about this application; the send was confirmed by the user (Sent folder / confirmation screen)",
+  "proof": "sent from his Outlook to the internship programme address on their own page, verified in the Sent folder (user report)",
+  "closed": "2026-12-30T13:00:32+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfKXUsqO3650OUV2_7CGLDAgX8kIfKzz2o60tjLwlHbhxeuLg/viewform",
+  "url_key": "https://docs.google.com/forms/d/e/1FAIpQLSfKXUsqO3650OUV2_7CGLDAgX8kIfKzz2o60tjLwlHbhxeuLg/viewform",
+  "company": "MoniSa Enterprise",
+  "title": "Engineering Expert (Mechanical or Electrical, industry design)",
+  "track": "me",
+  "date": "Dec 30",
+  "platform": "Direct application by Google Form",
+  "description": "إعلان من شركة MoniSa Enterprise (مورّد بيانات تدريب AI، أودايبور، الهند) لوظيفة Engineering Expert عن بُعد بعقد يصل إلى ١٢ أسبوعاً، ٢٠ أو ٤٠ ساعة أسبوعياً مع تعامل أربع ساعات يومياً مع توقيت المحيط الهادئ، لكتابة مسائل هندسية ميكانيكية/كهربائية تُحل ببرامج المحاكاة وتُستخدم في تدريب أنظمة AI. الأجر ١٧٫٧ دولاراً في الساعة، ومصر من الدول المؤهلة، والتقديم عبر فورم جوجل ثم مراجعة الملف ثم مقابلة.",
+  "letter": "",
+  "letter_label": "Google Form application",
+  "status": "sent",
+  "opened": "2026-12-30T12:59:23+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "mechanical/electrical engineering subject-matter role for AI training data, mechanical track per the user",
+    "title_as_posted": "Engineering Expert (Mechanical or Electrical, industry design)",
+    "fit_bucket": "rejected"
+  },
+  "inbox_check": "searched the connected Gmail for the company name and the role title: nothing about this application; the submission was confirmed on the form's own confirmation screen",
+  "proof": "Google Form returned a confirmation screen (Ответ записан); user report",
+  "closed": "2026-12-30T12:59:23+00:00"
+}
