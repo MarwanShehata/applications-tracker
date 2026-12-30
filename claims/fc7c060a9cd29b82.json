@@ -9,7 +9,7 @@
   "description": "فرصة مهندس برمجيات عن بُعد لدى Vetto لبناء منصة داخلية وخطوط معالجة وأدوات لقياس جودة بيانات تدريب الذكاء الاصطناعي؛ تتطلب خبرة في الواجهة والخلفية وقواعد البيانات.",
   "letter": "",
   "letter_label": "No cover letter requested",
-  "status": "sending",
+  "status": "sent",
   "opened": "2026-12-30T13:55:23+00:00",
   "override": {
     "kind": "outside-family",
@@ -17,5 +17,7 @@
     "title_as_posted": "Software Engineer",
     "fit_bucket": "rejected"
   },
-  "inbox_check": "Post-submission duplicate check: searched the connected Microsoft inbox for Vetto and Software Engineer; no matching messages. The claim and tracker row were recorded after submission as a late tracking entry."
+  "inbox_check": "Post-submission duplicate check: searched the connected Microsoft inbox for Vetto and Software Engineer; no matching messages. The claim and tracker row were recorded after submission as a late tracking entry.",
+  "proof": "Application submitted successfully at 2026-12-30T16:48:33+03:00; the confirmation page said the application was received.",
+  "closed": "2026-12-30T13:58:16+00:00"
 }
