@@ -1,0 +1,455 @@
+# status.log - append-only history of application status changes
+# columns: timestamp | company | url | row_date | status | source | note
+# source says where the change came from: email, hh-chat, platform-page, call, ui, applied
+2026-12-29T17:13:00+03:00	Крит	https://hh.ru/vacancy/140245730	Dec 27	rejected	hh-chat	standard no
+2026-12-29T16:59:00+03:00	ROSSKO	https://hh.ru/vacancy/140408661	Dec 23	rejected	hh-chat	position already filled
+2026-12-29T15:27:00+03:00	Синтера	https://hh.ru/vacancy/141042617	Dec 23	rejected	hh-chat	standard no
+2026-12-29T21:26:00+03:00	Интеллектуальные Стройрешения	https://hh.ru/vacancy/140114980	Dec 23	rejected	hh-chat	finalists already chosen
+2026-12-29T18:32:00+03:00	VK	https://hh.ru/vacancy/140276058	Dec 28	rejected	hh-chat	standard no
+2026-12-29T18:17:00+03:00	Gear Games	https://hh.ru/vacancy/138846561	Dec 23	rejected	hh-chat	not proceeding
+2026-12-29T18:02:00+03:00	Контакт-центр АльфаЛайн	https://hh.ru/vacancy/140348979	Dec 29	pending	applied	row recorded when the application was sent
+2026-12-13T11:35:08+03:00	ErthDev	https://www.erthdev.com/en/careers/react-nextjs-frontend-engineer	Dec 13	pending	careers form	first known event for this application
+2026-12-29T15:00:44+00:00	ErthDev	https://www.erthdev.com/en/careers/react-nextjs-frontend-engineer	Dec 13	rejected	email	Not Selected
+2026-12-10T11:40:00+03:00	Idea Platform	https://career.habr.com/vacancies/1000170174	Dec 10	pending	habr response	first known event for this application
+2026-12-13T11:37:00+03:00	СПЕЦПО	https://career.habr.com/vacancies/1000169823	Dec 13	pending	habr response	first known event for this application
+2026-12-29T11:06:35+03:00	Wassel	https://www.bayt.com/en/saudi-arabia/jobs/full-stack-developer-5515552/	Dec 29	pending	platform page	Bayt confirmation of the application, from the international lane
+2026-12-29T00:00:00+03:00	Банк ВТБ (ПАО)	https://hh.ru/vacancy/141125729	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	Спорт Групп	https://hh.ru/vacancy/141123389	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	Система Геткурс	https://hh.ru/vacancy/134448870	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	Прайм Финанс	https://hh.ru/vacancy/140354647	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	Первый Бит	https://hh.ru/vacancy/140408162	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	Центр Производства Одежды	https://hh.ru/vacancy/141125980	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	NM Technologies HK Limited	https://hh.ru/vacancy/140024672	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	RWS TrainAI	https://jobs.lever.co/rws/f4e3ba40-dc02-4f86-a88a-9cc7e7891ede	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	Priberry	https://www.insiderone.in/jobs/ai-evaluation-specialist-arabic-egypt-at-priberry-remote-f8ca7190-c3f3-4193-bc90-8f70d99d87a3	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	TSMG	https://jobs.lever.co/tsmg/656b4af1-e142-4eb1-98fd-da5e1bff0459	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	Meridial	https://job-boards.eu.greenhouse.io/agency/jobs/4606938101	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	LILT (Production)	https://jobs.ashbyhq.com/lilt-production/77125cf8-9e7f-41f2-854f-86ad1412cdf1/application	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	T63 (Talent 360 ME)	https://apply.workable.com/t63/j/FD2552C04E/	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	YO AI Labs	https://yoailabs.careers-page.com/jobs/abe86c49-2213-44f2-a366-9998ff91addb/apply	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	ООО «Открытые технологии» (Opentechnology)	https://alion.io/job/opentechnology-inzhener-konstruktor-muzeinykh-installyatsii	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-29T00:00:00+03:00	uKit Group	https://hh.ru/vacancy/141126267	Dec 29	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Meridial	https://job-boards.eu.greenhouse.io/agency/jobs/4606937101	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Roasted.cv	https://roasted.cv/careers/frontend-junior	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	MechflowDesigns	https://www.linkedin.com/posts/mechflowdesigns_hiring-mechanical-design-engineer-cad-activity-7420925895923666944-3GIl	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Stafflink	https://www.linkedin.com/posts/stafflinkofficial_hiring-designengineer-mechanicalengineering-activity-7475912830488244224-yAOy	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Bask Health	https://apply.workable.com/bask-health-1/j/17FD548751/	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	ООО «НГПА» (Zatvor)	https://alion.io/job/zatvor-vedushchii-inzhener-konstruktor	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	ИТК	https://hh.ru/vacancy/140115116	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Bask Health	https://apply.workable.com/bask-health-1/j/01A6A33272	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Bask Health	https://apply.workable.com/bask-health-1/j/4D5BB3F153	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Bask Health	https://apply.workable.com/bask-health-1/j/7B69E15EFA	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Bask Health	https://apply.workable.com/bask-health-1/j/2704824D63	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Аванесян Эрик Арменович	https://hh.ru/vacancy/141109371	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Минин Юрий Владимирович	https://hh.ru/vacancy/140196933	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Назаров Мухибулло Хабибуллович	https://hh.ru/vacancy/140163711	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Арконт	https://hh.ru/vacancy/140094322	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Принта	https://hh.ru/vacancy/140108558	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Главспецстрой	https://zarplata.ru/vacancy/140311635	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Viseven	https://jobs.lever.co/viseven/7045e804-ae23-4fc9-995a-812ccffc4849	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Wind Pioneers	https://www.wind-pioneers.com/contact/	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	429 Technologies (DoSpace)	https://dospace.com/contact	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Sparktech Agency	https://sparktech.agency/contact	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Bluehouse Technology	https://bluehouse-technology.co.uk/contact.html	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Dafa	https://www.dafa.iq/careers	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	iCreativez	https://icreativez.com/	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	BrowserStack	https://www.browserstack.com/careers	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	MindMons	https://www.mindmons.com/contact-us	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	PayTR	https://www.paytr.com/kariyer	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Nile71 / Mostafa Fawzy	https://www.linkedin.com/posts/mostafa-fawzy-a1a18527a_hiring-mechanical-engineer-remote-from-activity-7533817593539887104-8yQp	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Kehela Mobility & Engineering	https://ae.linkedin.com/posts/eman-esmail-msc-51443670_solidworks-activity-7504230468117131264-E3bS	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Royal HR (Saudi client)	https://www.linkedin.com/posts/mai-abdallah-a6b866419_remotejobs-backenddeveloper-reactdeveloper-activity-7539410195924291584-bqdT	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	efin	https://hh.ru/vacancy/141103692	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	ЭЛМ Технологии	https://hh.ru/vacancy/141098088	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Верный Код	https://hh.ru/vacancy/140127769	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	РОСНАНО	https://hh.ru/vacancy/140476811	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	1С-КСУ	https://hh.ru/vacancy/139995717	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Turing	https://work.turing.com/dashboard/job-application/100608	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	EOMS	https://www.linkedin.com/jobs/view/4506361355/	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Dealeva	https://www.afroremote.com/jobs/frontend-engineer-react-next-js-dealeva-b59898df.html	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Taskade	https://www.taskade.com	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Alta Personnel	https://hh.ru/vacancy/140557110	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Alta Personnel	https://hh.ru/vacancy/140557111	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Alta Personnel	https://hh.ru/vacancy/140557113	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Freedome	https://hh.ru/vacancy/139861461	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Genesis	https://hh.ru/vacancy/140206413	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Профтехфасад	https://hh.ru/vacancy/140572532	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Мартынов Сергей Владимирович	https://hh.ru/vacancy/140276624	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Компания СМАЙЛ	https://hh.ru/vacancy/140080884	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	КСК ЭКСПЕРТ	https://hh.ru/vacancy/140129926	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	БЮРО	https://hh.ru/vacancy/140087269	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	БАРСУК	https://hh.ru/vacancy/139954996	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Т Плюс	https://hh.ru/vacancy/139245465	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Суровцева Наталья Борисовна	https://hh.ru/vacancy/140106240	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Яна	https://www.avito.ru/moskva/vakansii/inzhener-_konstruktor_mehanik_8467889707	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	QIWI	https://hh.ru/vacancy/140151977	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Экспим-Консалт	https://hh.ru/vacancy/140425504	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	АНО ДПО СПб Институт раннего вмешательства	https://hh.ru/vacancy/140269113	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	«Ваш инвестор»	https://hh.ru/vacancy/140078683	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Призма	https://hh.ru/vacancy/140972705	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	ГК «СНАБЖЕНИЕ»	https://hh.ru/vacancy/140968541	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Studio Aurora	https://www.studioaurora.io/careers	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Turing	https://work.turing.com/dashboard/job-application/122580	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Turing	https://work.turing.com/dashboard/job-application/80173	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Turing	https://work.turing.com/dashboard/job-application/122494	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Turing	https://work.turing.com/r/a22qsgcRTU	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Turing	https://www.linkedin.com/jobs/view/4485483150/	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Gini Talent	https://www.linkedin.com/jobs/view/4505172118/	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	YO HR Consultancy	https://www.linkedin.com/jobs/view/4494238464/	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	YO HR Consultancy	https://www.linkedin.com/jobs/view/4493805011/	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	YO HR Consultancy	https://www.linkedin.com/jobs/view/4493421585/	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	YO HR Consultancy	https://www.linkedin.com/jobs/view/4493488830/	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Machina+	https://www.linkedin.com/jobs/view/4503810180/	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	TRACE studio	https://hh.ru/vacancy/140973639	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	ЦО Коалиция	https://hh.ru/vacancy/141002968	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Winline. IT & TECH	https://hh.ru/vacancy/140605940	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-24T00:00:00+03:00	Информационные системы и сервисы	https://hh.ru/vacancy/140099196	Dec 24	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Crossing Hurdles	https://www.linkedin.com/jobs/view/4502930293/	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Appen	https://www.linkedin.com/jobs/view/4502645559/	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	maids.cc - AI & Tech	https://www.linkedin.com/jobs/view/4503653419/	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Tribe	https://www.linkedin.com/jobs/view/4488956614/	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Спорт Групп	https://hh.ru/vacancy/140460067	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Додо Пицца СПб	https://hh.ru/vacancy/126124986	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Премьер Консалт	https://hh.ru/vacancy/138059696	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Ред Софт	https://hh.ru/vacancy/138432559	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Evercode Lab	https://hh.ru/vacancy/139586915	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	НМИЦ онкологии	https://hh.ru/vacancy/139763732	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Доктор Веб	https://hh.ru/vacancy/139935826	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Лаборатория ППШ	https://hh.ru/vacancy/140074731	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Ведущий бизнес-аналитик	https://hh.ru/vacancy/140079903	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	ВЕКТОР АЙДЖИ	https://hh.ru/vacancy/140120745	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Шестихин	https://hh.ru/vacancy/140184948	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	ТрансМашХолдинг	https://hh.ru/vacancy/140434575	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Морион	https://hh.ru/vacancy/140452682	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Аддитив Продакшн Групп	https://hh.ru/vacancy/140471545	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	ГК СНАБЖЕНИЕ	https://hh.ru/vacancy/140968673	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Арнест ЮниРусь	https://hh.ru/vacancy/136402983	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Septivit	https://hh.ru/vacancy/139616476	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Рвачёв	https://hh.ru/vacancy/139795099	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	ЖБИ и Архитектура	https://hh.ru/vacancy/139798610	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Центр Управления Проектами	https://hh.ru/vacancy/139971832	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	ГРЕЙМ	https://hh.ru/vacancy/140074522	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Rambler&Co	https://hh.ru/vacancy/140083902	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Foxible	https://hh.ru/vacancy/140092041	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Инфинит Груп	https://hh.ru/vacancy/140562426	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Kept	https://hh.ru/vacancy/140563718	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Binance	https://www.linkedin.com/jobs/view/4479960196/	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	+twe	https://www.linkedin.com/jobs/view/4503186316/	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	СпросиВрача	https://hh.ru/vacancy/139363529	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-23T00:00:00+03:00	Технологическая компания	https://hh.ru/vacancy/140989961	Dec 23	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Innovation Team	https://apply.workable.com/innovationteam/j/9B5705F54B	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Partisia Blockchain Applications	https://jobs.ashbyhq.com/partisiablockchain/7fc355e5-6020-4386-bd3c-d95d66149b08	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	MobileUp	https://career.habr.com/vacancies/1000171105	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Aveds.ru	https://career.habr.com/vacancies/1000169425	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	AGIMA	https://career.habr.com/vacancies/1000167929	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Лоция	https://career.habr.com/vacancies/1000168355	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Лоция	https://career.habr.com/vacancies/1000168354	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Employ City	https://career.habr.com/vacancies/1000169585	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	RWB	https://career.habr.com/vacancies/1000171038	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Лоция	https://career.habr.com/vacancies/1000168358	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	CodeScout	https://career.habr.com/vacancies/1000171141	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	ИП Шульженко М.К.	https://hh.ru/vacancy/140895943	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	ИП Комаров А.С.	https://hh.ru/vacancy/140831207	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	585 Холдинг	https://hh.ru/vacancy/139866844	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	585 Холдинг	https://hh.ru/vacancy/139866845	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Plazma-Online	https://hh.ru/vacancy/140595707	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Инспиритум	https://hh.ru/vacancy/140841028	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Смарт-Докс	https://hh.ru/vacancy/139812162	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Кей Групп	https://hh.ru/vacancy/140504725	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Свобода	https://hh.ru/vacancy/140619965	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-22T00:00:00+03:00	Архитектурное бюро Space Architects	https://hh.ru/vacancy/139927879	Dec 22	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	МТС Web Services	https://career.habr.com/vacancies/1000167746	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Huntlark	https://wellfound.com/jobs/5370168-software-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Dreamshift	https://wellfound.com/jobs/5245424-software-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	JATGS	https://wellfound.com/jobs/5243531-software-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Taskade	https://wellfound.com/jobs/5184519-ai-forward-deployed-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	TensorPass	https://wellfound.com/jobs/5243391-sdk-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	ISFY	https://wellfound.com/jobs/5138149-full-stack-developer-typescript-next-js-supabase	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Taskade	https://wellfound.com/jobs/5184606-full-stack-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Huntlark	https://wellfound.com/jobs/5370173-software-engineer-clone	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Caspor AI	https://wellfound.com/jobs/5153860-software-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Grist	https://wellfound.com/jobs/5137127-software-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Azodha	https://wellfound.com/jobs/5135205-software-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	BirthdayMessaging.io	https://wellfound.com/jobs/4662941-full-stack-engineer-python-typescript	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Dearhiringmanager.io	https://wellfound.com/jobs/4275987-full-stack-developer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Blabber AI	https://wellfound.com/jobs/4118898-full-stack-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	TGIT Solutions	https://wellfound.com/jobs/5105619-application-developer-erp-technical-lead	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Modstack.dev	https://wellfound.com/jobs/3129305-frontend-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Loxala	https://wellfound.com/jobs/4262832-frontend-developer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Bask Health	https://wellfound.com/jobs/4657079-front-end-software-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	AllInOneTools	https://wellfound.com/jobs/4143150-frontend-developer-react-ui-focused	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Class8	https://wellfound.com/jobs/4766937-senior-frontend-fe-engineer-clone	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Bask Health	https://wellfound.com/jobs/4657077-front-end-software-engineer-remote	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Lamina	https://wellfound.com/jobs/4589345-frontend-software-engineer-remote-global-full-time-2-5-years	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Taskade	https://wellfound.com/jobs/5184668-front-end-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	monefy	https://wellfound.com/jobs/4644188-full-stack-developer-python-react	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Rylestate	https://wellfound.com/jobs/5376796-full-stack-developer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Coinbag	https://wellfound.com/jobs/1922157-full-stack-engineer	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	SWARA	https://wellfound.com/jobs/5243802-software-developer-clone	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	SOCIALIST	https://hh.ru/vacancy/139926462	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	НПО Аврора	https://spb.hh.ru/vacancy/139326577	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Ikon Tyres	https://spb.hh.ru/vacancy/140311392	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Ikon Tyres	https://spb.hh.ru/vacancy/140310597	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Ikon Tyres	https://spb.hh.ru/vacancy/140320452	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Ikon Tyres	https://spb.hh.ru/vacancy/140313276	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Газстройпром	https://spb.hh.ru/vacancy/140342197	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Юникон	https://spb.hh.ru/vacancy/140711659	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	R-Pro Digital	https://r-pro.digital/	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Supabase	https://jobs.ashbyhq.com/supabase/0055f731-cffa-4c74-9c00-8abfa579873d	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Genesis Lab (RNS Solutions)	https://rnssol.zohorecruit.com/jobs/Careers/650966000010184143	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	++hellohello	https://hellohello.factorial.com/337875/thanks	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Enveritas	https://job-boards.greenhouse.io/enveritas/jobs/4016743008	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Sourcegraph	https://job-boards.greenhouse.io/sourcegraph91/jobs/6278329004	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Trust Wallet	https://jobs.ashbyhq.com/trust-wallet/aec7dcb2-241d-4e76-a876-a45db14a1851/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	CertiK	https://jobs.lever.co/certik/0b497f25-210b-408e-b2c3-e005c841d867	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Supabase	https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Supabase	https://jobs.ashbyhq.com/supabase/56454582-c177-4e7b-97b7-afa10b1d113a/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Injective	https://jobs.ashbyhq.com/injective/96e073d3-618c-415d-9f6a-068dad40e7c8/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Injective	https://jobs.ashbyhq.com/injective/d6d572f0-dab6-4045-826a-aa5cbc78c9c8/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Injective	https://jobs.ashbyhq.com/injective/5ed7847a-1354-4a4b-a69a-316d3f1a9971/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Circle.so	https://jobs.ashbyhq.com/circle/e6884bd5-e1a3-4772-bd86-f6b878c18bbc/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Railway	https://jobs.ashbyhq.com/Railway/b8072f95-043f-404d-a313-f0bdf8dd3c81/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Railway	https://jobs.ashbyhq.com/Railway/5f51771e-339f-49f9-8da2-e3c7179c7bad/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Railway	https://jobs.ashbyhq.com/Railway/6ddcfe47-6cce-469b-ba6d-4f0e83440c9d/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Fundamental	https://jobs.ashbyhq.com/fundamental/c6e4a9a3-9f9c-4089-ad4b-9f82e9af2e28/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Fundamental	https://jobs.ashbyhq.com/fundamental/9eadafed-0ea4-4c70-acc4-6a660e660363/application	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	99brightminds	https://apply.workable.com/99brightminds/j/0D516206A1	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Fidelis Security (Partner One Capital)	https://apply.workable.com/partner-one-capital/j/4C173F30FF	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Volga Partners	https://apply.workable.com/volga-partners/j/DD971F99A6	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	T63	https://apply.workable.com/t63/j/4A0E974232	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Opperate	https://apply.workable.com/opperate/j/ADE8CD9A19	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Platinumlist	https://apply.workable.com/platinum-list/j/9BFA94D75D	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Pearl Talent	https://apply.workable.com/pearltalent/j/A94B7D11FD	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	T63	https://apply.workable.com/t63/j/FBDE550276	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	T63	https://apply.workable.com/t63/j/9E26B99CFA	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	T63	https://apply.workable.com/t63/j/624C0D2224	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	T63	https://apply.workable.com/t63/j/514C8D4E49	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	T63	https://apply.workable.com/t63/j/85300075E3	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Division50	https://apply.workable.com/division50/j/C5D49FC914	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Madarplatform	https://apply.workable.com/madarplatform/j/8F196AC5CF	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	TJM Labs	https://apply.workable.com/tjm-labs-1/j/CDC2428F3D	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	Robusta	https://apply.workable.com/robusta/j/0DA713AF95	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-21T00:00:00+03:00	T63	https://apply.workable.com/t63/j/BB7BF2A13E	Dec 21	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-20T00:00:00+03:00	Bask Health	https://apply.workable.com/j/1C108B16E2	Dec 20	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-20T00:00:00+03:00	Bask Health	https://apply.workable.com/j/9C2964C7CD	Dec 20	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-20T00:00:00+03:00	Bask Health	https://apply.workable.com/j/98DB106D88	Dec 20	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-20T00:00:00+03:00	Bask Health	https://apply.workable.com/j/E81C7F7D3B	Dec 20	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-20T00:00:00+03:00	Bask Health	https://apply.workable.com/j/1A2C5E6D86	Dec 20	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-20T00:00:00+03:00	CoW DAO	https://jobs.ashbyhq.com/cow-dao/c4e8320d-9032-4777-84d5-95abc29f8ad8	Dec 20	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Пропп Наталья Юрьевна	https://hh.ru/vacancy/139822733	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	ПРОМЕТЕЛЛ	https://hh.ru/vacancy/139985700	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	MixRank	https://www.workatastartup.com/jobs/94935	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Onboarded	https://jobs.lever.co/onboarded/42d66cfc-7780-4666-b3b2-008bf9198ace	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Bask Health	https://apply.workable.com/bask-health-1/j/95FB1074E4/	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Bask Health	https://apply.workable.com/bask-health-1/j/DFC51193B4/	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	micro1	https://jobs.micro1.ai/post/332445d1-8422-415d-b9f2-8fa264a59838	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	micro1	https://jobs.micro1.ai/post/db7d43a7-65e5-495c-91d7-fef54e971932	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Euro Mechanical	https://www.qarera.com/job/3102014	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Apstec Systems	https://apstecsystems.com/design-engineer/	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Join J.O.T (JOB Solutions)	https://join-jot.com/en/vacancies-en/mechanical-engineer/design-engineer/	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Absolute Technical Systems LLP	https://www.finditgulf.com/job/design-engineer-mechanical-skid-packages-absolute-technical-systems-llp-united-arab-emirates-70154398	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Новация	https://hh.ru/vacancy/140600294	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-19T00:00:00+03:00	Верный Код	https://hh.ru/vacancy/140403094	Dec 19	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-18T00:00:00+03:00	Shaniv Control	https://www.work.ua/en/jobs/8360865/	Dec 18	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-18T00:00:00+03:00	Clip-Lok SimPak	https://www.work.ua/en/jobs/8790055/	Dec 18	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-18T00:00:00+03:00	Уралпроммаш	https://ural-prommash.ru/vakansii/inzhener-konstruktor/	Dec 18	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-18T00:00:00+03:00	Marine Partners	https://marinepartners.ru/vacancies_eng	Dec 18	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-18T00:00:00+03:00	Robotsguild	https://career.habr.com/vacancies/1000171130	Dec 18	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-18T00:00:00+03:00	Виллина	https://hh.ru/vacancy/139876080	Dec 18	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	Alta Personnel	https://h.careers/job/c015646c-c5a5-4f8a-a7f7-b9df3e5c75ac	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	ТЛ Групп (flexcard)	https://hh.ru/vacancy/140047082	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	АФЛТ-Системс	https://hh.ru/vacancy/140375479	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	SPTLab (SmartPack)	https://hh.ru/vacancy/139768967	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	Москомэкспертиза	https://hh.ru/vacancy/140437559	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	Добро	https://hh.ru/vacancy/140473925	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	ПАО Газпром (Главное управление охраны)	https://hh.ru/vacancy/140471767	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	Upjet	https://career.habr.com/vacancies/1000162130	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	Multivision	https://multivision.pt/en/job-opportunities-it/frontend-developer-react-django-zr-5997	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	Foxible	https://hh.ru/vacancy/140092039	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	АТС Т	https://hh.ru/vacancy/139908834	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	УК Машинвесткапитал (Орск)	https://hh.ru/vacancy/139980584	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	Кастом Инжиниринг	https://hh.ru/vacancy/140588675	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	Верный Код	https://hh.ru/vacancy/140403093	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	ООО Открытые технологии	https://hh.ru/vacancy/140437050	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	ООО Эксима ПРО	https://hh.ru/vacancy/140122739	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-17T00:00:00+03:00	Дружба	https://hh.ru/vacancy/140619818	Dec 17	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-16T00:00:00+03:00	Easygenerator	https://jobs.ashbyhq.com/Easygenerator/42f68034-f5d9-4b3f-bcdd-ad5cd83505b0/application	Dec 16	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-16T00:00:00+03:00	Sitech	https://www.linkedin.com/jobs/view/4499935852/	Dec 16	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-16T00:00:00+03:00	Мегасклад	https://hh.ru/vacancy/140516100	Dec 16	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-16T00:00:00+03:00	24Н Софт	https://24hsoft.com/	Dec 16	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-16T00:00:00+03:00	Maxilect	https://maxilect.ru/careers/	Dec 16	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-16T00:00:00+03:00	Ventra	https://alion.io/job/ventra-frontend-razrabotchik	Dec 16	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-16T00:00:00+03:00	Yalla Souq	https://bebee.com/eg/jobs/full-stack-engineer-yalla-souq-giza-al-jizah--t7xk-1048123876	Dec 16	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-16T00:00:00+03:00	Linah Farms (NoorNation)	https://apply.workable.com/linah-group/j/70333560E3/	Dec 16	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-15T00:00:00+03:00	Массеф Технолоджиc	https://hh.ru/vacancy/140440337	Dec 15	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-15T00:00:00+03:00	Интер-Трейд	https://hh.ru/vacancy/139582893	Dec 15	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-15T00:00:00+03:00	Перспективные решения 2030 (Верное Решение)	https://www.xn----dtbhaacat8bfloi8h.xn--p1ai/freelance-design-engineer-technical-writer-circuit-engineer-technolog	Dec 15	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-15T00:00:00+03:00	PREAX	https://career.habr.com/vacancies/1000162215	Dec 15	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-15T00:00:00+03:00	Avanta Россия	https://hh.ru/vacancy/140354602	Dec 15	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-15T00:00:00+03:00	Атлас Трейлер	https://hh.ru/vacancy/140206777	Dec 15	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-14T00:00:00+03:00	ПСМ	https://hh.ru/vacancy/140463180	Dec 14	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-14T00:00:00+03:00	ТД Кронид	https://hh.ru/vacancy/140088631	Dec 14	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-14T00:00:00+03:00	Сахалин Турбина Сервис	https://hh.ru/vacancy/140409469	Dec 14	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-14T00:00:00+03:00	НИИС	https://hh.ru/vacancy/139533984	Dec 14	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-14T00:00:00+03:00	ИТЦ Структура	https://hh.ru/vacancy/140094537	Dec 14	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-14T00:00:00+03:00	Ремонтные технологии	https://hh.ru/vacancy/140050492	Dec 14	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-14T00:00:00+03:00	Anyone AI	https://jobs.ashbyhq.com/anyone-ai/642381bd-c374-494a-a189-a79898d373f9	Dec 14	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	BairesDev	https://applicants.bairesdev.com/job/169/279567/apply	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Halyard & Keel	https://jobs.dou.ua/companies/halyard-and-keel/vacancies/380563/	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Mayrian	https://careers.mayrian.com/jobs/junior-frontend-engineer	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Canonical	https://job-boards.greenhouse.io/canonical/jobs/5150422	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	HiredBuddy	https://www.linkedin.com/jobs/tracker/	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Sama Talent Group	https://samatalent.com/job/mechanical-designer-remote/	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Workforce SHPK	https://portalpune.com/jobs/1519476881-remote-cad-solidworks-designers-3d-2d-in-mechanical-engineering-2	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-05T00:00:00+03:00	Astek (Poland)	https://www.astek.pl/	Dec 5	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-06T00:00:00+03:00	micro1	https://jobs.micro1.ai/post/1826f264-38a0-48c0-9c12-ad50a7433051	Dec 6	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-06T00:00:00+03:00	Virotech	https://alion.io/	Dec 6	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	ECB (Cairo)	https://alion.io/job/ecb-engineering-consulting-bureau-junior-mechanical-design-engineer	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	FabriHub (Maadi)	https://alion.io/job/fabrihub-mechanical-design-engineer	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	IEES (El Shourouk)	https://wazaf.net/job-ads-4065645/	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	VPORU	https://career.habr.com/vacancies/1000170971	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	Норматив	https://spb.superjob.ru/vakansii/inzhener-konstruktor-45288898.html	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	СПЕЙС-МОТОР	https://spb.superjob.ru/vakansii/konstruktor-52289429.html	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	ТРИГГЕРЭКСПО	https://spb.superjob.ru/vakansii/inzhener-konstruktor-vystavochnyh-stendov-52317654.html	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	ТЕХМЕТМАШ	https://spb.superjob.ru/vakansii/inzhener-konstruktor-52318295.html	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	Фортуна (Jobers)	https://spb.rabota.ru/vacancy54474604.html	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	jobcart / ХОМИКС	https://spb.rabota.ru/vacancy54469314.html	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	Дизайн Группа Рикошет	https://spb.rabota.ru/vacancy49694354.html	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	Джейкет (Kolpino)	https://spb.rabota.ru/vacancy54481163.html	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	ПЛАСТИК-ТРЕСТ	https://spb.rabota.ru/vacancy49480351.html	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	Промтрансавтоматика	https://spb.zarplata.ru/vacancy/139992132	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	Ятэк Рус	https://spb.zarplata.ru/vacancy/139875794	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	3DVision	https://spb.zarplata.ru/vacancy/139256524	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	РМК-ПРОЕКТ	https://spb.zarplata.ru/vacancy/139779107	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	Термотелеком	https://spb.zarplata.ru/vacancy/139845016	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	(БПС)	https://www.avito.ru/sankt-peterburg/vakansii/konstruktor_bps_8484257716	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	(Александр)	https://www.avito.ru/sankt-peterburg/vakansii/inzhener_konstruktor_8379401786	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-05T00:00:00+03:00	Таурус-Суппорт	https://spb.hh.ru/vacancy/133548868	Dec 5	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-05T00:00:00+03:00	Серт Эксперт (Moscow)	https://spb.hh.ru/vacancy/139882778	Dec 5	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	НТО	https://spb.hh.ru/vacancy/139282758	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-07T00:00:00+03:00	ЗАРЯД	https://spb.hh.ru/vacancy/139630172	Dec 7	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	1С-КСУ	https://spb.hh.ru/applicant/negotiations	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Rambler / Лента.ру	https://spb.hh.ru/applicant/negotiations	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Digital Partners (Chelyabinsk)	https://spb.hh.ru/applicant/negotiations	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Хаймедтех	https://spb.hh.ru/applicant/negotiations	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	МосФорум	https://spb.hh.ru/applicant/negotiations	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Кью Лид	https://spb.hh.ru/applicant/negotiations	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Foxible	https://spb.hh.ru/applicant/negotiations	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	MP Oson	https://spb.hh.ru/applicant/negotiations	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	ПНРС	https://spb.hh.ru/applicant/negotiations	Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	ТХК	https://spb.hh.ru/applicant/negotiations	Before Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Мелтзер Групп	https://spb.hh.ru/applicant/negotiations	Before Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	ПетроКомплект-Инжиниринг	https://spb.hh.ru/applicant/negotiations	Before Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Паркс-Инжиниринг	https://spb.hh.ru/applicant/negotiations	Before Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	ИнноДрайв	https://spb.hh.ru/applicant/negotiations	Before Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Имплатори	https://spb.hh.ru/applicant/negotiations	Before Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Ятэк Рус	https://spb.hh.ru/applicant/negotiations	Before Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-04T00:00:00+03:00	Арнест	https://spb.hh.ru/applicant/negotiations	Before Dec 4	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-08T00:00:00+03:00	Confidential - US Self-Storage	https://egytalent.com/job/remote-operations-manager-us-self-storage-company/	Dec 8	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-08T00:00:00+03:00	ООО Опыт	https://hh.ru/vacancy/140229986	Dec 8	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-08T00:00:00+03:00	САМОЛЕТ КОНСАЛТИНГ	https://hh.ru/vacancy/139663475	Dec 8	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-08T00:00:00+03:00	АПС Групп	https://hh.ru/vacancy/137698962	Dec 8	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-08T00:00:00+03:00	Латунная мастерская	https://finder.work/vacancies/38630695	Dec 8	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-08T00:00:00+03:00	Сумки Верона	https://finder.work/vacancies/38674705	Dec 8	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-08T00:00:00+03:00	Aston	https://finder.work/vacancies/38656629	Dec 8	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-08T00:00:00+03:00	Cloud.ru	https://cloud.ru/career/vacancies/2829875	Dec 8	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-08T00:00:00+03:00	Teriak Group (Egypt)	https://alion.io/job/teriak-group-mechanical-design-engineer-automotive-parts-manufacturing	Dec 8	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-09T00:00:00+03:00	Masar Engineering Industries (Egypt)	https://masar-eg.com/career	Dec 9	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-09T00:00:00+03:00	Justlife	https://career.justlife.com/apply/aB1uU90UlI/Operations-Executive-Remote	Dec 9	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-09T00:00:00+03:00	ООО Медикал Планет	https://hh.ru/vacancy/140254834	Dec 9	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-10T00:00:00+03:00	Idea Platform	https://ideaplatform.ru/jobs/frontend.html	Dec 10	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-10T00:00:00+03:00	LumiMeds	https://job-boards.greenhouse.io/lumimeds/jobs/4355882009	Dec 10	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-10T00:00:00+03:00	Metabase	https://jobs.lever.co/metabase/8f02d3fa-edf4-4433-a6d1-4f9e517ac8f9	Dec 10	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-10T00:00:00+03:00	(заказчик проекта, КЖ)	https://hh.ru/vacancy/139622429	Dec 10	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-10T00:00:00+03:00	Промпроект	https://spb.hh.ru/vacancy/139966842	Dec 10	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-10T00:00:00+03:00	Архитектура Стекла	https://spb.hh.ru/vacancy/140354094	Dec 10	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-10T00:00:00+03:00	CLOSIE	https://spb.hh.ru/vacancy/140313560	Dec 10	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-10T00:00:00+03:00	Level Group	https://spb.hh.ru/vacancy/140301348	Dec 10	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-11T00:00:00+03:00	blnk	https://www.linkedin.com/jobs/view/4470811064/	Dec 11	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-11T00:00:00+03:00	RODVIG (ООО «РОДВИГ»)	https://rodvig.ru/design-engineer-remote	Dec 11	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-11T00:00:00+03:00	ГЛАВКОНСТРУКТОР	https://glavconstructor.ru/about/vacancy/constr-ud/	Dec 11	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-11T00:00:00+03:00	ПОЛАГ (polag.ru)	https://polag.ru/vacancies/konstruktor-udalenno/	Dec 11	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-11T00:00:00+03:00	Велес	https://hh.ru/vacancy/140408344	Dec 11	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-12T00:00:00+03:00	Bayzat	https://www.linkedin.com/jobs/view/4484464290/	Dec 12	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-12T00:00:00+03:00	КВАНТ (ООО «КВАНТ»)	https://kvantpro.com/careers/engineer-constructor	Dec 12	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	КБ-78	https://kb-78.ru/brainsharing/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	ИнКАД	https://in-cad.ru/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	ОКБ (outkb.ru)	https://outkb.ru/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	КБ Андрея Захарова	https://kb-anza.ru/outsourcing	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	techXperts	https://techxperts.ru/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	ALFATOOL	https://alfatool.su/outsourcing	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Ermihan	https://www.ermihan.ru/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Upiter	https://upiter.team/engineering-outsourcing	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	ОКБ Перспективной гидромеханики	https://www.okb-pgm.ru/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	КБ Павла Самуты	https://pavelsamuta.com/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	MechDesign	https://mechdesign.am/ru/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	КБ Машиностроитель	https://www.creodraft.ru/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	3D Studio	https://3dstudio.spb.ru/	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Экросхим	https://hh.ru/vacancy/141043629	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	АДС-Cофт	https://hh.ru/vacancy/141056867	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Эверис, Представительство	https://hh.ru/vacancy/139165170	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	НДМ Системы	https://hh.ru/vacancy/139960973	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	МКК СМСФИНАНС	https://hh.ru/vacancy/141054409	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	ГК Технологии и бизнес	https://hh.ru/vacancy/140155019	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Финтехробот	https://hh.ru/vacancy/141047059	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Аптрейд	https://hh.ru/vacancy/140253983	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Плеядатех	https://hh.ru/vacancy/140256935	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Витрина ТВ	https://hh.ru/vacancy/140540380	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Ozon Tech	https://hh.ru/vacancy/140486261	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	YeaHub	https://hh.ru/vacancy/140127086	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Мой Класс	https://hh.ru/vacancy/140399682	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	ДелоТех	https://hh.ru/vacancy/140446085	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Enjoy Camp	https://hh.ru/vacancy/140409568	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	ИЦ АЙ-ТЕКО	https://hh.ru/vacancy/141099587	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-27T00:00:00+03:00	Санчес Шайда Эрнесто Евгений Эрнестович	https://hh.ru/vacancy/141110045	Dec 27	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Голд Линк	https://hh.ru/vacancy/140143933	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	BLACKHUB GAMES	https://hh.ru/vacancy/141071978	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-26T00:00:00+03:00	Датаджайл	https://hh.ru/vacancy/141070396	Dec 26	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-25T00:00:00+03:00	Сумки Верона	https://hh.ru/vacancy/140184253	Dec 25	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Сомалаб	https://soma-lab.ru/	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Завод АгроПродОборудование	https://belzavod.by/	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T00:00:00+03:00	Gssmil (ООО «ГСС»)	https://alion.io/job/gssmil-inzhener-konstruktor	Dec 28	pending	estimated	application date taken from the row; the exact send time was never recorded
+2026-12-28T12:06:00+03:00	BLACKHUB GAMES	https://hh.ru/vacancy/141071978	Dec 26	rejected	hh-chat	standard no
+2026-12-28T13:25:00+03:00	НДМ Системы	https://hh.ru/vacancy/139960973	Dec 27	rejected	hh-chat	standard no
+2026-12-30T01:49:49+03:00	Bask Health	https://apply.workable.com/j/1A2C5E6D86	Dec 20	interview	email	interview invitation by email from the Bask Health recruiter, sent 29 Dec 17:49 EST (30 Dec 01:49 local); the subject says "Junior Back-End Software Engineer" while this row is "Junior Backend Engineer, Platform"; the other Bask backend row dated 20 Dec is already rejected, so this is not that one
+2026-12-27T09:23:00+03:00	Минин Юрий Владимирович	https://hh.ru/vacancy/140196933	Dec 27	action	hh-chat	first questionnaire request from the employer on hh chat; he had to fill it in
+2026-12-28T12:54:00+03:00	Минин Юрий Владимирович	https://hh.ru/vacancy/140196933	Dec 27	interview	hh-chat	the 15-question questionnaire arrived on hh chat
+2026-12-28T15:22:00+03:00	Витрина ТВ	https://hh.ru/vacancy/140540380	Dec 27	pending	hh-chat	employer acknowledgement on hh chat only; no status change
+2026-12-27T00:00:00+03:00	Спорт Групп	https://hh.ru/vacancy/140438988	Dec 23	rejected	hh-chat	rejection on hh chat; the date is certain, the time was not recorded
+2026-12-27T17:52:00+03:00	АНО ДПО СПб Институт раннего вмешательства	https://hh.ru/vacancy/140269113	Dec 25	action	hh-chat	first screening question from the employer on hh chat
+2026-12-17T15:19:00+03:00	Добро	https://hh.ru/vacancy/140473925	Dec 17	rejected	hh-chat	rejection on hh chat; the chat calls it Middle Fullstack Developer (React / Vue + Nest.js) and this row carries the same role without the word Middle
+2026-12-17T12:39:00+03:00	Aston	https://hh.ru/vacancy/140370866	Dec 17	rejected	hh-chat	rejection on hh chat; the chat title matches this row exactly, parentheses included, while the other Aston posting dated 17 Dec carries the same role without the parentheses
+2026-12-03T18:13:00+03:00	Bercut	https://hh.ru/vacancy/139651931	Dec 3	pending	hh-chat	first known event for this application
+2026-12-17T13:18:00+03:00	Bercut	https://hh.ru/vacancy/139651931	Dec 3	rejected	hh-chat	rejection on hh chat: the employer says the position is already closed
+2026-12-16T16:01:00+03:00	Фотомеханика	https://hh.ru/vacancy/138746347	Dec 16	pending	hh-chat	application sent, seen on hh chat
+2026-12-17T12:32:00+03:00	Фотомеханика	https://hh.ru/vacancy/138746347	Dec 16	rejected	hh-chat	rejection on hh chat: the position was closed
+2026-12-30T00:00:00+03:00	Nexign	https://job.nexign.com/students	Dec 30	pending	email	application sent on 30 Dec 2026; the lane recorded the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T00:00:00+03:00	НОРБИТ	https://facultetus.ru/p/141706/610412?university_id=307	Dec 30	pending	email	application sent on 30 Dec 2026; the lane recorded the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T00:00:00+03:00	НТЦ ПРОТЕЙ	https://protei.ru/	Dec 30	pending	email	application sent on 30 Dec 2026; the lane recorded the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T00:00:00+03:00	Лартех	https://lar.tech/	Dec 30	pending	email	application sent on 30 Dec 2026; the lane recorded the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T00:00:00+03:00	ИТ Контакт	https://itcontact.ru/vacancies/	Dec 30	pending	platform-page	application sent on 30 Dec 2026; the lane recorded the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T06:40:00+03:00	Мир технологий	https://hh.ru/vacancy/141133624	Dec 30	pending	platform-page	application sent on hh on 30 Dec; the lane confirmed it at 06:39 MSK, so this time is when the confirmation arrived, not a clock time from hh
+2026-12-30T07:22:00+03:00	ЦНИИ РТК	https://hh.ru/vacancy/138604967	Dec 30	pending	platform-page	application sent on hh at 07:22 MSK; recorded from the hh confirmation
+2026-12-30T10:21:00+03:00	Спорт Групп	https://hh.ru/vacancy/141123389	Dec 29	rejected	hh-chat	rejection from the employer on the hh vacancy chat at 10:21 MSK
+2026-12-30T10:44:00+03:00	Nylix AI	https://wuzzuf.net/jobs/p/jxkhfxbnklof-full-stack-ai-engineer-nylix-ai-giza-egypt	Dec 30	pending	platform-page	application sent at 10:44 MSK on Wuzzuf; the page showed Already applied at 10:45
+2026-12-30T00:00:00+03:00	OYA	https://wuzzuf.net/jobs/p/ztrhghb16pzv-front-end-developer-oya-giza-egypt	Dec 30	pending	platform-page	application sent on 30 Dec 2026; the record carries the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T00:00:00+03:00	Ansharo (إنشارو)	https://wuzzuf.net/jobs/p/9iswttfqcpnp-full-stack-product-engineer-web-mobile-ansharo-cairo-egypt	Dec 30	pending	platform-page	application sent on 30 Dec 2026; the record carries the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T00:00:00+03:00	Sustainable Transformation Trading Co.	https://wuzzuf.net/jobs/p/wourznegdve1-full-stack-ai-developer-sustainable-transformation-trading-co-shrk-althol-almstdym-lltgar-cairo-egypt	Dec 30	pending	platform-page	application sent on 30 Dec 2026; the record carries the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T00:00:00+03:00	bytemarkgrow	https://wuzzuf.net/jobs/p/wjl9tmivehcp-full-stack-developer-bytemarkgrow-cairo-egypt	Dec 30	pending	platform-page	application sent on 30 Dec 2026; the record carries the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T00:00:00+03:00	شركة توريد المواد التجارية	https://wuzzuf.net/jobs/p/fghoqykvr7lo-full-stack-developer-shrk-toryd-almoad-altgary-cairo-egypt	Dec 30	pending	platform-page	application sent on 30 Dec 2026; the record carries the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T00:00:00+03:00	confidential Company	https://wuzzuf.net/jobs/p/vrn3xoqjkp3g-mid-level-backend-engineer-nodejs-nestjs-confidential-company-cairo-egypt	Dec 30	pending	platform-page	application sent on 30 Dec 2026; the record carries the date only, so the time here is a placeholder at midnight, not the send time
+2026-12-30T10:18:00+03:00	Контакт-центр АльфаЛайн	https://hh.ru/vacancy/140348979	Dec 29	rejected	hh-chat	rejection from the employer on hh chat at 10:18 MSK
+2026-12-30T11:58:00+03:00	Первый Бит	https://hh.ru/vacancy/140408162	Dec 29	rejected	hh-chat	rejection from the employer on hh chat at 11:58 MSK
+2026-12-30T12:04:00+03:00	Прайм Финанс	https://hh.ru/vacancy/140354647	Dec 29	rejected	hh-chat	rejection from the employer on hh chat at 12:04 MSK
+2026-12-30T14:45:00+03:00	Coalition Technologies	https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495	Dec 28	interview	user-report	took and submitted the Dynamic Office Assistant skills test; recorded at 14:45 MSK, the exact time was not given
+2026-12-30T14:45:00+03:00	Bask Health	https://apply.workable.com/j/1A2C5E6D86	Dec 20	interview	user-report	interview booked for Monday 4 Jan at 17:20 MSK; recorded at 14:45 MSK
+2026-12-30T14:46:00+03:00	goLance	https://www.careers-page.com/golance/job/L74Y64RX	Dec 30	pending	platform-page	application sent at 14:46 MSK; the time comes from the lane's report, not a platform receipt
+2026-12-30T14:46:00+03:00	Wesrom Corporation	https://www.careers-page.com/wesrom/job/Y47X3V	Dec 30	pending	platform-page	application sent at 14:46 MSK; the time comes from the lane's report, not a platform receipt
+2026-12-30T14:50:00+03:00	Т-Банк (Т-Образование)	https://education.tbank-online.com/start/frontend/	Dec 30	pending	platform-page	application sent at 14:50 MSK; the time comes from the lane's report, not a platform receipt
+2026-12-30T15:06:00+03:00	ДИПСИНК	https://hh.ru/vacancy/140981914	Dec 23	interview	user-report	submitted the test task himself; the time comes from his report at about 15:06 MSK; status unchanged
+2026-12-30T15:09:00+03:00	Минин Юрий Владимирович	https://hh.ru/vacancy/140196933	Dec 27	interview	hh-chat	submitted the questionnaire; the employer confirmed receipt on screen and said the next step is an hh message with interview details and a test task
+2026-12-30T15:09:00+03:00	AkulaPlay	https://hh.ru/vacancy/139993940	Dec 25	interview	hh-chat	submitted the questionnaire; the screen showed «Ответ записан»
+2026-12-30T15:44:00+03:00	Тотал Инжиниринг	https://total-engineering.ru/Job/constructor-mech.html	Dec 30	pending	email	application sent at 15:44 MSK; the time comes from the lane's report, not a platform receipt
+2026-12-30T15:44:00+03:00	Роботех	https://www.robotech.digital/company/vacancy/	Dec 30	pending	email	application sent at 15:44 MSK; the time comes from the lane's report, not a platform receipt
+2026-12-30T15:44:00+03:00	НПП «МЕТРА»	https://metra.ru/	Dec 30	pending	email	application sent at 15:44 MSK; the time comes from the lane's report, not a platform receipt
+2026-12-30T15:44:00+03:00	РОСНА Инжиниринг	https://rosna-spb.ru/	Dec 30	pending	email	application sent at 15:44 MSK; the time comes from the lane's report, not a platform receipt
