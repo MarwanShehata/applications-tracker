@@ -6,6 +6,7 @@
     python apply.py pending              list claims still in 'sending'
     python apply.py correct <url> <date> change named fields on one existing row and its log line
     python apply.py status <url> <date> <status> --source "..."  record a status change with its timestamp
+    python apply.py history <url> <date> <status> --source "..." --at "..."  backfill one dated entry
 
 A claim is a file in claims/, committed and pushed, so the exclusive create is a
 real lock across lanes: the claim is only valid once it is on the remote.
@@ -255,6 +256,108 @@ def append_status(company, url, row_date, status, source, note="", only_if_missi
         handle.write(header)
         handle.write("\t".join([at or now_iso(), company, url, row_date, status, source, note]) + "\n")
     return True
+
+
+def cmd_history(url, row_date, status, source, note=None, at=None):
+    """Append one status.log entry without touching the row's current status."""
+    if not url or not row_date or not status:
+        print("history: FAIL - a url, a row date and a status are required")
+        return 1
+    if not (source or "").strip():
+        print("history: FAIL - say where the event came from with --source")
+        return 1
+    if status not in checks.STATUS_VALUES:
+        print("history: FAIL - %r is not one of %s" % (status, "/".join(checks.STATUS_VALUES)))
+        return 1
+    if not at:
+        print("history: FAIL - --at is required: a backfilled entry needs the real timestamp")
+        return 1
+    try:
+        stamp = datetime.datetime.fromisoformat(at.strip())
+    except ValueError:
+        print("history: FAIL - --at %r is not ISO 8601" % at)
+        return 1
+    if stamp.tzinfo is None:
+        print("history: FAIL - --at %r needs a timezone offset" % at)
+        return 1
+    try:
+        as_date = datetime.date.fromisoformat(row_date.strip())
+    except ValueError:
+        print("history: FAIL - row date %r must be YYYY-MM-DD" % row_date)
+        return 1
+    tracker_date = "%s %d" % (checks.MONTHS[as_date.month - 1], as_date.day)
+
+    def attempt():
+        key = checks.url_key(url)
+        matches = []
+        for number, line in checks._data_rows():
+            fields = checks._parse_row_fields(line)
+            if checks.url_key(fields.get("u", "")) == key and fields.get("d", "").strip() == tracker_date:
+                matches.append((number, fields))
+        if not matches:
+            print("history: FAIL - no row for %s dated %s" % (url, tracker_date))
+            return False
+        if len(matches) > 1:
+            print("history: FAIL - %d rows match %s dated %s; refusing to guess" % (len(matches), url, tracker_date))
+            return False
+        number, fields = matches[0]
+        current = fields.get("s", "").strip()
+        if current != status:
+            print("history: FAIL - row %d is %r, this entry says %r; history does not change a row's status. "
+                  "Use `status` for a change, or reconcile the two first." % (number, current, status))
+            return False
+        company = fields.get("c", "").strip()
+        existing = [(n, parts) for n, parts in checks.read_status_log()
+                    if len(parts) == 7 and parts[1].strip() == company
+                    and checks.url_key(parts[2]) == key and parts[3].strip() == tracker_date]
+        if existing:
+            last = existing[-1][1][0].strip()
+            try:
+                last_stamp = datetime.datetime.fromisoformat(last)
+            except ValueError:
+                last_stamp = None
+            if last_stamp and stamp < last_stamp:
+                print("history: FAIL - %s is earlier than the last entry for this row (%s)" % (at, last))
+                return False
+        path = checks.status_log_path()
+        before = ""
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                before = handle.read()
+        append_status(company, fields.get("u", ""), tracker_date, status, source.strip(),
+                      (note or "").strip(), at=stamp.isoformat())
+        ok, message = checks.check_validate()
+        if not ok:
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(before)
+            print(message)
+            print("history: FAIL - validate refused the entry; restored")
+            return False
+        git("add", checks.STATUS_LOG)
+        committed = git("commit", "-m", "history: %s - %s - %s" % (company, status, at.strip()))
+        if committed.returncode != 0:
+            git("reset", "--hard", "HEAD")
+            print("history: FAIL - git could not record the entry")
+            return False
+        pushed, detail = push()
+        if not pushed:
+            undo_last_commit()
+            print("history: push rejected (%s)" % detail)
+            return False
+        print("history ok: %s | %s | %s | committed" % (company, status, at.strip()))
+        return True
+
+    ok, detail = pull()
+    if not ok:
+        print("history: FAIL - could not pull before recording (%s); nothing changed" % detail)
+        return 1
+    if attempt():
+        return 0
+    ok, detail = pull()
+    if not ok:
+        print("history: FAIL - retry could not pull (%s); nothing changed" % detail)
+        return 1
+    return 0 if attempt() else 1
 
 
 def cmd_status(url, row_date, new_status, source, note=None, at=None):
@@ -757,6 +860,10 @@ USAGE = """usage: python apply.py <command> ...
                        current status, in one commit, after validate. Refuses an unknown status,
                        a missing source, a row it cannot find, an ambiguous row, and a status the
                        row already has. The row date is YYYY-MM-DD.
+  history <url> <row date> <status> --source "<where>" --at "<ISO>" [--note "..."]
+                       append one status.log entry without changing the row's current status,
+                       for backfilling an event we can date. Refuses an entry whose status
+                       differs from the row's current one, and one out of order.
   abandon <url> <reason>
                        close a claim without recording it (no row, no log line)
   pending              list claims still in 'sending' (exit 1 if any)"""
@@ -875,6 +982,33 @@ def main(argv):
             print(USAGE)
             return 2
         return cmd_status(positional[0], positional[1], positional[2], source, note, at)
+    if command == "history":
+        args = argv[2:]
+        source = None
+        note = None
+        at = None
+        positional = []
+        index = 0
+        while index < len(args):
+            if args[index] == "--source" and index + 1 < len(args):
+                source = args[index + 1]
+                index += 2
+            elif args[index] == "--note" and index + 1 < len(args):
+                note = args[index + 1]
+                index += 2
+            elif args[index] == "--at" and index + 1 < len(args):
+                at = args[index + 1]
+                index += 2
+            elif args[index].startswith("--"):
+                print(USAGE)
+                return 2
+            else:
+                positional.append(args[index])
+                index += 1
+        if len(positional) != 3:
+            print(USAGE)
+            return 2
+        return cmd_history(positional[0], positional[1], positional[2], source, note, at)
     if command == "abandon":
         if len(argv) != 4:
             print(USAGE)
