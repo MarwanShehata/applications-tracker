@@ -1,0 +1,23 @@
+{
+  "url": "https://protei.ru/",
+  "url_key": "https://protei.ru",
+  "company": "НТЦ ПРОТЕЙ",
+  "title": "Junior разработчик",
+  "track": "fe",
+  "date": "Dec 30",
+  "platform": "Email",
+  "description": "وظيفة مطوّر مبتدئ (junior) في НТЦ ПРОТЕЙ، قُدِّم طلب مباشر (unsolicited) بالبريد الإلكتروني إلى بريد الشركة، ولا يوجد إعلان وظيفة منشور.",
+  "letter": "",
+  "letter_label": "Email application",
+  "status": "sent",
+  "opened": "2026-12-30T03:24:40+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "unsolicited email application with no published vacancy, so the recorded title is the company's generic junior developer wording and the gate cannot place it in a family; the application genuinely went out and the lane records it as frontend",
+    "title_as_posted": "Junior разработчик",
+    "fit_bucket": "rejected"
+  },
+  "inbox_check": "searched the synced mailbox archive for the company and this url: no message for this job; the send is evidenced by the lane's outgoing-email record",
+  "proof": "the ЛЭТИ partner list lane records an unsolicited application email sent on 30 Dec 2026 from his own account to the company's jobs address; there is no published vacancy",
+  "closed": "2026-12-30T03:24:43+00:00"
+}
