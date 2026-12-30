@@ -1,0 +1,23 @@
+{
+  "url": "https://wuzzuf.net/jobs/p/jxkhfxbnklof-full-stack-ai-engineer-nylix-ai-giza-egypt",
+  "url_key": "https://wuzzuf.net/jobs/p/jxkhfxbnklof-full-stack-ai-engineer-nylix-ai-giza-egypt",
+  "company": "Nylix AI",
+  "title": "Full-Stack AI Engineer",
+  "track": "fe",
+  "date": "Dec 30",
+  "platform": "Wuzzuf",
+  "description": "وظيفة مهندس Full-Stack AI في شركة Nylix AI (شركة برمجيات تعمل على وكلاء الذكاء الاصطناعي والأتمتة الذكية وتطوير البرمجيات)، بدوام كامل وعن بُعد بالكامل، ومقرها الجيزة في مصر. المهام: بناء ونشر تطبيقات مدعومة بالذكاء الاصطناعي ووكلاء LLM، وبناء واجهات ويب ولوحات تحكم بـ React، وخدمات خلفية وواجهات API وقواعد بيانات، وربط حلول الذكاء الاصطناعي بأنظمة الجهات الخارجية، والنشر على السحابة والتحسين. المطلوب: خبرة من سنة إلى ثلاث سنوات في تطوير البرمجيات، وخبرة عملية في LLMs ودمج الذكاء الاصطناعي، وإتقان Python وJavaScript/TypeScript، وخبرة في React وNext.js وREST وSQL وGit والنشر السحابي، وإنجليزية جيدة. الراتب غير معلن. التقديم عبر Wuzzuf.",
+  "letter": "",
+  "letter_label": "Wuzzuf application",
+  "status": "sent",
+  "opened": "2026-12-30T07:46:07+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "the application genuinely went out: Wuzzuf shows Already applied for this job; the title is an AI/full-stack engineer role the gate cannot place in the frontend or mechanical families, and it is recorded as frontend because the work is React and Next.js on the front end",
+    "title_as_posted": "Full-Stack AI Engineer",
+    "fit_bucket": "rejected"
+  },
+  "inbox_check": "the Wuzzuf page for this job shows Already applied; no mailbox message for this job was found",
+  "proof": "Wuzzuf shows the application already made for this job; the page is the confirmation",
+  "closed": "2026-12-30T07:46:08+00:00"
+}
