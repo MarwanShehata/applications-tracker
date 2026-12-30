@@ -1,0 +1,23 @@
+{
+  "url": "https://work.turing.com/dashboard/job-application/121183",
+  "url_key": "https://work.turing.com/dashboard/job-application/121183",
+  "company": "Turing",
+  "title": "Engineering Expert (Classical Mechanics and Electrical Networks)",
+  "track": "me",
+  "date": "Dec 30",
+  "platform": "Turing",
+  "description": "",
+  "letter": "",
+  "letter_label": "",
+  "status": "abandoned",
+  "opened": "2026-12-30T14:25:50+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "mechanical/electrical engineering subject-matter role on Turing's AI-training work, mechanical track per the user",
+    "title_as_posted": "Engineering Expert (Classical Mechanics and Electrical Networks)",
+    "fit_bucket": "rejected"
+  },
+  "inbox_check": "searched the connected Gmail for Turing and this role: nothing; the row is staged before submission at the request of the user, the submitting lane records the proof",
+  "reason": "same application as the 24 Dec Turing 121183 row recorded through the Crossing Hurdles referral; the user decided one row with one history, so this claim is not recorded",
+  "closed": "2026-12-30T14:27:13+00:00"
+}
