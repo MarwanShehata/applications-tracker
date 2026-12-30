@@ -417,3 +417,5 @@
 2026-12-28T15:22:00+03:00	Витрина ТВ	https://hh.ru/vacancy/140540380	Dec 27	pending	hh-chat	employer acknowledgement on hh chat only; no status change
 2026-12-27T00:00:00+03:00	Спорт Групп	https://hh.ru/vacancy/140438988	Dec 23	rejected	hh-chat	rejection on hh chat; the date is certain, the time was not recorded
 2026-12-27T17:52:00+03:00	АНО ДПО СПб Институт раннего вмешательства	https://hh.ru/vacancy/140269113	Dec 25	action	hh-chat	first screening question from the employer on hh chat
+2026-12-17T15:19:00+03:00	Добро	https://hh.ru/vacancy/140473925	Dec 17	rejected	hh-chat	rejection on hh chat; the chat calls it Middle Fullstack Developer (React / Vue + Nest.js) and this row carries the same role without the word Middle
+2026-12-17T12:39:00+03:00	Aston	https://hh.ru/vacancy/140370866	Dec 17	rejected	hh-chat	rejection on hh chat; the chat title matches this row exactly, parentheses included, while the other Aston posting dated 17 Dec carries the same role without the parentheses
