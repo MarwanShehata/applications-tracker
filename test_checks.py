@@ -749,6 +749,29 @@ class CorrectChecks(unittest.TestCase):
         self.assertIn("وصف جديد للاختبار", self._row(root, url))
         self.assertEqual(self._log_line(root, url), before)
 
+    def test_title_and_date_move_the_row_and_its_log_line(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        code, out = run_apply(root, "correct", url, self._iso(row_date),
+                              "--title", "Инженер-конструктор R&D отдела",
+                              "--date", "2026-12-16")
+        self.assertEqual(code, 0, out)
+        row = self._row(root, url)
+        self.assertIn("Инженер-конструктор R&D отдела", row)
+        self.assertIn('d:"Dec 16"', row)
+        parts = self._log_line(root, url)
+        self.assertEqual(parts[2], "Инженер-конструктор R&D отдела")
+        self.assertEqual(parts[5], "Dec 16")
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+    def test_bad_new_date_is_refused(self):
+        root = make_repo(self)
+        url, _company, row_date = self._first_backfill(root)
+        code, out = run_apply(root, "correct", url, self._iso(row_date), "--date", "16 Dec")
+        self.assertEqual(code, 1, out)
+        self.assertIn("new date", out)
+
     def test_unknown_url_is_refused(self):
         root = make_repo(self)
         code, out = run_apply(root, "correct", "https://example.com/jobs/not-here", "2026-12-26", "--company", "X")
@@ -867,6 +890,17 @@ class StatusHistoryChecks(unittest.TestCase):
         self.assertIn('s:"replied"', row)
         code, out = run_in(root, "validate")
         self.assertEqual(code, 0, out)
+
+    def test_status_change_keeps_the_row_indent(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        for step in ("replied", "interview"):
+            code, out = run_apply(root, "status", url, self._iso(row_date), step,
+                                  "--source", "email", "--note", "step " + step)
+            self.assertEqual(code, 0, out)
+            with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+                row = [l for l in handle if l.strip().startswith("{d:") and url in l][0]
+            self.assertEqual(len(row) - len(row.lstrip(" ")), 2, row)
 
     def test_history_appends_without_changing_the_row_status(self):
         root = make_repo(self)

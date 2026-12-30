@@ -4,7 +4,9 @@
     python apply.py claim '<json row>'   claim a vacancy before sending (pushed to the remote)
     python apply.py done <url> <proof>   record the send: claim + row + log, pushed
     python apply.py pending              list claims still in 'sending'
-    python apply.py correct <url> <date> change named fields on one existing row and its log line
+    python apply.py correct <url> <date> change named fields (company, title, description,
+                                         date, url) on one existing row, its log line and its
+                                         status entries, together
     python apply.py status <url> <date> <status> --source "..."  record a status change with its timestamp
     python apply.py history <url> <date> <status> --source "..." --at "..."  backfill one dated entry
 
@@ -408,7 +410,7 @@ def cmd_status(url, row_date, new_status, source, note=None, at=None):
             return False
         changed = dict(fields)
         changed["s"] = new_status
-        new_line = checks._row_line(changed)
+        new_line = checks._row_line(changed).lstrip()
         new_text = text.replace(line, new_line, 1)
 
         log_before = ""
@@ -580,7 +582,8 @@ def cmd_done(url, proof, description=None, applied_at=None, opening_status="pend
     return 0
 
 
-def cmd_correct(url, row_date, company=None, description=None, new_url=None):
+def cmd_correct(url, row_date, company=None, description=None, new_url=None,
+                title=None, new_date=None):
     """Change named fields on one existing row and its log line, together."""
     if not url or not row_date:
         print("correct: FAIL - a url and a row date are required")
@@ -588,11 +591,13 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None):
     new_company = company.strip() if company else None
     new_description = description.strip() if description else None
     new_url = new_url.strip() if new_url else None
+    new_title = title.strip() if title else None
     if new_url and not re.match(r"^https?://", new_url):
         print("correct: FAIL - --url %r is not an http(s) URL" % new_url)
         return 1
-    if not (new_company or new_description or new_url):
-        print("correct: FAIL - nothing to change; pass --company, --description and/or --url")
+    if not (new_company or new_description or new_url or new_title or new_date):
+        print("correct: FAIL - nothing to change; pass --company, --title, --description, "
+              "--date and/or --url")
         return 1
     try:
         as_date = datetime.date.fromisoformat(row_date.strip())
@@ -600,6 +605,14 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None):
         print("correct: FAIL - row date %r must be YYYY-MM-DD" % row_date)
         return 1
     tracker_date = "%s %d" % (checks.MONTHS[as_date.month - 1], as_date.day)
+    new_tracker_date = None
+    if new_date:
+        try:
+            as_new_date = datetime.date.fromisoformat(new_date.strip())
+        except ValueError:
+            print("correct: FAIL - new date %r must be YYYY-MM-DD" % new_date)
+            return 1
+        new_tracker_date = "%s %d" % (checks.MONTHS[as_new_date.month - 1], as_new_date.day)
 
     def attempt():
         text = checks._read_data_js()
@@ -619,9 +632,12 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None):
             return False
         number, line, fields = matches[0]
         old_company = fields.get("c", "").strip()
+        old_title = fields.get("r", "").strip()
         changed = dict(fields)
         if new_company:
             changed["c"] = new_company
+        if new_title:
+            changed["r"] = new_title
         if new_description:
             changed["ar"] = new_description
         if new_url:
@@ -630,10 +646,12 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None):
                 print("correct: FAIL - %s is already another row's url; nothing changed" % new_url)
                 return False
             changed["u"] = new_url
+        if new_tracker_date:
+            changed["d"] = new_tracker_date
         if changed == fields:
             print("correct: FAIL - row %d already holds those values; nothing changed" % number)
             return False
-        new_line = checks._row_line(changed)
+        new_line = checks._row_line(changed).lstrip()
         if line not in text:
             print("correct: FAIL - could not locate row %d in data.js; nothing changed" % number)
             return False
@@ -648,65 +666,82 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None):
         hits = [index for index, entry in enumerate(log_lines)
                 if entry.strip() and not entry.startswith("#")
                 and checks._log_key(entry.split("\t")) == (old_company, key, tracker_date)]
-        if (new_company or new_url) and len(hits) != 1:
+        log_touch = bool(new_company or new_url or new_title or new_tracker_date)
+        if log_touch and len(hits) != 1:
             print("correct: FAIL - %d log lines match the row (%s %s %s); refusing to guess"
                   % (len(hits), old_company, url, tracker_date))
             return False
         log_after = log_before
-        if new_company or new_url:
+        if log_touch:
             parts = log_lines[hits[0]].split("\t")
             if new_company:
                 parts[1] = new_company
+            if new_title:
+                parts[2] = new_title
             if new_url:
                 parts[3] = new_url
+            if new_tracker_date:
+                parts[5] = new_tracker_date
             log_lines[hits[0]] = "\t".join(parts)
             log_after = "\n".join(log_lines)
 
         with open(checks._data_js_path(), "w", encoding="utf-8") as handle:
             handle.write(new_text)
-        if new_company or new_url:
+        if log_touch:
             with open(log_path, "w", encoding="utf-8") as handle:
                 handle.write(log_after)
+
         claim_path_touched = None
         claim_before = None
-        if new_url:
-            old_key = checks.url_key(fields.get("u", ""))
-            for name in sorted(os.listdir(CLAIMS)):
-                if not name.endswith(".json"):
-                    continue
-                candidate = os.path.join(CLAIMS, name)
-                try:
-                    with open(candidate, encoding="utf-8") as handle:
-                        data = json.load(handle)
-                except (OSError, ValueError):
-                    continue
-                if (checks.url_key(str(data.get("url", ""))) == old_key
-                        and str(data.get("company", "")).strip() == old_company):
-                    claim_path_touched = candidate
-                    with open(candidate, encoding="utf-8") as handle:
-                        claim_before = handle.read()
+        for name in sorted(os.listdir(CLAIMS)):
+            if not name.endswith(".json"):
+                continue
+            candidate = os.path.join(CLAIMS, name)
+            try:
+                with open(candidate, encoding="utf-8") as handle:
+                    data = json.load(handle)
+            except (OSError, ValueError):
+                continue
+            if (checks.url_key(str(data.get("url", ""))) == key
+                    and str(data.get("company", "")).strip() == old_company):
+                claim_path_touched = candidate
+                with open(candidate, encoding="utf-8") as handle:
+                    claim_before = handle.read()
+                if new_url:
                     data["url"] = new_url
                     data["url_key"] = checks.url_key(new_url)
-                    with open(candidate, "w", encoding="utf-8") as handle:
-                        json.dump(data, handle, ensure_ascii=False, indent=2)
-                        handle.write("\n")
-                    break
+                if new_company:
+                    data["company"] = new_company
+                if new_title:
+                    data["title"] = new_title
+                if new_tracker_date:
+                    data["date"] = new_tracker_date
+                with open(candidate, "w", encoding="utf-8") as handle:
+                    json.dump(data, handle, ensure_ascii=False, indent=2)
+                    handle.write("\n")
+                break
+
         status_path = checks.status_log_path()
         status_before = None
-        if new_url and os.path.exists(status_path):
+        status_touch = bool(new_company or new_url or new_tracker_date)
+        if status_touch and os.path.exists(status_path):
             with open(status_path, encoding="utf-8") as handle:
                 status_before = handle.read()
             lines = status_before.split("\n")
             touched = False
-            old_key_for_status = checks.url_key(fields.get("u", ""))
             for index, entry in enumerate(lines):
                 if not entry.strip() or entry.startswith("#"):
                     continue
                 parts = entry.split("\t")
                 if (len(parts) == 7 and parts[1].strip() == old_company
-                        and checks.url_key(parts[2]) == old_key_for_status
+                        and checks.url_key(parts[2]) == key
                         and parts[3].strip() == tracker_date):
-                    parts[2] = new_url
+                    if new_company:
+                        parts[1] = new_company
+                    if new_url:
+                        parts[2] = new_url
+                    if new_tracker_date:
+                        parts[3] = new_tracker_date
                     lines[index] = "\t".join(parts)
                     touched = True
             if touched:
@@ -722,14 +757,14 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None):
                 with open(claim_path_touched, "w", encoding="utf-8") as handle:
                     handle.write(claim_before)
             if status_before is not None:
-                with open(checks.status_log_path(), "w", encoding="utf-8") as handle:
+                with open(status_path, "w", encoding="utf-8") as handle:
                     handle.write(status_before)
             print(message)
             print("correct: FAIL - validate refused the change; files restored")
             return False
 
         git("add", "data.js", checks.SUBMISSIONS_LOG)
-        if new_url:
+        if status_touch:
             git("add", checks.STATUS_LOG)
         if claim_path_touched:
             git("add", os.path.join(checks.CLAIMS_DIR, os.path.basename(claim_path_touched)))
@@ -746,8 +781,9 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None):
             print("correct: push rejected (%s)" % detail)
             return False
         sha = git("rev-parse", "--short", "HEAD").stdout.strip()
-        print("correct ok: %s | %s | row %d | committed (%s)"
-              % (new_company or old_company, tracker_date, number, sha))
+        print("correct ok: %s | %s -> %s | row %d | committed (%s)"
+              % (new_company or old_company, old_title if new_title else tracker_date,
+                 new_tracker_date or tracker_date, number, sha))
         return True
 
     ok, detail = pull()
@@ -932,6 +968,8 @@ def main(argv):
         company = None
         description = None
         new_url = None
+        title = None
+        new_date = None
         positional = []
         args = argv[2:]
         index = 0
@@ -945,6 +983,12 @@ def main(argv):
             elif args[index] == "--url" and index + 1 < len(args):
                 new_url = args[index + 1]
                 index += 2
+            elif args[index] == "--title" and index + 1 < len(args):
+                title = args[index + 1]
+                index += 2
+            elif args[index] == "--date" and index + 1 < len(args):
+                new_date = args[index + 1]
+                index += 2
             elif args[index].startswith("--"):
                 print(USAGE)
                 return 2
@@ -954,7 +998,8 @@ def main(argv):
         if len(positional) != 2:
             print(USAGE)
             return 2
-        return cmd_correct(positional[0], positional[1], company, description, new_url)
+        return cmd_correct(positional[0], positional[1], company, description, new_url,
+                           title, new_date)
     if command == "status":
         args = argv[2:]
         source = None

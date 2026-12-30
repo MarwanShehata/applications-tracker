@@ -52,7 +52,7 @@ Every status change is recorded with its timestamp in `status.log`, so the order
 - The page shows a small timeline under the status of each row, read from `status.log` and merged with changes made in the browser, which are timestamped and kept in local storage.
 - Rows that predate this have no history and are left alone; validate only checks rows that have entries.
 
-`correct <url> <row date> [--company "<name>"] [--description "<Arabic>"]` changes only the named fields on one existing row and, when the company changes, the same field on that row's log line, in one commit. It refuses a row it cannot find, a row date that matches more than one row, a value the row already holds, a failed validate and a rejected push, and it never touches a field you did not name. The row date is YYYY-MM-DD like every other command.
+`correct <url> <row date> [--company "<name>"] [--title "<role>"] [--description "<Arabic>"] [--date YYYY-MM-DD] [--url "<new url>"]` changes only the named fields on one existing row, in one commit. When a field that is part of the row key changes (company, date, url) the log line, the status entries and any claim move with it, so the row never loses its history. It refuses a row it cannot find, a row date that matches more than one row, a value the row already holds, a failed validate and a rejected push, and it never touches a field you did not name. The row date is YYYY-MM-DD like every other command.
 
 `abandon <url> "<reason>"` closes a claim that will not be sent: status `abandoned` with the reason, no row and no log line. It stops counting as stale and `pending` stops listing it. An abandoned claim does not block the job: `claim` accepts the same url again and replaces the abandoned file, which stays in git history.
 

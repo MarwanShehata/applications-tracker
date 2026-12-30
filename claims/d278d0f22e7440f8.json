@@ -1,0 +1,23 @@
+{
+  "url": "https://hh.ru/vacancy/139651931",
+  "url_key": "https://hh.ru/vacancy/139651931",
+  "company": "Bercut",
+  "title": "Senior/Lead Web-developer",
+  "track": "fe",
+  "date": "Dec 3",
+  "platform": "hh.ru",
+  "description": "وظيفة Senior/Lead Web-developer (مطوّر ويب أول أو قائد فريق) في شركة Bercut، منشورة على hh.ru. الوصف التفصيلي غير متاح لأن صفحة الوظيفة أصبحت مقيّدة من صاحب العمل، فالمسجّل هنا هو العنوان فقط: تطوير ويب بمستوى أول أو قيادة فريق تطوير.",
+  "letter": "",
+  "letter_label": "No letter (applied on hh.ru)",
+  "status": "sent",
+  "opened": "2026-12-30T02:17:56+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "the application genuinely went out: the hh chat shows it sent on 3 Dec 18:13 and the employer rejected it on 17 Dec, so the record has to exist",
+    "title_as_posted": "Senior/Lead Web-developer",
+    "fit_bucket": "rejected"
+  },
+  "inbox_check": "searched the mailbox archive for Bercut and this url: no prior mail for this job; the evidence is the hh chat, not mail",
+  "proof": "hh chat for this vacancy shows the application sent 3 Dec 18:13 MSK; the employer's message on 17 Dec says the position is already closed",
+  "closed": "2026-12-30T02:17:58+00:00"
+}
