@@ -1,0 +1,23 @@
+{
+  "url": "https://aston.dev/",
+  "url_key": "https://aston.dev",
+  "company": "Aston",
+  "title": "Стажировка, направление Разработчик",
+  "track": "fe",
+  "date": "Dec 30",
+  "platform": "Yandex Form",
+  "description": "شركة Aston — استمارة التقديم على التدريب عبر فورم Yandex، اتجاه Разработчик، سانت بطرسبرغ، مع ذكر الجامعة والبرنامج والسنة الدراسية، ولا يوجد حقل لرفع السيرة الذاتية فذُكرت روابط البورتفوليو وGitHub في نص الإجابة.",
+  "letter": "",
+  "letter_label": "Yandex Form application (no CV field)",
+  "status": "sent",
+  "opened": "2026-12-30T13:00:33+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "frontend internship at a security vendor, applied for the frontend track; the title names the programme, not a different discipline",
+    "title_as_posted": "Стажировка, направление Разработчик",
+    "fit_bucket": "rejected"
+  },
+  "inbox_check": "searched the connected Gmail for the company name and the role title: nothing about this application; the send was confirmed by the user (Sent folder / confirmation screen)",
+  "proof": "Yandex form returned a confirmation screen (Спасибо! Ваше сообщение отправлено); user report",
+  "closed": "2026-12-30T13:00:33+00:00"
+}
