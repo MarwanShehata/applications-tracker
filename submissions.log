@@ -1,0 +1,601 @@
+# submissions.log - written only by `python checks.py submit`
+# columns: timestamp | company | title | url | track | row_date | letter_sha256 | source
+# source=gate means the row went through the gate; source=backfill marks rows that predate it
+backfill	Aston	JavaScript/React разработчик (стажер)	https://hh.ru/vacancy/141100751	fe	Dec 27	-	backfill
+backfill	Аванесян Эрик Арменович	Fullstack-разработчик	https://hh.ru/vacancy/141109371	fe	Dec 27	-	backfill
+backfill	Минин Юрий Владимирович	Верстальщик карточек товара на маркетплейсах	https://hh.ru/vacancy/140196933	fe	Dec 27	-	backfill
+backfill	Назаров Мухибулло Хабибуллович	Разработчик сервиса аналитики (Next.js / TypeScript)	https://hh.ru/vacancy/140163711	fe	Dec 27	-	backfill
+backfill	Арконт	Инженер-конструктор	https://hh.ru/vacancy/140094322	me	Dec 27	-	backfill
+backfill	Принта	Инженер-механик	https://hh.ru/vacancy/140108558	me	Dec 27	-	backfill
+backfill	Главспецстрой	Инженер - конструктор	https://zarplata.ru/vacancy/140311635	me	Dec 27	-	backfill
+backfill	Viseven	Junior Front-end Developer (Talent Pool)	https://jobs.lever.co/viseven/7045e804-ae23-4fc9-995a-812ccffc4849	fe	Dec 27	-	backfill
+backfill	Wind Pioneers	Speculative frontend application	https://www.wind-pioneers.com/contact/	fe	Dec 26	-	backfill
+backfill	429 Technologies (DoSpace)	Speculative frontend application	https://dospace.com/contact	fe	Dec 26	-	backfill
+backfill	Sparktech Agency	Speculative frontend application	https://sparktech.agency/contact	fe	Dec 26	-	backfill
+backfill	Bluehouse Technology	Speculative frontend application	https://bluehouse-technology.co.uk/contact.html	fe	Dec 26	-	backfill
+backfill	Dafa	Speculative frontend application	https://www.dafa.iq/careers	fe	Dec 26	-	backfill
+backfill	iCreativez	Speculative frontend application	https://icreativez.com/	fe	Dec 26	-	backfill
+backfill	BrowserStack	Speculative frontend application	https://www.browserstack.com/careers	fe	Dec 26	-	backfill
+backfill	MindMons	Speculative frontend application	https://www.mindmons.com/contact-us	fe	Dec 26	-	backfill
+backfill	PayTR	Speculative frontend application	https://www.paytr.com/kariyer	fe	Dec 26	-	backfill
+backfill	Nile71 / Mostafa Fawzy	Mechanical Engineer (remote from Egypt)	https://www.linkedin.com/posts/mostafa-fawzy-a1a18527a_hiring-mechanical-engineer-remote-from-activity-7533817593539887104-8yQp	me	Dec 26	-	backfill
+backfill	Kehela Mobility & Engineering	Mechanical Design Engineer (remote)	https://ae.linkedin.com/posts/eman-esmail-msc-51443670_solidworks-activity-7504230468117131264-E3bS	me	Dec 26	-	backfill
+backfill	Royal HR (Saudi client)	Web Frontend Engineer (React)	https://www.linkedin.com/posts/mai-abdallah-a6b866419_remotejobs-backenddeveloper-reactdeveloper-activity-7539410195924291584-bqdT	fe	Dec 26	-	backfill
+backfill	ГКУ Инфогород	Технический писатель	https://hh.ru/vacancy/139646881	ot	Dec 26	-	backfill
+backfill	ГКУ Инфогород	Fullstack-тестировщик	https://hh.ru/vacancy/139504612	ot	Dec 26	-	backfill
+backfill	efin	QA инженер / QA тестировщик (middle / middle+)	https://hh.ru/vacancy/141103692	ot	Dec 26	-	backfill
+backfill	ЭЛМ Технологии	QA инженер	https://hh.ru/vacancy/141098088	ot	Dec 26	-	backfill
+backfill	Верный Код	QA Engineer FullStack	https://hh.ru/vacancy/140127769	ot	Dec 26	-	backfill
+backfill	РОСНАНО	Бизнес-аналитик / технический писатель	https://hh.ru/vacancy/140476811	ot	Dec 26	-	backfill
+backfill	1С-КСУ	Fullstack-разработчик ГИС (React, TypeScript, PostgreSQL/PostGIS)	https://hh.ru/vacancy/139995717	fe	Dec 26	-	backfill
+backfill	Turing	Mechanical Engineering	https://work.turing.com/dashboard/job-application/100608	me	Dec 25	-	backfill
+backfill	EOMS	Frontend Developer - React / Next.js	https://www.linkedin.com/jobs/view/4506361355/	fe	Dec 26	-	backfill
+backfill	Dealeva	Frontend Engineer (React/Next.js)	https://www.afroremote.com/jobs/frontend-engineer-react-next-js-dealeva-b59898df.html	fe	Dec 26	-	backfill
+backfill	Taskdesk	Software Engineer (TypeScript / Node / React)	https://github.com/taskdeskdev/taskdesk	fe	Dec 25	-	backfill
+backfill	Taskade	Front-end Engineer	https://www.taskade.com	fe	Dec 25	-	backfill
+backfill	Alta Personnel	Инженер-конструктор	https://hh.ru/vacancy/140557110	me	Dec 25	-	backfill
+backfill	Alta Personnel	Инженер-конструктор	https://hh.ru/vacancy/140557111	me	Dec 25	-	backfill
+backfill	Alta Personnel	Инженер-конструктор	https://hh.ru/vacancy/140557113	me	Dec 25	-	backfill
+backfill	Freedome	Инженер-проектировщик SolidWorks (каркасное домостроение)	https://hh.ru/vacancy/139861461	me	Dec 25	-	backfill
+backfill	Genesis	Технолог подготовки спецификаций	https://hh.ru/vacancy/140206413	me	Dec 25	-	backfill
+backfill	Профтехфасад	Инженер-проектировщик/конструктор НВФ	https://hh.ru/vacancy/140572532	me	Dec 25	-	backfill
+backfill	ГК ДИАТ	Инженер-проектировщик (КМ, НФС)	https://hh.ru/vacancy/140542114	me	Dec 25	-	backfill
+backfill	Мартынов Сергей Владимирович	Инженер-проектировщик	https://hh.ru/vacancy/140276624	me	Dec 25	-	backfill
+backfill	Компания СМАЙЛ	Конструктор-технолог по дверям	https://hh.ru/vacancy/140080884	me	Dec 25	-	backfill
+backfill	КСК ЭКСПЕРТ	Конструктор - проектировщик	https://hh.ru/vacancy/140129926	me	Dec 25	-	backfill
+backfill	БЮРО	Конструктор-дизайнер мебели	https://hh.ru/vacancy/140087269	me	Dec 25	-	backfill
+backfill	БАРСУК	Fullstack-разработчик (Java + React), middle	https://hh.ru/vacancy/139954996	fe	Dec 25	-	backfill
+backfill	Т Плюс	Веб-разработчик	https://hh.ru/vacancy/139245465	fe	Dec 25	-	backfill
+backfill	Суровцева Наталья Борисовна	Founding AI Product Engineer / Первый AI-разработчик компании	https://hh.ru/vacancy/140106240	fe	Dec 25	-	backfill
+backfill	AkulaPlay	Специалист по автоматизациям (вайбкодер)	https://hh.ru/vacancy/139993940	fe	Dec 25	-	backfill
+backfill	Яна	Инженер-конструктор / Механик	https://www.avito.ru/moskva/vakansii/inzhener-_konstruktor_mehanik_8467889707	me	Dec 25	-	backfill
+backfill	QIWI	Специалист технической поддержки пользователей (виртуальные карты)	https://hh.ru/vacancy/140151977	ot	Dec 25	-	backfill
+backfill	Экспим-Консалт	Fullstack-разработчик / AI-разработчик (ИИ-агенты и автоматизация бизнеса)	https://hh.ru/vacancy/140425504	fe	Dec 25	-	backfill
+backfill	ВанВин	Личный помощник/ассистент руководителя	https://hh.ru/vacancy/140160944	ot	Dec 25	-	backfill
+backfill	АНО ДПО СПб Институт раннего вмешательства	Помощник маркетолога	https://hh.ru/vacancy/140269113	ot	Dec 25	-	backfill
+backfill	«Ваш инвестор»	Тестировщик	https://hh.ru/vacancy/140078683	ot	Dec 25	-	backfill
+backfill	Призма	QA инженер	https://hh.ru/vacancy/140972705	ot	Dec 24	-	backfill
+backfill	ГК «СНАБЖЕНИЕ»	Python-разработчик	https://hh.ru/vacancy/140968541	fe	Dec 24	-	backfill
+backfill	micro1	Senior Mechanical Design Engineer, Robotics Machined Components	https://jobs.micro1.ai/	me	Dec 24	-	backfill
+backfill	micro1	Senior Mechanical Design Engineer, Consumer Electronics	https://jobs.micro1.ai/	me	Dec 24	-	backfill
+backfill	Alignerr	JavaScript Developer	https://alignerr.com/	fe	Dec 24	-	backfill
+backfill	Alignerr	TypeScript Developer	https://alignerr.com/	fe	Dec 24	-	backfill
+backfill	Alignerr	JavaScript Engineer	https://alignerr.com/	fe	Dec 24	-	backfill
+backfill	Alignerr	Software Engineer - Project Creation	https://alignerr.com/	fe	Dec 24	-	backfill
+backfill	Studio Aurora	Software Engineer (Contract Remote)	https://www.studioaurora.io/careers	fe	Dec 25	-	backfill
+backfill	Turing	CAD & Simulation Engineer (Aerospace/Mechanical/Electrical)	https://work.turing.com/dashboard/job-application/122580	me	Dec 24	-	backfill
+backfill	Turing	Engineering Design and Simulation Consultant	https://work.turing.com/dashboard/job-application/80173	me	Dec 24	-	backfill
+backfill	Turing	Senior Software Engineer - Python (LLM Evaluation & Repository Validation)	https://work.turing.com/dashboard/job-application/37595	fe	Dec 24	-	backfill
+backfill	Turing	AI Benchmark Quality Reviewer	https://work.turing.com/dashboard/job-application/122494	ot	Dec 24	-	backfill
+backfill	Turing	Engineering Expert - AI Evaluation, Simulation & Design (Turing 121183)	https://work.turing.com/r/a22qsgcRTU	me	Dec 24	-	backfill
+backfill	Turing	Code Reviewer - JavaScript	https://www.linkedin.com/jobs/view/4485483150/	fe	Dec 24	-	backfill
+backfill	Gini Talent	Junior Software Engineer	https://www.linkedin.com/jobs/view/4505172118/	fe	Dec 24	-	backfill
+backfill	YO HR Consultancy	Frontend / UI Engineer - Remote	https://www.linkedin.com/jobs/view/4494238464/	fe	Dec 24	-	backfill
+backfill	YO HR Consultancy	Full Stack Software Engineer - Remote	https://www.linkedin.com/jobs/view/4493805011/	fe	Dec 24	-	backfill
+backfill	YO HR Consultancy	Data Annotator - Remote	https://www.linkedin.com/jobs/view/4493421585/	ot	Dec 24	-	backfill
+backfill	YO HR Consultancy	Mechanical Engineering Expert - Remote	https://www.linkedin.com/jobs/view/4493488830/	me	Dec 24	-	backfill
+backfill	Machina+	Full Stack Developer (Contract)	https://www.linkedin.com/jobs/view/4503810180/	fe	Dec 24	-	backfill
+backfill	TRACE studio	QA / Специалист по тестированию	https://hh.ru/vacancy/140973639	ot	Dec 24	-	backfill
+backfill	Глушкова Ксения Евгеньевна	Manual QA Engineer (Mobile | Web)	https://hh.ru/vacancy/141045223	ot	Dec 24	-	backfill
+backfill	ЦО Коалиция	Тестировщик-QA Engineer	https://hh.ru/vacancy/141002968	ot	Dec 24	-	backfill
+backfill	Winline. IT & TECH	Technical writer / Технический писатель	https://hh.ru/vacancy/140605940	ot	Dec 24	-	backfill
+backfill	Первый Бит	Специалист технической поддержки (L1 / IT-компания PremiumBonus)	https://hh.ru/vacancy/140295411	ot	Dec 24	-	backfill
+backfill	Информационные системы и сервисы	Специалист технической поддержки (Специалист отдела сопровождения ГИС)	https://hh.ru/vacancy/140099196	ot	Dec 24	-	backfill
+backfill	Инвестиционный дом D8	Инженер по тестированию ПО	https://hh.ru/vacancy/141051346	ot	Dec 24	-	backfill
+backfill	K2 Тех	QA-инженер	https://hh.ru/vacancy/140393266	ot	Dec 24	-	backfill
+backfill	Crossing Hurdles	Arabic AI Rater	https://www.linkedin.com/jobs/view/4502930293/	ot	Dec 23	-	backfill
+backfill	Appen	Data Annotator Russian	https://www.linkedin.com/jobs/view/4502645559/	ot	Dec 23	-	backfill
+backfill	maids.cc - AI & Tech	AI Business/Data Analyst	https://www.linkedin.com/jobs/view/4503653419/	ot	Dec 23	-	backfill
+backfill	Tribe	Affiliate Manager (Arabic Speaking)	https://www.linkedin.com/jobs/view/4488956614/	ot	Dec 23	-	backfill
+backfill	Лига Цифровой Экономики	Консультант по инженерному анализу	https://hh.ru/vacancy/141043696	me	Dec 23	-	backfill
+backfill	Синтера	Fullstack-разработчик (Next.js / PostgreSQL/Prisma/S3)	https://hh.ru/vacancy/141042617	fe	Dec 23	-	backfill
+backfill	RWB (Wildberries & Russ)	Асессор	https://hh.ru/vacancy/140865957	ot	Dec 23	-	backfill
+backfill	Спорт Групп	Редактор базы знаний / Технический писатель (в отдел обучения)	https://hh.ru/vacancy/140460067	ot	Dec 23	-	backfill
+backfill	Спорт Групп	Специалист поддержки клиентов (чат линия)	https://hh.ru/vacancy/140438988	ot	Dec 23	-	backfill
+backfill	ROSSKO	Специалист технической поддержки 1-я линия	https://hh.ru/vacancy/140408661	ot	Dec 23	-	backfill
+backfill	Проектинвест	ИИ-инженер	https://hh.ru/vacancy/140542816	fe	Dec 23	-	backfill
+backfill	Латунная мастерская	Латунная мастерская	https://hh.ru/vacancy/140114057	me	Dec 23	-	backfill
+backfill	Leon	Сотрудник выходного дня	https://hh.ru/vacancy/140170037	ot	Dec 23	-	backfill
+backfill	Додо Пицца СПб	Курьер	https://hh.ru/vacancy/126124986	ot	Dec 23	-	backfill
+backfill	Премьер Консалт	Повар-пиццер	https://hh.ru/vacancy/138059696	ot	Dec 23	-	backfill
+backfill	Ред Софт	UX/UI Дизайнер	https://hh.ru/vacancy/138432559	ot	Dec 23	-	backfill
+backfill	Gear Games	Junior SDET	https://hh.ru/vacancy/138846561	fe	Dec 23	-	backfill
+backfill	Evercode Lab	Frontend Developer (React)	https://hh.ru/vacancy/139586915	fe	Dec 23	-	backfill
+backfill	НМИЦ онкологии	Веб-разработчик	https://hh.ru/vacancy/139763732	fe	Dec 23	-	backfill
+backfill	Доктор Веб	Fullstack	https://hh.ru/vacancy/139935826	fe	Dec 23	-	backfill
+backfill	Лаборатория ППШ	Инженер-программист	https://hh.ru/vacancy/140074731	fe	Dec 23	-	backfill
+backfill	Ведущий бизнес-аналитик	Ведущий бизнес-аналитик	https://hh.ru/vacancy/140079903	ot	Dec 23	-	backfill
+backfill	ВЕКТОР АЙДЖИ	Репетитор по математике	https://hh.ru/vacancy/140120745	ot	Dec 23	-	backfill
+backfill	Шестихин	Репетитор по физике	https://hh.ru/vacancy/140184948	ot	Dec 23	-	backfill
+backfill	ТрансМашХолдинг	Инженер-конструктор	https://hh.ru/vacancy/140434575	me	Dec 23	-	backfill
+backfill	Морион	Инженер-разработчик	https://hh.ru/vacancy/140452682	fe	Dec 23	-	backfill
+backfill	Аддитив Продакшн Групп	Инженер-конструктор	https://hh.ru/vacancy/140471545	me	Dec 23	-	backfill
+backfill	ГК СНАБЖЕНИЕ	Стажёр фулстек-разработчик	https://hh.ru/vacancy/140968673	fe	Dec 23	-	backfill
+backfill	Тензор	Тензор	https://hh.ru/vacancy/132910584	ot	Dec 23	-	backfill
+backfill	Фотомеханика	Инженер-конструктор R&D отдела	https://hh.ru/vacancy/138746347	me	Dec 16	-	backfill
+backfill	Акваарт	Акваарт	https://hh.ru/vacancy/139461101	ot	Dec 23	-	backfill
+backfill	Aston	IT менеджер	https://hh.ru/vacancy/139484857	ot	Dec 23	-	backfill
+backfill	Skyeng	Skyeng	https://hh.ru/vacancy/139798190	ot	Dec 23	-	backfill
+backfill	Touch Instinct	Touch Instinct	https://hh.ru/vacancy/139802246	ot	Dec 23	-	backfill
+backfill	ЮТФ	ЮТФ	https://hh.ru/vacancy/139843012	ot	Dec 23	-	backfill
+backfill	ЦРТ	Senior frontend	https://hh.ru/vacancy/139855090	fe	Dec 23	-	backfill
+backfill	ТЦ ПМ	ТЦ ПМ	https://hh.ru/vacancy/139859967	ot	Dec 23	-	backfill
+backfill	Лабра	Лабра	https://hh.ru/vacancy/139890028	ot	Dec 23	-	backfill
+backfill	ТЦМ	ТЦМ	https://hh.ru/vacancy/139903145	ot	Dec 23	-	backfill
+backfill	ALLIO	ALLIO	https://hh.ru/vacancy/139932697	ot	Dec 23	-	backfill
+backfill	Свиридов	Репетитор	https://hh.ru/vacancy/139964351	ot	Dec 23	-	backfill
+backfill	Неватех	Неватех	https://hh.ru/vacancy/139973165	ot	Dec 23	-	backfill
+backfill	Трактородеталь	Трактородеталь	https://hh.ru/vacancy/140047443	ot	Dec 23	-	backfill
+backfill	Recrut-X	Recrut-X	https://hh.ru/vacancy/140083651	ot	Dec 23	-	backfill
+backfill	ИГРОФЕСТ	ИГРОФЕСТ	https://hh.ru/vacancy/140093091	ot	Dec 23	-	backfill
+backfill	Сокол	Репетитор	https://hh.ru/vacancy/140114549	ot	Dec 23	-	backfill
+backfill	Венард	Венард	https://hh.ru/vacancy/140123713	ot	Dec 23	-	backfill
+backfill	Рка Альянс	Рка Альянс	https://hh.ru/vacancy/140133214	ot	Dec 23	-	backfill
+backfill	Aston	Дата инженер	https://hh.ru/vacancy/140146889	ot	Dec 23	-	backfill
+backfill	Мельников	Преподаватель физики	https://hh.ru/vacancy/140153029	ot	Dec 23	-	backfill
+backfill	Гордиенко	Репетитор	https://hh.ru/vacancy/140189163	ot	Dec 23	-	backfill
+backfill	Simple pro	Simple pro	https://hh.ru/vacancy/140222663	ot	Dec 23	-	backfill
+backfill	Инфотех	Software Developer	https://hh.ru/vacancy/140919249	fe	Dec 23	-	backfill
+backfill	ТР	Репетитор по физике	https://hh.ru/vacancy/139848392	ot	Dec 23	-	backfill
+backfill	Арнест ЮниРусь	Арнест ЮниРусь	https://hh.ru/vacancy/136402983	ot	Dec 23	-	backfill
+backfill	Septivit	Septivit	https://hh.ru/vacancy/139616476	ot	Dec 23	-	backfill
+backfill	Рвачёв	Рвачёв	https://hh.ru/vacancy/139795099	ot	Dec 23	-	backfill
+backfill	ЖБИ и Архитектура	ЖБИ и Архитектура	https://hh.ru/vacancy/139798610	ot	Dec 23	-	backfill
+backfill	Центр Управления Проектами	Центр Управления Проектами	https://hh.ru/vacancy/139971832	ot	Dec 23	-	backfill
+backfill	ГРЕЙМ	ГРЕЙМ	https://hh.ru/vacancy/140074522	ot	Dec 23	-	backfill
+backfill	Rambler&Co	Лента.ру	https://hh.ru/vacancy/140083902	ot	Dec 23	-	backfill
+backfill	Foxible	Foxible	https://hh.ru/vacancy/140092041	ot	Dec 23	-	backfill
+backfill	ДИСЕНТ	ДИСЕНТ	https://hh.ru/vacancy/140357135	ot	Dec 23	-	backfill
+backfill	Инфинит Груп	Инфинит Груп	https://hh.ru/vacancy/140562426	ot	Dec 23	-	backfill
+backfill	Kept	Python	https://hh.ru/vacancy/140563718	fe	Dec 23	-	backfill
+backfill	micro1	Frontend Engineer		fe	Dec 23	-	backfill
+backfill	micro1	Full Stack Developer		fe	Dec 23	-	backfill
+backfill	micro1	Frontend Developer (React, JavaScript)		fe	Dec 23	-	backfill
+backfill	Binance	Full Stack Engineer (Web, Frontend Oriented), AI Facial Recognition / Identity & Security	https://www.linkedin.com/jobs/view/4479960196/	fe	Dec 23	-	backfill
+backfill	+twe	Full Stack Engineer (AI)	https://www.linkedin.com/jobs/view/4503186316/	fe	Dec 23	-	backfill
+backfill	Melon Fashion Group	Fullstack-разработчик ZARINA	https://hh.ru/vacancy/139049221	fe	Dec 23	-	backfill
+backfill	Future Crew	React-разработчик (senior)	https://hh.ru/vacancy/140563631	fe	Dec 23	-	backfill
+backfill	СпросиВрача	Senior frontend developer (React)	https://hh.ru/vacancy/139363529	fe	Dec 23	-	backfill
+backfill	Технологическая компания	Ведущий инженер-конструктор (приборостроение, бытовая техника)	https://hh.ru/vacancy/140989961	me	Dec 23	-	backfill
+backfill	ДИПСИНК	Разработчик по автоматизации и AI-агентам	https://hh.ru/vacancy/140981914	fe	Dec 23	-	backfill
+backfill	Интеллектуальные Стройрешения	Backend-разработчик Python с опытом React – Middle/Middle+	https://hh.ru/vacancy/140114980	fe	Dec 23	-	backfill
+backfill	Mindy	Recruiter (Mass hiring)	https://mindy-support.com/	ot	Before Dec 23	-	backfill
+backfill	Innovation Team	Senior Front End Engineer - Remote	https://apply.workable.com/innovationteam/j/9B5705F54B	fe	Dec 22	-	backfill
+backfill	Trust Wallet	Join Our Engineering Talent Network	https://jobs.ashbyhq.com/trust-wallet/a0ad19ba-c92d-46c4-81ee-bd6faba464db	fe	Dec 22	-	backfill
+backfill	Partisia Blockchain Applications	Front End Developer	https://jobs.ashbyhq.com/partisiablockchain/7fc355e5-6020-4386-bd3c-d95d66149b08	fe	Dec 22	-	backfill
+backfill	MobileUp	AI-first, fullstack разработчик	https://career.habr.com/vacancies/1000171105	fe	Dec 22	-	backfill
+backfill	Aveds.ru	Стажер AI-разработчик (fullstack) - продукты и клиентские проекты	https://career.habr.com/vacancies/1000169425	fe	Dec 22	-	backfill
+backfill	AGIMA	Стажер AI-разработчик	https://career.habr.com/vacancies/1000167929	fe	Dec 22	-	backfill
+backfill	Лоция	Стажер-инженер данных BI (Data Engineer)	https://career.habr.com/vacancies/1000168355	fe	Dec 22	-	backfill
+backfill	Лоция	Разработчик .NET (стажер)	https://career.habr.com/vacancies/1000168354	fe	Dec 22	-	backfill
+backfill	Employ City	Fullstack-разработчик (Golang+React)	https://career.habr.com/vacancies/1000169585	fe	Dec 22	-	backfill
+backfill	RWB	Специалист 2L технической поддержки WMS	https://career.habr.com/vacancies/1000171038	ot	Dec 22	-	backfill
+backfill	Лоция	Backend-разработчик Bitrix/PHP (стажер)	https://career.habr.com/vacancies/1000168358	fe	Dec 22	-	backfill
+backfill	CodeScout	Стажёр Python-разработчик FastAPI	https://career.habr.com/vacancies/1000171141	fe	Dec 22	-	backfill
+backfill	ИП Шульженко М.К.	AI-разработчик / Вайбкодер (автоматизация бизнеса, Wildberries, Ozon)	https://hh.ru/vacancy/140895943	fe	Dec 22	-	backfill
+backfill	Aston	JavaScript/React разработчик (стажер)	https://hh.ru/vacancy/140892743	fe	Dec 22	-	backfill
+backfill	Aston	JavaScript/React разработчик (стажер)	https://hh.ru/vacancy/140474149	fe	Dec 22	-	backfill
+backfill	ИП Комаров А.С.	AI Engineer / Full-Stack Developer в туристический продукт	https://hh.ru/vacancy/140831207	fe	Dec 22	-	backfill
+backfill	585 Холдинг	Software / Systems Engineer (Tech-Agnostic)	https://hh.ru/vacancy/139866844	fe	Dec 22	-	backfill
+backfill	585 Холдинг	Software / Systems Engineer (Tech-Agnostic)	https://hh.ru/vacancy/139866845	fe	Dec 22	-	backfill
+backfill	LENIVINS.AI	AI Intern Product Builder (Vibe Coding)	https://hh.ru/vacancy/140539464	fe	Dec 22	-	backfill
+backfill	Plazma-Online	Fullstack-разработчик / Вайбкодер (AI, DevOps)	https://hh.ru/vacancy/140595707	fe	Dec 22	-	backfill
+backfill	Инспиритум	Верстальщик	https://hh.ru/vacancy/140841028	fe	Dec 22	-	backfill
+backfill	Смарт-Докс	Сотрудник технической поддержки Docsvision (Инженер-разработчик)	https://hh.ru/vacancy/139812162	fe	Dec 22	-	backfill
+backfill	Кей Групп	Стажёр DevOps / AI-инженер	https://hh.ru/vacancy/140504725	fe	Dec 22	-	backfill
+backfill	Свобода	Технический специалист/разработчик	https://hh.ru/vacancy/140619965	fe	Dec 22	-	backfill
+backfill	ИП Новокшенов М.Б.	Инженер-изобретатель (новые образцы изделий, прототипы, оснастка)	https://hh.ru/vacancy/139828125	me	Dec 22	-	backfill
+backfill	Архитектурное бюро Space Architects	Инженер-конструктор	https://hh.ru/vacancy/139927879	me	Dec 22	-	backfill
+backfill	ИНСТРАКТ	Инженер-конструктор СПК	https://hh.ru/vacancy/139967540	me	Dec 22	-	backfill
+backfill	МТС Web Services	Fullstack-разработчик	https://career.habr.com/vacancies/1000167746	fe	Dec 21	-	backfill
+backfill	Huntlark	Software Engineer (second posting)	https://wellfound.com/jobs/5370168-software-engineer	fe	Dec 21	-	backfill
+backfill	Dreamshift	Software Engineer	https://wellfound.com/jobs/5245424-software-engineer	fe	Dec 21	-	backfill
+backfill	JATGS	Software Engineer	https://wellfound.com/jobs/5243531-software-engineer	fe	Dec 21	-	backfill
+backfill	Taskade	AI Forward Deployed Engineer	https://wellfound.com/jobs/5184519-ai-forward-deployed-engineer	fe	Dec 21	-	backfill
+backfill	TensorPass	SDK Engineer	https://wellfound.com/jobs/5243391-sdk-engineer	fe	Dec 21	-	backfill
+backfill	ISFY	Full-Stack Developer (TypeScript / Next.js / Supabase)	https://wellfound.com/jobs/5138149-full-stack-developer-typescript-next-js-supabase	fe	Dec 21	-	backfill
+backfill	Taskade	Full Stack Engineer	https://wellfound.com/jobs/5184606-full-stack-engineer	fe	Dec 21	-	backfill
+backfill	Huntlark	Software Engineer	https://wellfound.com/jobs/5370173-software-engineer-clone	fe	Dec 21	-	backfill
+backfill	Caspor AI	Software Engineer	https://wellfound.com/jobs/5153860-software-engineer	fe	Dec 21	-	backfill
+backfill	Grist	Software Engineer	https://wellfound.com/jobs/5137127-software-engineer	fe	Dec 21	-	backfill
+backfill	Azodha	Software Engineer	https://wellfound.com/jobs/5135205-software-engineer	fe	Dec 21	-	backfill
+backfill	BirthdayMessaging.io	Full-Stack Engineer (Python & TypeScript)	https://wellfound.com/jobs/4662941-full-stack-engineer-python-typescript	fe	Dec 21	-	backfill
+backfill	Dearhiringmanager.io	Full-Stack Developer	https://wellfound.com/jobs/4275987-full-stack-developer	fe	Dec 21	-	backfill
+backfill	Blabber AI	Full Stack Engineer	https://wellfound.com/jobs/4118898-full-stack-engineer	fe	Dec 21	-	backfill
+backfill	TGIT Solutions	Application Developer / ERP Technical Lead	https://wellfound.com/jobs/5105619-application-developer-erp-technical-lead	fe	Dec 21	-	backfill
+backfill	Modstack.dev	Frontend engineer	https://wellfound.com/jobs/3129305-frontend-engineer	fe	Dec 21	-	backfill
+backfill	Loxala	Frontend Developer	https://wellfound.com/jobs/4262832-frontend-developer	fe	Dec 21	-	backfill
+backfill	Bask Health	Front-End Software Engineer	https://wellfound.com/jobs/4657079-front-end-software-engineer	fe	Dec 21	-	backfill
+backfill	AllInOneTools	Frontend Developer (React / UI-focused)	https://wellfound.com/jobs/4143150-frontend-developer-react-ui-focused	fe	Dec 21	-	backfill
+backfill	Class8	Full Stack Engineer (Frontend (FE) Focused)	https://wellfound.com/jobs/4766937-senior-frontend-fe-engineer-clone	fe	Dec 21	-	backfill
+backfill	Bask Health	Front-End Software Engineer (Remote)	https://wellfound.com/jobs/4657077-front-end-software-engineer-remote	fe	Dec 21	-	backfill
+backfill	Lamina	Frontend Software Engineer	https://wellfound.com/jobs/4589345-frontend-software-engineer-remote-global-full-time-2-5-years	fe	Dec 21	-	backfill
+backfill	Taskade	Front-end Engineer	https://wellfound.com/jobs/5184668-front-end-engineer	fe	Dec 21	-	backfill
+backfill	monefy	Full-Stack Developer (Python + React)	https://wellfound.com/jobs/4644188-full-stack-developer-python-react	fe	Dec 21	-	backfill
+backfill	Rylestate	Full Stack Developer	https://wellfound.com/jobs/5376796-full-stack-developer	fe	Dec 21	-	backfill
+backfill	Coinbag	Full Stack Engineer	https://wellfound.com/jobs/1922157-full-stack-engineer	fe	Dec 21	-	backfill
+backfill	SWARA	Software Developer	https://wellfound.com/jobs/5243802-software-developer-clone	fe	Dec 21	-	backfill
+backfill	SOCIALIST	Стажёр (Account Team)	https://hh.ru/vacancy/139926462	ot	Dec 21	-	backfill
+backfill	Проектинвест	Инженер-проектировщик АСУ ТП	https://spb.hh.ru/vacancy/139918379	me	Dec 21	-	backfill
+backfill	НПО Аврора	Инженер-конструктор	https://spb.hh.ru/vacancy/139326577	me	Dec 21	-	backfill
+backfill	Банк ПСБ	Стажёр по выявлению угроз и уязвимостей	https://spb.hh.ru/vacancy/140303824	ot	Dec 21	-	backfill
+backfill	Ikon Tyres	Стажёр отдела качества и технологий	https://spb.hh.ru/vacancy/140311392	me	Dec 21	-	backfill
+backfill	Ikon Tyres	Стажёр производственного отдела	https://spb.hh.ru/vacancy/140554412	me	Dec 21	-	backfill
+backfill	Ikon Tyres	Стажёр отдела закупок	https://spb.hh.ru/vacancy/140310597	ot	Dec 21	-	backfill
+backfill	Ikon Tyres	Стажёр группы индустриализации и омологации	https://spb.hh.ru/vacancy/140320452	me	Dec 21	-	backfill
+backfill	Ikon Tyres	Стажёр отдела управления поставками	https://spb.hh.ru/vacancy/140313276	ot	Dec 21	-	backfill
+backfill	Газстройпром	Организатор корпоративного волонтёрского движения	https://spb.hh.ru/vacancy/140342197	ot	Dec 21	-	backfill
+backfill	Юникон	Ассистент аудитора	https://spb.hh.ru/vacancy/140711659	ot	Dec 21	-	backfill
+backfill	ЗАСЛОН	Графический дизайнер	https://spb.hh.ru/vacancy/139096634	ot	Dec 21	-	backfill
+backfill	R-Pro Digital	Практика, служба инновационных проектов	https://r-pro.digital/	ot	Dec 21	-	backfill
+backfill	Радиевый институт им. Хлопина	Инженер-технолог 2 категории	https://spb.hh.ru/employer/4279543	me	Dec 21	-	backfill
+backfill	ГЕРОФАРМ	Практикант АСУТП/АСУТС/КИПиА	https://geropharm.com/	me	Dec 21	-	backfill
+backfill	ГЕРОФАРМ	Практикант отдела главного энергетика	https://geropharm.com/	me	Dec 21	-	backfill
+backfill	Газпром нефть	Стажёр-администратор образовательных проектов	https://hh.ru/employer/39305	ot	Dec 21	-	backfill
+backfill	Газпром нефть	Event-менеджер (стажировка)	https://hh.ru/employer/39305	ot	Dec 21	-	backfill
+backfill	Supabase	Software Engineer - AI Tooling	https://jobs.ashbyhq.com/supabase/0055f731-cffa-4c74-9c00-8abfa579873d	ot	Dec 21	-	backfill
+backfill	G2i	Senior Software Engineer, AI Training	https://jobs.ashbyhq.com/g2i/7c54f48a-bd33-491a-8130-f1c9b1dfccb1	ot	Dec 21	-	backfill
+backfill	Genesis Lab (RNS Solutions)	Next JS Developer	https://rnssol.zohorecruit.com/jobs/Careers/650966000010184143	fe	Dec 21	-	backfill
+backfill	++hellohello	Jr. Front-end Engineer	https://hellohello.factorial.com/337875/thanks	fe	Dec 21	-	backfill
+backfill	Enveritas	Senior Impact Analyst	https://job-boards.greenhouse.io/enveritas/jobs/4016743008	ot	Dec 21	-	backfill
+backfill	Sourcegraph	Product Manager [IC5]	https://job-boards.greenhouse.io/sourcegraph91/jobs/6278329004	ot	Dec 21	-	backfill
+backfill	Trust Wallet	Senior Data Engineer	https://jobs.ashbyhq.com/trust-wallet/aec7dcb2-241d-4e76-a876-a45db14a1851/application	ot	Dec 21	-	backfill
+backfill	Trust Wallet	Senior AI Engineer	https://jobs.ashbyhq.com/trust-wallet/87c32867-4e32-473c-b818-8eae0306f46a/application	ot	Dec 21	-	backfill
+backfill	Trust Wallet	Senior Product Manager, Social Trading	https://jobs.ashbyhq.com/trust-wallet/8ffbbd61-048b-4064-a7a2-fc9d59c09f27/application	ot	Dec 21	-	backfill
+backfill	Camunda	Senior Finance Engineer	https://jobs.ashbyhq.com/camunda/78665da0-8e19-45ac-bd2e-ac3f1a911c96/application	ot	Dec 21	-	backfill
+backfill	MinIO	Director of Marketing, EMEA	https://job-boards.greenhouse.io/minio/jobs/5471675008	ot	Dec 21	-	backfill
+backfill	Пополитов Ю.С.	Инженер-конструктор (пластик, литьё п/д, термоформовка, печать)	https://hh.ru/vacancy/140893807	me	Dec 21	-	backfill
+backfill	CertiK	Compliance Engineer Intern	https://jobs.lever.co/certik/0b497f25-210b-408e-b2c3-e005c841d867	ot	Dec 21	-	backfill
+backfill	Supabase	Software Engineer, Pipelines	https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d/application	ot	Dec 21	-	backfill
+backfill	Supabase	Talent Operations Coordinator	https://jobs.ashbyhq.com/supabase/56454582-c177-4e7b-97b7-afa10b1d113a/application	ot	Dec 21	-	backfill
+backfill	G2i	Senior Engineer	https://jobs.ashbyhq.com/g2i/eef73fe6-fe5f-4949-a0f7-a21853eb4179/application	ot	Dec 21	-	backfill
+backfill	Injective	DeFi Protocol Engineer	https://jobs.ashbyhq.com/injective/96e073d3-618c-415d-9f6a-068dad40e7c8/application	ot	Dec 21	-	backfill
+backfill	Injective	Golang/Blockchain Engineer	https://jobs.ashbyhq.com/injective/d6d572f0-dab6-4045-826a-aa5cbc78c9c8/application	ot	Dec 21	-	backfill
+backfill	Injective	Senior Product Designer	https://jobs.ashbyhq.com/injective/5ed7847a-1354-4a4b-a69a-316d3f1a9971/application	ot	Dec 21	-	backfill
+backfill	Circle.so	Senior Events Manager	https://jobs.ashbyhq.com/circle/e6884bd5-e1a3-4772-bd86-f6b878c18bbc/application	ot	Dec 21	-	backfill
+backfill	Railway	Infrastructure Engineer	https://jobs.ashbyhq.com/Railway/b8072f95-043f-404d-a313-f0bdf8dd3c81/application	ot	Dec 21	-	backfill
+backfill	Railway	Senior Product Engineer, Scalability	https://jobs.ashbyhq.com/Railway/5f51771e-339f-49f9-8da2-e3c7179c7bad/application	ot	Dec 21	-	backfill
+backfill	Railway	Senior Full-Stack Engineer, Product	https://jobs.ashbyhq.com/Railway/6ddcfe47-6cce-469b-ba6d-4f0e83440c9d/application	ot	Dec 21	-	backfill
+backfill	Fundamental	Product Manager, Data Science	https://jobs.ashbyhq.com/fundamental/c6e4a9a3-9f9c-4089-ad4b-9f82e9af2e28/application	ot	Dec 21	-	backfill
+backfill	Fundamental	Product Marketing Manager	https://jobs.ashbyhq.com/fundamental/9eadafed-0ea4-4c70-acc4-6a660e660363/application	ot	Dec 21	-	backfill
+backfill	99brightminds	L1/L2 Technical Support Officer	https://apply.workable.com/99brightminds/j/0D516206A1	ot	Dec 21	-	backfill
+backfill	Fidelis Security (Partner One Capital)	Technical Support Engineer	https://apply.workable.com/partner-one-capital/j/4C173F30FF	ot	Dec 21	-	backfill
+backfill	Volga Partners	AI Language Specialist, Arabic L2	https://apply.workable.com/volga-partners/j/DD971F99A6	ot	Dec 21	-	backfill
+backfill	T63	LiDAR Annotation Specialists (2D/3D)	https://apply.workable.com/t63/j/4A0E974232	ot	Dec 21	-	backfill
+backfill	Opperate	Sales Development Representative (Entry Level)	https://apply.workable.com/opperate/j/ADE8CD9A19	ot	Dec 21	-	backfill
+backfill	Platinumlist	Regional Customer Support Agent	https://apply.workable.com/platinum-list/j/9BFA94D75D	ot	Dec 21	-	backfill
+backfill	Pearl Talent	Remote Customer Experience Specialist (Cairo)	https://apply.workable.com/pearltalent/j/A94B7D11FD	ot	Dec 21	-	backfill
+backfill	T63	Arabic Transcriptionists	https://apply.workable.com/t63/j/FBDE550276	ot	Dec 21	-	backfill
+backfill	T63	Arabic Media Transcription Specialist	https://apply.workable.com/t63/j/9E26B99CFA	ot	Dec 21	-	backfill
+backfill	Carazo Enterprise SL	B2C Luxury Sales Closer (US & Europe)	https://apply.workable.com/carazo-enterprise-sl/j/0D61A8EDA8	ot	Dec 21	-	backfill
+backfill	T63	Arabic Transcription Agent	https://apply.workable.com/t63/j/624C0D2224	ot	Dec 21	-	backfill
+backfill	T63	LiDAR Data Annotator	https://apply.workable.com/t63/j/514C8D4E49	ot	Dec 21	-	backfill
+backfill	Carazo Enterprise SL / Adrian Magnus	Arabic (Native) Account Manager, Premium E-commerce (Gulf hours)	https://apply.workable.com/carazo-enterprise-sl/j/5FF036CBBC	ot	Dec 21	-	backfill
+backfill	T63	Live Operation Agent	https://apply.workable.com/t63/j/85300075E3	ot	Dec 21	-	backfill
+backfill	Division50	Sales Development Representative (CRM & Messaging)	https://apply.workable.com/division50/j/C5D49FC914	ot	Dec 21	-	backfill
+backfill	Madarplatform	Junior Microsoft 365 Engineer	https://apply.workable.com/madarplatform/j/8F196AC5CF	ot	Dec 21	-	backfill
+backfill	TJM Labs	Bot Support Specialist (Global, Remote)	https://apply.workable.com/tjm-labs-1/j/CDC2428F3D	ot	Dec 21	-	backfill
+backfill	Robusta	QA Analyst, Mobile/Web/Content (3 months, extendable)	https://apply.workable.com/robusta/j/0DA713AF95	ot	Dec 21	-	backfill
+backfill	T63	Junior ACE Software Engineer	https://apply.workable.com/t63/j/BB7BF2A13E	ot	Dec 21	-	backfill
+backfill	Bask Health	Product Engineering Intern	https://apply.workable.com/j/1C108B16E2	fe	Dec 20	-	backfill
+backfill	Bask Health	Frontend Engineering Intern	https://apply.workable.com/j/9C2964C7CD	fe	Dec 20	-	backfill
+backfill	Bask Health	Backend Engineering Intern	https://apply.workable.com/j/98DB106D88	fe	Dec 20	-	backfill
+backfill	Bask Health	Software Engineering Intern	https://apply.workable.com/j/E81C7F7D3B	fe	Dec 20	-	backfill
+backfill	Bask Health	Junior Backend Engineer, Platform	https://apply.workable.com/j/1A2C5E6D86	fe	Dec 20	-	backfill
+backfill	Bask Health	Junior Backend Engineer	https://apply.workable.com/j/007CBE9F1D	fe	Dec 20	-	backfill
+backfill	CoW DAO	Junior Software/Data Engineer	https://jobs.ashbyhq.com/cow-dao/c4e8320d-9032-4777-84d5-95abc29f8ad8	fe	Dec 20	-	backfill
+backfill	Тех-КРЕП	Инженер-конструктор по монтажным системам (home office)	https://t-krep.ru	me	Dec 20	-	backfill
+backfill	Пропп Наталья Юрьевна	Конструктор металлической мебели	https://hh.ru/vacancy/139822733	me	Dec 19	-	backfill
+backfill	ТехноВик	Инженер-конструктор стеллажных конструкций	https://hh.ru/vacancy/140079303	me	Dec 19	-	backfill
+backfill	ПРОМЕТЕЛЛ	Технолог (металлообработка)	https://hh.ru/vacancy/139985700	me	Dec 19	-	backfill
+backfill	Булат	Инженер-конструктор проектировщик	https://hh.ru/vacancy/139787281	me	Dec 19	-	backfill
+backfill	MixRank	Junior Software Engineer - Remote Egypt	https://www.workatastartup.com/jobs/94935	fe	Dec 19	-	backfill
+backfill	Onboarded	Product Engineer (Full-stack)	https://jobs.lever.co/onboarded/42d66cfc-7780-4666-b3b2-008bf9198ace	fe	Dec 19	-	backfill
+backfill	Bask Health	Frontend Engineer, New Grad	https://apply.workable.com/bask-health-1/j/95FB1074E4/	fe	Dec 19	-	backfill
+backfill	Bask Health	Junior Full Stack Engineer	https://apply.workable.com/bask-health-1/j/DFC51193B4/	fe	Dec 19	-	backfill
+backfill	micro1	FreeCAD Design Expert	https://jobs.micro1.ai/post/332445d1-8422-415d-b9f2-8fa264a59838	me	Dec 19	-	backfill
+backfill	micro1	Mechanical CAD Design Expert	https://jobs.micro1.ai/post/db7d43a7-65e5-495c-91d7-fef54e971932	me	Dec 19	-	backfill
+backfill	micro1	CAD/BIM and Mechanical Engineering Specialist	https://jobs.micro1.ai/post/95837464-73ef-410e-a0d5-1f1ac64b89cf	me	Dec 19	-	backfill
+backfill	Staffberry	Fullstack-разработчик	https://hh.ru/vacancy/140285424	fe	Dec 19	-	backfill
+backfill	Euro Mechanical	Design Engineer (Remote)	https://www.qarera.com/job/3102014	me	Dec 19	-	backfill
+backfill	Apstec Systems	Design Engineer	https://apstecsystems.com/design-engineer/	me	Dec 19	-	backfill
+backfill	Join J.O.T (JOB Solutions)	Design Engineer (SolidWorks), remote	https://join-jot.com/en/vacancies-en/mechanical-engineer/design-engineer/	me	Dec 19	-	backfill
+backfill	Absolute Technical Systems LLP	Design Engineer, Mechanical / Skid Packages, remote	https://www.finditgulf.com/job/design-engineer-mechanical-skid-packages-absolute-technical-systems-llp-united-arab-emirates-70154398	me	Dec 19	-	backfill
+backfill	Виротех	Инженер-конструктор газоочистных установок	https://hh.ru/vacancy/139992296	me	Dec 19	-	backfill
+backfill	Новация	Инженер-технолог сварочного производства	https://hh.ru/vacancy/140600294	me	Dec 19	-	backfill
+backfill	Aston	JavaScript/React разработчик (стажер)	https://hh.ru/vacancy/140608131	fe	Dec 19	-	backfill
+backfill	Верный Код	Fullstack-разработчик (React + Nest JS)	https://hh.ru/vacancy/140403094	fe	Dec 19	-	backfill
+backfill	Shaniv Control	Инженер-конструктор, remote	https://www.work.ua/en/jobs/8360865/	me	Dec 18	-	backfill
+backfill	Clip-Lok SimPak	Design Engineer, remote	https://www.work.ua/en/jobs/8790055/	me	Dec 18	-	backfill
+backfill	Уралпроммаш	Инженер-конструктор, remote possible	https://ural-prommash.ru/vakansii/inzhener-konstruktor/	me	Dec 18	-	backfill
+backfill	Marine Partners	Инженер-конструктор, hull structures	https://marinepartners.ru/vacancies_eng	me	Dec 18	-	backfill
+backfill	Robotsguild	Junior Fullstack разработчик	https://career.habr.com/vacancies/1000171130	fe	Dec 18	-	backfill
+backfill	Aston	JavaScript/React разработчик (стажер)	https://hh.ru/vacancy/140686522	fe	Dec 18	-	backfill
+backfill	Alta Personnel	Инженер-конструктор	https://hh.ru/vacancy/140557112	me	Dec 18	-	backfill
+backfill	Главспецстрой	Инженер-конструктор	https://hh.ru/vacancy/140311635	me	Dec 18	-	backfill
+backfill	Виллина	Инженер-конструктор	https://hh.ru/vacancy/139876080	me	Dec 18	-	backfill
+backfill	Imlight	Инженер-конструктор (машиностроение), remote	https://www.imlight.ru/about_us/jobs/inzhener-konstruktor/	me	Dec 17	-	backfill
+backfill	Alta Personnel	Инженер-конструктор, remote	https://h.careers/job/c015646c-c5a5-4f8a-a7f7-b9df3e5c75ac	me	Dec 17	-	backfill
+backfill	ТЛ Групп (flexcard)	Middle Frontend-разработчик (React)	https://hh.ru/vacancy/140047082	fe	Dec 17	-	backfill
+backfill	АФЛТ-Системс	Frontend-разработчик React	https://hh.ru/vacancy/140375479	fe	Dec 17	-	backfill
+backfill	SPTLab (SmartPack)	Frontend-разработчик (middle)	https://hh.ru/vacancy/139768967	fe	Dec 17	-	backfill
+backfill	Москомэкспертиза	Frontend-разработчик	https://hh.ru/vacancy/140437559	fe	Dec 17	-	backfill
+backfill	Смагин (cloud service)	Frontend-разработчик	https://hh.ru/vacancy/140555324	fe	Dec 17	-	backfill
+backfill	Добро	Fullstack Developer (React / Vue + Nest.js)	https://hh.ru/vacancy/140473925	fe	Dec 17	-	backfill
+backfill	ПАО Газпром (Главное управление охраны)	Frontend-разработчик	https://hh.ru/vacancy/140471767	fe	Dec 17	-	backfill
+backfill	Upjet	Fullstack-разработчик (Next.js/React)	https://career.habr.com/vacancies/1000162130	fe	Dec 17	-	backfill
+backfill	Aston	JavaScript/React разработчик (стажер)	https://hh.ru/vacancy/140370866	fe	Dec 17	-	backfill
+backfill	Multivision	Frontend Developer (React / Django)	https://multivision.pt/en/job-opportunities-it/frontend-developer-react-django-zr-5997	fe	Dec 17	-	backfill
+backfill	Foxible	Оперативный Fullstack-разработчик (React / Node.js)	https://hh.ru/vacancy/140092039	fe	Dec 17	-	backfill
+backfill	Aston	Java разработчик стажер	https://hh.ru/vacancy/140202234	fe	Dec 17	-	backfill
+backfill	АТС Т	инженер-конструктор	https://hh.ru/vacancy/139908834	me	Dec 17	-	backfill
+backfill	УК Машинвесткапитал (Орск)	конструктор ЛПС	https://hh.ru/vacancy/139980584	me	Dec 17	-	backfill
+backfill	Aston	JavaScript/React разработчик стажер	https://hh.ru/vacancy/140540096	fe	Dec 17	-	backfill
+backfill	Кастом Инжиниринг	инженер-конструктор	https://hh.ru/vacancy/140588675	me	Dec 17	-	backfill
+backfill	Верный Код	Fullstack-разработчик (React + Nest JS)	https://hh.ru/vacancy/140403093	fe	Dec 17	-	backfill
+backfill	ООО Открытые технологии	Инженер-конструктор музейных инсталляций	https://hh.ru/vacancy/140437050	me	Dec 17	-	backfill
+backfill	ООО Эксима ПРО	Технический специалист	https://hh.ru/vacancy/140122739	me	Dec 17	-	backfill
+backfill	Дружба	Инженер-технолог в машиностроении	https://hh.ru/vacancy/140619818	me	Dec 17	-	backfill
+backfill	Easygenerator	Full Stack Developer	https://jobs.ashbyhq.com/Easygenerator/42f68034-f5d9-4b3f-bcdd-ad5cd83505b0/application	fe	Dec 16	-	backfill
+backfill	Sitech	Junior Software Engineer	https://www.linkedin.com/jobs/view/4499935852/	fe	Dec 16	-	backfill
+backfill	Мегасклад	Junior Python-разработчик / технический помощник СТО	https://hh.ru/vacancy/140516100	fe	Dec 16	-	backfill
+backfill	24Н Софт	Frontend-разработчик	https://24hsoft.com/	fe	Dec 16	-	backfill
+backfill	Maxilect	Frontend-разработчик (React)	https://maxilect.ru/careers/	fe	Dec 16	-	backfill
+backfill	Ventra	Frontend-разработчик	https://alion.io/job/ventra-frontend-razrabotchik	fe	Dec 16	-	backfill
+backfill	Constructor	FullStack Engineer, Prospect Data Solutions	https://jobs.ashbyhq.com/constructor	fe	Dec 16	-	backfill
+backfill	Constructor	Full Stack Engineer, Retail Media	https://jobs.ashbyhq.com/constructor	fe	Dec 16	-	backfill
+backfill	Yalla Souq	Full Stack Engineer	https://bebee.com/eg/jobs/full-stack-engineer-yalla-souq-giza-al-jizah--t7xk-1048123876	fe	Dec 16	-	backfill
+backfill	Linah Farms (NoorNation)	Full Stack Developer	https://apply.workable.com/linah-group/j/70333560E3/	fe	Dec 16	-	backfill
+backfill	Азимут	Инженер-конструктор (светильники, проект 24 мес)	https://hh.ru/vacancy/140479669	me	Dec 15	-	backfill
+backfill	Массеф Технолоджиc	Инженер-конструктор (светодиодные светильники)	https://hh.ru/vacancy/140440337	me	Dec 15	-	backfill
+backfill	Фирма Система	Инженер-конструктор (сценическая механизация)	https://hh.ru/vacancy/140434151	me	Dec 15	-	backfill
+backfill	Интер-Трейд	Инженер-конструктор (проект, 6 недель, part-time)	https://hh.ru/vacancy/139582893	me	Dec 15	-	backfill
+backfill	Перспективные решения 2030 (Верное Решение)	Инженер-конструктор на проекты (аутсорсинг, удалённо)	https://www.xn----dtbhaacat8bfloi8h.xn--p1ai/freelance-design-engineer-technical-writer-circuit-engineer-technolog	me	Dec 15	-	backfill
+backfill	PREAX	Стажер Frontend-разработчик (React)	https://career.habr.com/vacancies/1000162215	fe	Dec 15	-	backfill
+backfill	Avanta Россия	Инженер-конструктор (контроль 3D/2D, PDM)	https://hh.ru/vacancy/140354602	me	Dec 15	-	backfill
+backfill	Атлас Трейлер	Инженер-технолог (сборка грузовой техники)	https://hh.ru/vacancy/140206777	me	Dec 15	-	backfill
+backfill	McKinsey / QuantumBlack	Software Engineer I - QuantumBlack	https://www.mckinsey.com/careers/search-jobs/jobs/softwareengineeri-quantumblack-115326	fe	Dec 14	-	backfill
+backfill	ПСМ	Инженер-конструктор (SolidWorks)	https://hh.ru/vacancy/140463180	me	Dec 14	-	backfill
+backfill	ТД Кронид	Инженер-технолог	https://hh.ru/vacancy/140088631	me	Dec 14	-	backfill
+backfill	Сахалин Турбина Сервис	Инженер-конструктор	https://hh.ru/vacancy/140409469	me	Dec 14	-	backfill
+backfill	НИИС	Инженер-конструктор (AutoCAD/Inventor)	https://hh.ru/vacancy/139533984	me	Dec 14	-	backfill
+backfill	ИТЦ Структура	Инженер-конструктор (литейная оснастка)	https://hh.ru/vacancy/140094537	me	Dec 14	-	backfill
+backfill	СибАтомСервис	Технолог (машиностроение)	https://hh.ru/vacancy/139880310	me	Dec 14	-	backfill
+backfill	Ремонтные технологии	Инженер-технолог / технолог-расчётчик	https://hh.ru/vacancy/140050492	me	Dec 14	-	backfill
+backfill	Wagnermaier	Ведущий инженер-технолог	https://hh.ru/vacancy/139455638	me	Dec 14	-	backfill
+backfill	Anyone AI	Full-Stack Developer - AI Trainer (Egypt)	https://jobs.ashbyhq.com/anyone-ai/642381bd-c374-494a-a189-a79898d373f9	fe	Dec 14	-	backfill
+backfill	Aston	JavaScript/React разработчик (стажер)	https://hh.ru/vacancy/140290678	fe	Dec 10	-	backfill
+backfill	НПП РИСАЛ	Инженер-расчетчик	https://hh.ru/vacancy/140249314	me	Dec 9	-	backfill
+backfill	Билдэкс	Инженер-конструктор (без опыта)	https://hh.ru/vacancy/139094317	me	Dec 7	-	backfill
+backfill	BairesDev	Junior React Developer	https://applicants.bairesdev.com/job/169/279567/apply	fe	Dec 4	-	backfill
+backfill	Halyard & Keel	Junior Frontend Developer	https://jobs.dou.ua/companies/halyard-and-keel/vacancies/380563/	fe	Dec 4	-	backfill
+backfill	Mayrian	Junior Frontend Engineer	https://careers.mayrian.com/jobs/junior-frontend-engineer	fe	Dec 4	-	backfill
+backfill	Canonical	Junior Web Frontend Engineer	https://job-boards.greenhouse.io/canonical/jobs/5150422	fe	Dec 4	-	backfill
+backfill	YO HR Consultancy	Frontend Developer - Remote (Egypt)	https://www.linkedin.com/jobs/view/4494238580/	fe	Dec 5	-	backfill
+backfill	YO HR Consultancy	Frontend / UI Engineer - Remote (France)	https://www.linkedin.com/jobs/view/4494248120/	fe	Dec 6	-	backfill
+backfill	HiredBuddy	Web Developer	https://www.linkedin.com/jobs/tracker/	fe	Dec 7	-	backfill
+backfill	Sama Talent Group	Mechanical Designer (Remote)	https://samatalent.com/job/mechanical-designer-remote/	me	Dec 4	-	backfill
+backfill	Workforce SHPK	Remote CAD SolidWorks Designer	https://portalpune.com/jobs/1519476881-remote-cad-solidworks-designers-3d-2d-in-mechanical-engineering-2	me	Dec 4	-	backfill
+backfill	Astek (Poland)	SolidWorks Mechanical Designer	https://www.astek.pl/	me	Dec 5	-	backfill
+backfill	micro1	Mechanical Engineer (AI training)	https://jobs.micro1.ai/post/1826f264-38a0-48c0-9c12-ad50a7433051	me	Dec 6	-	backfill
+backfill	Virotech	Mechanical (Russia)	https://alion.io/	me	Dec 6	-	backfill
+backfill	ECB (Cairo)	Junior Mechanical Design Engineer	https://alion.io/job/ecb-engineering-consulting-bureau-junior-mechanical-design-engineer	me	Dec 7	-	backfill
+backfill	FabriHub (Maadi)	Mechanical Design Engineer	https://alion.io/job/fabrihub-mechanical-design-engineer	me	Dec 7	-	backfill
+backfill	IEES (El Shourouk)	Mechanical Design Engineer	https://wazaf.net/job-ads-4065645/	me	Dec 7	-	backfill
+backfill	VPORU	Стажер Frontend (React)	https://career.habr.com/vacancies/1000170971	fe	Dec 7	-	backfill
+backfill	Норматив	Инженер-конструктор	https://spb.superjob.ru/vakansii/inzhener-konstruktor-45288898.html	me	Dec 7	-	backfill
+backfill	СПЕЙС-МОТОР	Конструктор	https://spb.superjob.ru/vakansii/konstruktor-52289429.html	me	Dec 7	-	backfill
+backfill	ТРИГГЕРЭКСПО	Инженер-конструктор выставочных стендов	https://spb.superjob.ru/vakansii/inzhener-konstruktor-vystavochnyh-stendov-52317654.html	me	Dec 7	-	backfill
+backfill	ТЕХМЕТМАШ	Инженер-конструктор	https://spb.superjob.ru/vakansii/inzhener-konstruktor-52318295.html	me	Dec 7	-	backfill
+backfill	Фортуна (Jobers)	Конструктор мебели	https://spb.rabota.ru/vacancy54474604.html	me	Dec 7	-	backfill
+backfill	jobcart / ХОМИКС	Конструктор	https://spb.rabota.ru/vacancy54469314.html	me	Dec 7	-	backfill
+backfill	Дизайн Группа Рикошет	Инженер-конструктор	https://spb.rabota.ru/vacancy49694354.html	me	Dec 7	-	backfill
+backfill	Джейкет (Kolpino)	Конструктор	https://spb.rabota.ru/vacancy54481163.html	me	Dec 7	-	backfill
+backfill	ПЛАСТИК-ТРЕСТ	Конструктор	https://spb.rabota.ru/vacancy49480351.html	me	Dec 7	-	backfill
+backfill	Промтрансавтоматика	Конструктор механизмов разводных мостов	https://spb.zarplata.ru/vacancy/139992132	me	Dec 7	-	backfill
+backfill	Ятэк Рус	Инженер-конструктор	https://spb.zarplata.ru/vacancy/139875794	me	Dec 7	-	backfill
+backfill	3DVision	Инженер-конструктор / реверс-инженер	https://spb.zarplata.ru/vacancy/139256524	me	Dec 7	-	backfill
+backfill	РМК-ПРОЕКТ	Инженер-конструктор / технолог ЧПУ	https://spb.zarplata.ru/vacancy/139779107	me	Dec 7	-	backfill
+backfill	Термотелеком	Инженер-конструктор	https://spb.zarplata.ru/vacancy/139845016	me	Dec 7	-	backfill
+backfill	(БПС)	Конструктор БПС	https://www.avito.ru/sankt-peterburg/vakansii/konstruktor_bps_8484257716	me	Dec 7	-	backfill
+backfill	ООО ЦМЗ (Pushkin)	Инженер	https://www.avito.ru/sankt-peterburg_pushkin/vakansii/inzhener_3294906527	me	Dec 7	-	backfill
+backfill	ООО ЭВС	Инженер-конструктор 1 категории	https://www.avito.ru/sankt-peterburg/vakansii/inzhener-konstruktor_1_kategorii_8455799769	me	Dec 7	-	backfill
+backfill	(Александр)	Инженер конструктор	https://www.avito.ru/sankt-peterburg/vakansii/inzhener_konstruktor_8379401786	me	Dec 7	-	backfill
+backfill	Таурус-Суппорт	Инженер-конструктор 1 категории	https://spb.hh.ru/vacancy/133548868	me	Dec 5	-	backfill
+backfill	ЕвроМет	Инженер-конструктор	https://spb.hh.ru/vacancy/139356095	me	Dec 5	-	backfill
+backfill	Petro Building Systems	Инженер-конструктор 2 категории	https://spb.hh.ru/vacancy/140121666	me	Dec 5	-	backfill
+backfill	Серт Эксперт (Moscow)	Инженер-конструктор	https://spb.hh.ru/vacancy/139882778	me	Dec 5	-	backfill
+backfill	Aston	Системный аналитик (ученик)	https://spb.hh.ru/vacancy/139416753	fe	Dec 6	-	backfill
+backfill	RetailCRM	Product Builder	https://spb.hh.ru/vacancy/139940480	fe	Dec 6	-	backfill
+backfill	Т Плюс	Fullstack (AI-first)	https://spb.hh.ru/vacancy/139193440	fe	Dec 6	-	backfill
+backfill	НТО	Инженер-конструктор	https://spb.hh.ru/vacancy/139282758	me	Dec 7	-	backfill
+backfill	ЗАРЯД	Дизайнер-конструктор	https://spb.hh.ru/vacancy/139630172	me	Dec 7	-	backfill
+backfill	Furniture company (Moscow)	Конструктор	https://spb.hh.ru/vacancy/139812848	me	Dec 7	-	backfill
+backfill	АРЕС	Инженер-конструктор	https://spb.hh.ru/vacancy/140095468	me	Dec 7	-	backfill
+backfill	CashFactories	Full-stack Junior+	https://spb.hh.ru/vacancy/140227397	fe	Dec 7	-	backfill
+backfill	Станция Морская	Junior AI-разработчик	https://spb.hh.ru/vacancy/140213655	fe	Dec 7	-	backfill
+backfill	Aston	JavaScript/React разработчик (стажер)	https://spb.hh.ru/vacancy/140154306	fe	Dec 5	-	backfill
+backfill	Aston	JavaScript/React разработчик (стажер)	https://hh.ru/vacancy/140067606	fe	Dec 5	-	backfill
+backfill	Aston	JavaScript/React разработчик (стажер)	https://hh.ru/vacancy/140114700	fe	Dec 5	-	backfill
+backfill	Bellerage (Moscow)	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	1С-КСУ	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	Оператор пенсионного обеспечения	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	Rambler / Лента.ру	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	Digital Partners (Chelyabinsk)	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	Хаймедтех	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	МосФорум	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	Кью Лид	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	Foxible	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	MP Oson	Frontend / аналитика	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	WebTeamStorm	Frontend	https://spb.hh.ru/applicant/negotiations	fe	Dec 4	-	backfill
+backfill	Тион (Berdsk)	Инженер-конструктор	https://spb.hh.ru/vacancy/137145238	me	Dec 4	-	backfill
+backfill	Билдэкс (two postings)	Инженер-конструктор	https://spb.hh.ru/vacancy/139969686	me	Dec 4	-	backfill
+backfill	Флюид-Лайн (Moscow)	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Dec 4	-	backfill
+backfill	ПНРС	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Dec 4	-	backfill
+backfill	Русское Электротехническое общество	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Dec 4	-	backfill
+backfill	Роббо	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Dec 4	-	backfill
+backfill	Diakont	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Dec 4	-	backfill
+backfill	Геконикс	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Dec 4	-	backfill
+backfill	Nord Company	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Dec 4	-	backfill
+backfill	НПО Сатурн	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	ТХК	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	Мелтзер Групп	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	ПетроКомплект-Инжиниринг	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	Паркс-Инжиниринг	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	ИнноДрайв	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	Имплатори	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	РСТ-Инвент	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	Ятэк Рус	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	Арнест	Инженер-конструктор	https://spb.hh.ru/applicant/negotiations	me	Before Dec 4	-	backfill
+backfill	Confidential - US Self-Storage	Remote Operations Manager	https://egytalent.com/job/remote-operations-manager-us-self-storage-company/	me	Dec 8	-	backfill
+backfill	ООО ЭКЦ Графо-Логос	Инженер-конструктор-механик	https://hh.ru/vacancy/140212630	me	Dec 8	-	backfill
+backfill	ООО Опыт	Инженер-конструктор (оборудование для АЭС)	https://hh.ru/vacancy/140229986	me	Dec 8	-	backfill
+backfill	САМОЛЕТ КОНСАЛТИНГ	Инженер-разработчик промышленных уплотнительных систем	https://hh.ru/vacancy/139663475	me	Dec 8	-	backfill
+backfill	АПС Групп	Инженер-конструктор	https://hh.ru/vacancy/137698962	me	Dec 8	-	backfill
+backfill	Латунная мастерская	Конструктор мебели по заказам	https://finder.work/vacancies/38630695	me	Dec 8	-	backfill
+backfill	Сумки Верона	AI-разработчик внутренних сервисов	https://finder.work/vacancies/38674705	fe	Dec 8	-	backfill
+backfill	Aston	Дата инженер (ученик)	https://finder.work/vacancies/38656629	fe	Dec 8	-	backfill
+backfill	Cloud.ru	Frontend разработчик (remote RF)	https://cloud.ru/career/vacancies/2829875	fe	Dec 8	-	backfill
+backfill	Teriak Group (Egypt)	Mechanical Design Engineer (Automotive Parts)	https://alion.io/job/teriak-group-mechanical-design-engineer-automotive-parts-manufacturing	me	Dec 8	-	backfill
+backfill	Amplemarket	Frontend Software Engineer (remote EMEA/LATAM)	https://job-boards.greenhouse.io/amplemarket/jobs/4488062101	fe	Dec 8	-	backfill
+backfill	Masar Tec / Masar Engineering Services (Egypt)	Mechanical Design Engineer (speculative, no posting)	https://masartec.com/	me	Dec 9	-	backfill
+backfill	Masar Engineering Industries (Egypt)	Solidworks Design Engineer	https://masar-eg.com/career	me	Dec 9	-	backfill
+backfill	Justlife	Operations Executive - Remote (KSA team)	https://career.justlife.com/apply/aB1uU90UlI/Operations-Executive-Remote	ot	Dec 9	-	backfill
+backfill	ООО Медикал Планет	Инженер-конструктор	https://hh.ru/vacancy/140254834	me	Dec 9	-	backfill
+backfill	micro1	Mechanical Design Engineer - Robotics CNC Parts (Remote)	https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933	me	Dec 9	-	backfill
+backfill	micro1	Optomechanical Design Engineer - Precision CNC Parts (Remote)	https://jobs.micro1.ai/post/0e974b30-6b11-4670-b70d-b18075b08793	me	Dec 9	-	backfill
+backfill	micro1	Mechanical Design Engineer - Semiconductor & Vacuum Hardware (Remote)	https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909	me	Dec 9	-	backfill
+backfill	micro1	Mechanical Design Engineer - Aerospace CNC Parts (Remote)	https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca	me	Dec 9	-	backfill
+backfill	Ozon Tech	Инженер-конструктор АСУ ТП (конвейеры)	https://hh.ru/vacancy/140317701	me	Dec 9	-	backfill
+backfill	Idea Platform	Frontend-разработчик	https://ideaplatform.ru/jobs/frontend.html	fe	Dec 10	-	backfill
+backfill	LumiMeds	Frontend Engineer (Next.js & React, AI-Native) - Remote	https://job-boards.greenhouse.io/lumimeds/jobs/4355882009	fe	Dec 10	-	backfill
+backfill	Metabase	Software Engineer (Frontend)	https://jobs.lever.co/metabase/8f02d3fa-edf4-4433-a6d1-4f9e517ac8f9	fe	Dec 10	-	backfill
+backfill	(заказчик проекта, КЖ)	Инженер-конструктор / специалист по расчёту конструкций КЖ	https://hh.ru/vacancy/139622429	me	Dec 10	-	backfill
+backfill	Стеклофабрика (Glass Design Studio)	Инженер-проектировщик / конструктор	https://spb.hh.ru/vacancy/139408272	me	Dec 10	-	backfill
+backfill	ITL Engineering	Конструктор фасадных конструкций	https://spb.hh.ru/vacancy/139271994	me	Dec 10	-	backfill
+backfill	Толково (Modern Construction Group)	Чертежник	https://spb.hh.ru/vacancy/139805499	me	Dec 10	-	backfill
+backfill	Промпроект	Помощник ГИПа	https://spb.hh.ru/vacancy/139966842	me	Dec 10	-	backfill
+backfill	ФайерГард	Инженер-проектировщик КМ, АКЗ, ОГЗ	https://spb.hh.ru/vacancy/139787970	me	Dec 10	-	backfill
+backfill	А1 КОНСТРАКШН	Конструктор производственной мебели	https://spb.hh.ru/vacancy/140346153	me	Dec 10	-	backfill
+backfill	Архитектура Стекла	Инженер-проектировщик (светопрозрачные конструкции)	https://spb.hh.ru/vacancy/140354094	me	Dec 10	-	backfill
+backfill	CLOSIE	AI-разработчик (Vibe Coding), Junior	https://spb.hh.ru/vacancy/140313560	fe	Dec 10	-	backfill
+backfill	Level Group	Product Engineer	https://spb.hh.ru/vacancy/140301348	fe	Dec 10	-	backfill
+backfill	Балтийский Телекоммуникационный Холдинг	Разработчик Grapes NTA	https://spb.hh.ru/vacancy/140350363	fe	Dec 10	-	backfill
+backfill	White.Meta	Разработчик лендингов	https://spb.hh.ru/vacancy/139479579	fe	Dec 10	-	backfill
+backfill	Школа Фриланса	Программист (вайбкодер / AI-разработчик)	https://hh.ru/vacancy/139672799	fe	Dec 11	-	backfill
+backfill	ДЕМЕР	Инженер-проектировщик (конструктор), раздел КР	https://hh.ru/vacancy/138583530	me	Dec 11	-	backfill
+backfill	blnk	Junior Mobile Developer	https://www.linkedin.com/jobs/view/4470811064/	fe	Dec 11	-	backfill
+backfill	RODVIG (ООО «РОДВИГ»)	Инженер-конструктор (удалённо)	https://rodvig.ru/design-engineer-remote	me	Dec 11	-	backfill
+backfill	ГЛАВКОНСТРУКТОР	Инженер-конструктор на проекты (удалённо)	https://glavconstructor.ru/about/vacancy/constr-ud/	me	Dec 11	-	backfill
+backfill	ПОЛАГ (polag.ru)	Конструктор (удалённо, SolidWorks)	https://polag.ru/vacancies/konstruktor-udalenno/	me	Dec 11	-	backfill
+backfill	Велес	Инженер-проектировщик ТХ	https://hh.ru/vacancy/140408344	me	Dec 11	-	backfill
+backfill	micro1	Frontend / UI Engineer	https://jobs.micro1.ai/post/526b27c6-df46-441e-b04d-97dbeb4f5904	fe	Dec 12	-	backfill
+backfill	НПО Экмо-Пром	Инженер-конструктор пищевого оборудования	https://hh.ru/vacancy/140365546	me	Dec 12	-	backfill
+backfill	Skytop Engineering	Инженер-расчётчик фасадных систем	https://hh.ru/vacancy/140030832	me	Dec 12	-	backfill
+backfill	РЕСУРССТРОЙ (Pthservice)	Инженер-проектировщик фасадных систем	https://hh.ru/vacancy/139421241	me	Dec 12	-	backfill
+backfill	YPAI	Voice Recording Contributor	https://freelancer.ypai.ai/	ot	Dec 12	-	backfill
+backfill	YPAI	Scripted Speech Contributor	https://freelancer.ypai.ai/	ot	Dec 12	-	backfill
+backfill	YPAI	Conversational Speech Contributor	https://freelancer.ypai.ai/	ot	Dec 12	-	backfill
+backfill	YPAI	Wake-Word and Command Contributor	https://freelancer.ypai.ai/	ot	Dec 12	-	backfill
+backfill	YPAI	Arabic Conversation Video Participant	https://freelancer.ypai.ai/	ot	Dec 12	-	backfill
+backfill	YPAI	First-Person Task Video Contributor	https://freelancer.ypai.ai/	ot	Dec 12	-	backfill
+backfill	YPAI	Motion and Gesture Performer	https://freelancer.ypai.ai/	ot	Dec 12	-	backfill
+backfill	Alignerr	Frontend TypeScript Developer	https://alignerr.com/	fe	Dec 12	-	backfill
+backfill	Alignerr	Frontend JavaScript Engineer	https://alignerr.com/	fe	Dec 12	-	backfill
+backfill	Alignerr	Frontend JavaScript Developer	https://alignerr.com/	fe	Dec 12	-	backfill
+backfill	Bayzat	Frontend Engineer	https://www.linkedin.com/jobs/view/4484464290/	fe	Dec 12	-	backfill
+backfill	КВАНТ (ООО «КВАНТ»)	Инженер-конструктор (удалённо)	https://kvantpro.com/careers/engineer-constructor	me	Dec 12	-	backfill
+backfill	micro1	Mechanical Engineer		me	Feb 2025	-	backfill
+backfill	КБ-78	Инженер-конструктор (аутсорс, brainsharing)	https://kb-78.ru/brainsharing/	me	Dec 27	-	backfill
+backfill	ИнКАД	Инженер-конструктор (реверс-инжиниринг)	https://in-cad.ru/	me	Dec 27	-	backfill
+backfill	ОКБ (outkb.ru)	Инженер-конструктор (аутсорс)	https://outkb.ru/	me	Dec 27	-	backfill
+backfill	КБ Андрея Захарова	Инженер-конструктор (аутсорс)	https://kb-anza.ru/outsourcing	me	Dec 27	-	backfill
+backfill	techXperts	Инженер-конструктор (КД, МКЭ, PDM)	https://techxperts.ru/	me	Dec 27	-	backfill
+backfill	ALFATOOL	Инженер-конструктор (3D и КД по ТЗ)	https://alfatool.su/outsourcing	me	Dec 27	-	backfill
+backfill	Ermihan	Внешний инженер-конструктор	https://www.ermihan.ru/	me	Dec 27	-	backfill
+backfill	Upiter	Инженер-конструктор (инжиниринговый аутсорсинг)	https://upiter.team/engineering-outsourcing	me	Dec 27	-	backfill
+backfill	ОКБ Перспективной гидромеханики	Инженер-конструктор (РКД, прочностные расчёты)	https://www.okb-pgm.ru/	me	Dec 27	-	backfill
+backfill	КБ Павла Самуты	Инженер-конструктор в проектный пул	https://pavelsamuta.com/	me	Dec 27	-	backfill
+backfill	MechDesign	Инженер-конструктор (SolidWorks)	https://mechdesign.am/ru/	me	Dec 27	-	backfill
+backfill	КБ Машиностроитель	Инженер-конструктор (сложные изделия)	https://www.creodraft.ru/	me	Dec 27	-	backfill
+backfill	3D Studio	Инженер-конструктор (реверс-инжиниринг, КД)	https://3dstudio.spb.ru/	me	Dec 27	-	backfill
+backfill	Playerok	Специалист поддержки в онлайн проект (чаты)	https://hh.ru/vacancy/140457073	ot	Dec 27	-	backfill
+backfill	Экросхим	Инженер-конструктор пресс-форм (оснастки) для литья пластмасс под давлением	https://hh.ru/vacancy/141043629	me	Dec 27	-	backfill
+backfill	АДС-Cофт	Консультант/специалист технической поддержки 1С	https://hh.ru/vacancy/141056867	ot	Dec 27	-	backfill
+backfill	Эверис, Представительство	Fullstack аналитик	https://hh.ru/vacancy/139165170	ot	Dec 27	-	backfill
+backfill	НДМ Системы	Технический писатель (пользовательская документация - роутеры)	https://hh.ru/vacancy/139960973	ot	Dec 27	-	backfill
+backfill	МКК СМСФИНАНС	Системный аналитик	https://hh.ru/vacancy/141054409	ot	Dec 27	-	backfill
+backfill	ГК Технологии и бизнес	Аналитик проектов внедрения ИИ (промышленность / машиностроение)	https://hh.ru/vacancy/140155019	ot	Dec 27	-	backfill
+backfill	Финтехробот	Fullstack аналитик	https://hh.ru/vacancy/141047059	ot	Dec 27	-	backfill
+backfill	Аптрейд	Специалист 1 линии технической поддержки	https://hh.ru/vacancy/140253983	ot	Dec 27	-	backfill
+backfill	Плеядатех	Специалист технической поддержки	https://hh.ru/vacancy/140256935	ot	Dec 27	-	backfill
+backfill	Витрина ТВ	Фронтенд разработчик	https://hh.ru/vacancy/140540380	fe	Dec 27	-	backfill
+backfill	Ozon Tech	Инженер по тестированию, команда фронтенда складских систем Ozon	https://hh.ru/vacancy/140486261	ot	Dec 27	-	backfill
+backfill	YeaHub	Frontend-разработчик	https://hh.ru/vacancy/140127086	fe	Dec 27	-	backfill
+backfill	Мой Класс	Бизнес-системный аналитик	https://hh.ru/vacancy/140399682	ot	Dec 27	-	backfill
+backfill	Крит	Специалист технической поддержки	https://hh.ru/vacancy/140245730	ot	Dec 27	-	backfill
+backfill	ДелоТех	Специалист технической поддержки	https://hh.ru/vacancy/140446085	ot	Dec 27	-	backfill
+backfill	Enjoy Camp	Специалист технической поддержки AmoCRM	https://hh.ru/vacancy/140409568	ot	Dec 27	-	backfill
+backfill	ИЦ АЙ-ТЕКО	Middle QA Engineer (функциональное тестирование, Сбер)	https://hh.ru/vacancy/141099587	ot	Dec 27	-	backfill
+backfill	Санчес Шайда Эрнесто Евгений Эрнестович	Junior Manual QA Engineer	https://hh.ru/vacancy/141110045	ot	Dec 27	-	backfill
+backfill	Голд Линк	Технический писатель (ИТ / ИБ / КИТСО)	https://hh.ru/vacancy/140143933	ot	Dec 26	-	backfill
+backfill	BLACKHUB GAMES	Технический писатель	https://hh.ru/vacancy/141071978	ot	Dec 26	-	backfill
+backfill	Датаджайл	Технический писатель	https://hh.ru/vacancy/141070396	ot	Dec 26	-	backfill
+backfill	Сумки Верона	AI-разработчик внутренних сервисов / AI-автоматизатор	https://hh.ru/vacancy/140184253	ot	Dec 25	-	backfill
+backfill	Coalition Technologies	Remote Office Assistant	https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495	ot	Dec 28	-	backfill
+backfill	Сомалаб	Инженер-конструктор (корпуса устройств)	https://soma-lab.ru/	me	Dec 28	-	backfill
+backfill	Завод АгроПродОборудование	Инженер-конструктор (обратный инжиниринг)	https://belzavod.by/	me	Dec 28	-	backfill
+backfill	Gssmil (ООО «ГСС»)	Инженер-конструктор (корпуса, документация)	https://alion.io/job/gssmil-inzhener-konstruktor	me	Dec 28	-	backfill
+2026-12-28T08:21:23Z	Bask Health	Junior Front-End Software Engineer	https://apply.workable.com/bask-health-1/j/01A6A33272	fe	Dec 28	-	gate
+2026-12-28T08:24:03Z	Bask Health	Junior Full Stack Engineer, Merchant Tools	https://apply.workable.com/bask-health-1/j/4D5BB3F153	fe	Dec 28	-	gate
+2026-12-28T09:08:35Z	Bask Health	Junior Product Engineer, Interactive Experiences	https://apply.workable.com/bask-health-1/j/7B69E15EFA	fe	Dec 28	-	gate
+2026-12-28T09:10:42Z	Bask Health	Junior Design Engineer	https://apply.workable.com/bask-health-1/j/2704824D63	fe	Dec 28	-	gate
+2026-12-28T09:30:00Z	VK	Специалист поддержки пользователей	https://hh.ru/vacancy/140276058	fe	Dec 28	-	gate
+
+2026-12-28T11:35:28+00:00	ИТК	Специалист первой линии технической поддержки (хостинг, VPS)	https://hh.ru/vacancy/140115116	fe	Dec 28	-	gate
+
+2026-12-28T12:09:51+00:00	ООО «НГПА» (Zatvor)	Ведущий инженер-конструктор	https://alion.io/job/zatvor-vedushchii-inzhener-konstruktor	me	Dec 28	-	gate
+
+2026-12-28T13:09:32+00:00	Bask Health	Creative Frontend Developer	https://apply.workable.com/bask-health-1/j/17FD548751/	fe	Dec 28	-	gate
+
+2026-12-28T14:14:30+00:00	Stafflink	Design Engineer (remote, full-time contract)	https://www.linkedin.com/posts/stafflinkofficial_hiring-designengineer-mechanicalengineering-activity-7475912830488244224-yAOy	me	Dec 28	-	gate
+
+2026-12-28T14:17:55+00:00	MechflowDesigns	Mechanical Design Engineer (CAD)	https://www.linkedin.com/posts/mechflowdesigns_hiring-mechanical-design-engineer-cad-activity-7420925895923666944-3GIl	me	Dec 28	-	gate
+
+2026-12-28T14:21:14+00:00	Roasted.cv	Junior Frontend Developer	https://roasted.cv/careers/frontend-junior	fe	Dec 28	-	gate
+
+2026-12-28T15:36:42+00:00	Meridial	STEM Specialist (Fluent in Arabic) - Freelance AI Trainer Project	https://job-boards.eu.greenhouse.io/agency/jobs/4606937101	ot	Dec 28	-	gate
+
+2026-12-29T01:44:43+00:00	uKit Group	Специалист поддержки (вайбкодинг, старт в IT)	https://hh.ru/vacancy/141126267	fe	Dec 29	-	gate
+
+2026-12-29T03:00:41+00:00	ООО «Открытые технологии» (Opentechnology)	Инженер-конструктор музейных инсталляций	https://alion.io/job/opentechnology-inzhener-konstruktor-muzeinykh-installyatsii	me	Dec 29	-	gate
+
+2026-12-29T03:11:19+00:00	YO AI Labs	Frontend Developer	https://yoailabs.careers-page.com/jobs/abe86c49-2213-44f2-a366-9998ff91addb/apply	fe	Dec 29	-	gate
+2026-12-29T03:11:19+00:00	T63 (Talent 360 ME)	3D Data Annotation Specialist	https://apply.workable.com/t63/j/FD2552C04E/	ot	Dec 29	-	gate
+
+2026-12-29T03:21:36+00:00	LILT (Production)	AI Training Contributor, Arabic (Egypt)	https://jobs.ashbyhq.com/lilt-production/77125cf8-9e7f-41f2-854f-86ad1412cdf1/application	ot	Dec 29	-	gate
+
+2026-12-29T03:24:29+00:00	Meridial	Coding Specialist (Fluent in Arabic) - Freelance AI Trainer Project	https://job-boards.eu.greenhouse.io/agency/jobs/4606938101	ot	Dec 29	-	gate
+2026-12-29T03:36:33+00:00	TSMG	AI tester with Arabic language	https://jobs.lever.co/tsmg/656b4af1-e142-4eb1-98fd-da5e1bff0459	ot	Dec 29	-	gate
+2026-12-29T04:04:12+00:00	Priberry	AI Evaluation Specialist (Arabic, Egypt) - remote	https://www.insiderone.in/jobs/ai-evaluation-specialist-arabic-egypt-at-priberry-remote-f8ca7190-c3f3-4193-bc90-8f70d99d87a3	ot	Dec 29	-	gate
+2026-12-29T04:06:19+00:00	RWS TrainAI	Future Opportunities - join the global TrainAI talent pool	https://jobs.lever.co/rws/f4e3ba40-dc02-4f86-a88a-9cc7e7891ede	ot	Dec 29	-	gate
+2026-12-29T04:09:47+00:00	NM Technologies HK Limited	QA Engineer	https://hh.ru/vacancy/140024672	ot	Dec 29	-	gate
+2026-12-29T04:12:02+00:00	Центр Производства Одежды	Специалист поддержки системы КИЗ-контроля	https://hh.ru/vacancy/141125980	ot	Dec 29	-	gate
+2026-12-29T04:14:20+00:00	Первый Бит	Специалист технической поддержки ПО iiko (звонки+чаты)	https://hh.ru/vacancy/140408162	ot	Dec 29	-	gate
+2026-12-29T04:16:38+00:00	Прайм Финанс	Тестировщик 1С / Специалист технической поддержки 1C	https://hh.ru/vacancy/140354647	ot	Dec 29	-	gate
+2026-12-29T04:18:55+00:00	Система Геткурс	Специалист клиентской поддержки	https://hh.ru/vacancy/134448870	ot	Dec 29	-	gate
+2026-12-29T04:22:43+00:00	Спорт Групп	Специалист 1-й линии поддержки (входящие звонки, удалённо)	https://hh.ru/vacancy/141123389	ot	Dec 29	-	gate
+2026-12-29T04:24:00+00:00	Банк ВТБ (ПАО)	Специалист удаленной поддержки	https://hh.ru/vacancy/141125729	ot	Dec 29	-	gate
+2026-12-29T08:07:25+00:00	Wassel	Full Stack Developer	https://www.bayt.com/en/saudi-arabia/jobs/full-stack-developer-5515552/	fe	Dec 29	-	gate
+2026-12-29T19:15:45+00:00	Контакт-центр АльфаЛайн	Оператор call-центра / Тех поддержка клиентов сотовой связи	https://hh.ru/vacancy/140348979	ot	Dec 29	-	gate
+2026-12-29T20:22:04+00:00	ErthDev	React / Next.js Frontend Engineer	https://www.erthdev.com/en/careers/react-nextjs-frontend-engineer	fe	Dec 13	-	gate
+2026-12-29T20:28:10+00:00	Idea Platform	Frontend разработчик (React, Redux, TypeScript)	https://career.habr.com/vacancies/1000170174	fe	Dec 10	-	gate
+2026-12-29T20:28:10+00:00	СПЕЦПО	Frontend-разработчик консоли платформы	https://career.habr.com/vacancies/1000169823	fe	Dec 13	-	gate
+2026-12-30T02:17:58+00:00	Bercut	Senior/Lead Web-developer	https://hh.ru/vacancy/139651931	fe	Dec 3	-	gate
+2026-12-30T03:24:42+00:00	Nexign	Стажёр / Junior Frontend-разработчик	https://job.nexign.com/students	fe	Dec 30	-	gate
+2026-12-30T03:24:43+00:00	НОРБИТ	Стажёр-разработчик (.NET assistant internship)	https://facultetus.ru/p/141706/610412?university_id=307	fe	Dec 30	-	gate
+2026-12-30T03:24:43+00:00	НТЦ ПРОТЕЙ	Junior разработчик	https://protei.ru/	fe	Dec 30	-	gate
+2026-12-30T03:24:44+00:00	Лартех	Стажировка / Junior	https://lar.tech/	fe	Dec 30	-	gate
+2026-12-30T03:24:44+00:00	ИТ Контакт	Специалист клиентской поддержки / Customer Support, Junior	https://itcontact.ru/vacancies/	ot	Dec 30	-	gate
+2026-12-30T03:39:39+00:00	Мир технологий	Frontend-разработчик (React/Next.js)	https://hh.ru/vacancy/141133624	fe	Dec 30	-	gate
+2026-12-30T04:24:42+00:00	ЦНИИ РТК	Инженер 2 категории (нормоконтроль)	https://hh.ru/vacancy/138604967	me	Dec 30	-	gate
