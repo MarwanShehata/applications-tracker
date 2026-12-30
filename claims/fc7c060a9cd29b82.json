@@ -1,0 +1,21 @@
+{
+  "url": "https://vetto.ai/careers/software-engineer/",
+  "url_key": "https://vetto.ai/careers/software-engineer",
+  "company": "Vetto",
+  "title": "Software Engineer",
+  "track": "fe",
+  "date": "Dec 30",
+  "platform": "Company website",
+  "description": "فرصة مهندس برمجيات عن بُعد لدى Vetto لبناء منصة داخلية وخطوط معالجة وأدوات لقياس جودة بيانات تدريب الذكاء الاصطناعي؛ تتطلب خبرة في الواجهة والخلفية وقواعد البيانات.",
+  "letter": "",
+  "letter_label": "No cover letter requested",
+  "status": "sending",
+  "opened": "2026-12-30T13:55:23+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "The posted title is generic, but the official posting is a remote full-stack engineering role using Node.js, TypeScript/React and databases, matching the web and API skills in the submitted CV.",
+    "title_as_posted": "Software Engineer",
+    "fit_bucket": "rejected"
+  },
+  "inbox_check": "Post-submission duplicate check: searched the connected Microsoft inbox for Vetto and Software Engineer; no matching messages. The claim and tracker row were recorded after submission as a late tracking entry."
+}
