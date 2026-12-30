@@ -868,6 +868,45 @@ class StatusHistoryChecks(unittest.TestCase):
         code, out = run_in(root, "validate")
         self.assertEqual(code, 0, out)
 
+    def test_history_appends_without_changing_the_row_status(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            before_row = [l for l in handle if l.strip().startswith("{d:") and url in l][0]
+        current = re.search(r's:"([^"]*)"', before_row).group(1)
+        code, out = run_apply(root, "history", url, self._iso(row_date), current,
+                              "--source", "email", "--at", "2026-12-20T09:00:00+03:00",
+                              "--note", "backfilled from the employer message")
+        self.assertEqual(code, 0, out)
+        lines = self._status_lines(root)
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(lines[0][0], "2026-12-20T09:00:00+03:00")
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            after_row = [l for l in handle if l.strip().startswith("{d:") and url in l][0]
+        self.assertEqual(before_row, after_row)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+    def test_history_refuses_a_status_the_row_does_not_have(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        with open(os.path.join(root, "data.js"), encoding="utf-8") as handle:
+            before_row = [l for l in handle if l.strip().startswith("{d:") and url in l][0]
+        current = re.search(r's:"([^"]*)"', before_row).group(1)
+        other = "rejected" if current != "rejected" else "interview"
+        code, out = run_apply(root, "history", url, self._iso(row_date), other,
+                              "--source", "email", "--at", "2026-12-20T09:00:00+03:00")
+        self.assertEqual(code, 1, out)
+        self.assertIn("does not change a row's status", out)
+        self.assertEqual(self._status_lines(root), [])
+
+    def test_history_needs_a_timestamp(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        code, out = run_apply(root, "history", url, self._iso(row_date), "pending", "--source", "email")
+        self.assertEqual(code, 1, out)
+        self.assertIn("--at is required", out)
+
     def test_unknown_status_is_refused(self):
         root = make_repo(self)
         url, _company, row_date = self._first_backfill(root)
