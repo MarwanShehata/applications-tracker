@@ -1,0 +1,17 @@
+{
+  "url": "https://learnware.ru/",
+  "url_key": "https://learnware.ru",
+  "company": "ГиперМетод",
+  "title": "Frontend-разработчик",
+  "track": "fe",
+  "date": "Dec 30",
+  "platform": "Email",
+  "description": "شركة ГиперМетод (أنظمة تعليم إلكتروني) — خطاب تقديم خاص بالفرونت إند على بريد الشركة، مع البورتفوليو وGitHub.",
+  "letter": "",
+  "letter_label": "Russian frontend letter + portfolio + GitHub",
+  "status": "sent",
+  "opened": "2026-12-30T13:11:51+00:00",
+  "inbox_check": "searched the connected Gmail for the company name and the domain: nothing about this application; the send was verified in his Outlook Sent folder",
+  "proof": "sent from his Outlook to the company's own email address, verified in the Sent folder (user report)",
+  "closed": "2026-12-30T13:11:51+00:00"
+}
