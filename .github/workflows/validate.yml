@@ -1,0 +1,25 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 * * * *"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: unit tests
+        run: python test_checks.py
+      - name: data.js parses as JavaScript
+        run: node --check data.js
+      - name: validate data.js and submissions.log
+        run: python checks.py validate
