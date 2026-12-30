@@ -107,6 +107,7 @@
     table { font-size: .8rem; }
     th, td { padding: 7px 5px; }
     .dt { display: block; color: #94a3b8; font-size: .72rem; margin-top: 2px; }
+  .loaderr { color: #fca5a5; font-size: .85rem; padding: 8px 4px; }
     select.status { font-size: .7rem; padding: 2px 5px; }
     .cnt { min-width: 58px; font-size: .75rem; }
   }
@@ -114,9 +115,9 @@
 </head>
 <body>
 <h1>Job Applications Tracker</h1>
-<div class="sub">Data last updated 28 December 2026. Status changes are saved on your device.</div>
+<div class="sub">Data last updated <span id="updated">28 December 2026</span>. Status changes are saved on your device.</div>
 <div class="todo">
-  <h2>Open items as of 28 December</h2>
+  <h2>Open items as of <span id="asof">28 December</span></h2>
   <h3>مستني منك — your move (11)</h3>
   <ul id="todo">
     <li><details><summary><input type="checkbox" data-n="1" onclick="event.stopPropagation()"><span class="tl"><b>ДИСЕНТ — كويز Project Management Assistant</b></span><span class="dl">١٠ دقايق</span></summary><div class="bd"><ul><li><b>الواقف:</b> كويز سكريننج ١٩ سؤال على ٧ صفحات، بيتعمل في قعدة واحدة ومينفعش ترجع له. مش بدأه حد.</li><li><b>الوقت:</b> ٣٠ ديسمبر ١٠:٠٠</li><li><b>اللينك:</b> <a href="https://hr.octanecode.org/?quiz=pmassistant-screening" target="_blank" rel="noopener">hr.octanecode.org — الكويز</a></li></ul></div></details></li>
@@ -196,6 +197,7 @@
 <script src="data.js"></script>
 <script>
 (function(){
+  function start(){
   var LABELS = {pending:"Applied", replied:"Replied", action:"Action Pending", interview:"Interview", rejected:"Rejected", ghosted:"Ghosted", comp:"Selection", accepted:"Accepted", archived:"Archived"};
   var ORDER = ["pending","action","replied","interview","rejected","ghosted","comp","accepted","archived"];
   var TRACKS = {fe:"Frontend", me:"Mechanical", ot:"Other"};
@@ -265,7 +267,7 @@
   }
 
   var platSel = document.getElementById("plat");
-  Object.keys(APPS.reduce(function(m,a){ m[a.p]=1; return m; }, {})).sort().forEach(function(p){
+  Object.keys(APPS.reduce(function(m,a){ if (a && a.p) m[a.p]=1; return m; }, {})).sort().forEach(function(p){
     var o = document.createElement("option"); o.value = p; o.textContent = p; platSel.appendChild(o);
   });
 
@@ -358,6 +360,24 @@
 
   var ESC = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"};
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ESC[c]; }); }
+  var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function latestRowDate(){
+    var best = null, bestKey = -1;
+    APPS.forEach(function(a){
+      var m = /^([A-Z][a-z]{2}) (\d{1,2})$/.exec((a && a.d) || "");
+      if (!m || !(m[1] in MONTHS)) return;
+      var key = MONTHS[m[1]] * 100 + parseInt(m[2], 10);
+      if (key > bestKey) { bestKey = key; best = { month: MONTHS[m[1]], day: parseInt(m[2], 10) }; }
+    });
+    return best;
+  }
+  function showDataDate(){
+    var d = latestRowDate();
+    if (!d) return;
+    var one = document.getElementById("updated"), two = document.getElementById("asof");
+    if (one) one.textContent = d.day + " " + MONTH_NAMES[d.month] + " " + new Date().getFullYear();
+    if (two) two.textContent = d.day + " " + MONTH_NAMES[d.month].slice(0, 3);
+  }
   function hl(text, toks){
     text = String(text == null ? "" : text);
     if (!toks.length) return esc(text);
@@ -393,8 +413,9 @@
     var tr = document.getElementById("track").value;
     var pl = platSel.value;
     var st = document.getElementById("st").value;
-    var html = "", shown = 0;
+    var html = "", shown = 0, badRows = [];
     APPS.forEach(function(a, i){
+      try {
       var state = stateOf(a, i);
       if (tr && a.t !== tr) return;
       if (pl && a.p !== pl) return;
@@ -404,7 +425,6 @@
       if (sumFilter === "emp" && !(state === "pending" || state === "replied")) return;
       if (sumFilter === "iv" && ["interview","comp","accepted"].indexOf(state) === -1) return;
       if (sumFilter === "fu"){ var fuit = ckItems(a, state).filter(function(x){ return x.k === "followup"; })[0]; if (!fuit || !fuit.on) return; }
-      shown++;
       html += "<tr>" +
         '<td class="hide-s pin pin-d">'+esc(a.d)+"</td>" +
         '<td class="hide-s">'+esc(a.x || a.d)+"</td>" +
@@ -423,7 +443,15 @@
         '<td class="hide-s"><button class="ckbtn" data-i="'+i+'">'+ckDone(a,state)+'</button></td>' +
       "</tr>" +
       '<tr class="ckd" data-for="'+i+'" style="display:none"><td colspan="11">'+ckHtml(a,state,i)+"</td></tr>";
+      shown++;
+      } catch (err) {
+        badRows.push((a && (a.c || a.d)) || "a row");
+      }
     });
+    if (badRows.length){
+      html += '<tr><td colspan="11" class="loaderr">' + badRows.length +
+              " row(s) could not be drawn and are hidden: " + esc(badRows.slice(0, 5).join(", ")) + "</td></tr>";
+    }
     document.getElementById("rows").innerHTML = html;
     var cnt = document.getElementById("cnt");
     cnt.textContent = shown + " / " + APPS.length;
@@ -457,6 +485,7 @@
     document.getElementById(id).addEventListener("input", function(){ stats(); render(); });
   });
 
+  showDataDate();
   stats(); drawSum();
   render();
   loadHistory();
@@ -492,6 +521,25 @@
     if (cell) cell.innerHTML = ckHtml(a, st, i);
     drawSum();
   });
+  }
+
+  function failLoad(msg){
+    var rows = document.getElementById("rows");
+    if (rows) rows.innerHTML = '<tr><td colspan="11" class="loaderr">' + msg + "</td></tr>";
+  }
+  var LOAD_MSG = "The tracker data could not be loaded: data.js is missing or invalid.";
+  if (typeof APPS !== "undefined" && APPS && APPS.length) {
+    start();
+  } else if (window.fetch) {
+    fetch("data.js", { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(txt){
+      var apps = null;
+      try { apps = new Function(txt + "\n;return (typeof APPS !== 'undefined') ? APPS : null;")(); } catch (e) { apps = null; }
+      if (apps && apps.length) { window.APPS = apps; start(); return; }
+      failLoad(LOAD_MSG);
+    }).catch(function(){ failLoad(LOAD_MSG); });
+  } else {
+    failLoad(LOAD_MSG);
+  }
 })();
 </script>
 <script>
