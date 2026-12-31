@@ -583,7 +583,7 @@ def cmd_done(url, proof, description=None, applied_at=None, opening_status="pend
 
 
 def cmd_correct(url, row_date, company=None, description=None, new_url=None,
-                title=None, new_date=None):
+                title=None, new_date=None, track=None):
     """Change named fields on one existing row and its log line, together."""
     if not url or not row_date:
         print("correct: FAIL - a url and a row date are required")
@@ -592,12 +592,17 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None,
     new_description = description.strip() if description else None
     new_url = new_url.strip() if new_url else None
     new_title = title.strip() if title else None
+    new_track = track.strip() if track else None
+    if new_track and new_track not in checks.TRACK_VALUES:
+        print("correct: FAIL - --track %r is not one of %s"
+              % (new_track, "/".join(checks.TRACK_VALUES)))
+        return 1
     if new_url and not re.match(r"^https?://", new_url):
         print("correct: FAIL - --url %r is not an http(s) URL" % new_url)
         return 1
-    if not (new_company or new_description or new_url or new_title or new_date):
+    if not (new_company or new_description or new_url or new_title or new_date or new_track):
         print("correct: FAIL - nothing to change; pass --company, --title, --description, "
-              "--date and/or --url")
+              "--date, --track and/or --url")
         return 1
     try:
         as_date = datetime.date.fromisoformat(row_date.strip())
@@ -648,6 +653,8 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None,
             changed["u"] = new_url
         if new_tracker_date:
             changed["d"] = new_tracker_date
+        if new_track:
+            changed["t"] = new_track
         if changed == fields:
             print("correct: FAIL - row %d already holds those values; nothing changed" % number)
             return False
@@ -656,6 +663,30 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None,
             print("correct: FAIL - could not locate row %d in data.js; nothing changed" % number)
             return False
         new_text = text.replace(line, new_line, 1)
+
+        submissions_path = checks._log_path()
+        submissions_before = None
+        if new_track and os.path.exists(submissions_path):
+            with open(submissions_path, encoding="utf-8") as handle:
+                submissions_before = handle.read()
+            rows_log = submissions_before.split("\n")
+            hit = None
+            for index, entry in enumerate(rows_log):
+                if not entry.strip() or entry.startswith("#"):
+                    continue
+                parts = entry.split("\t")
+                if len(parts) >= 6 and checks._log_key(parts) == (old_company, key, tracker_date):
+                    hit = index
+                    break
+            if hit is None:
+                print("correct: FAIL - no submissions.log line for %s %s %s; nothing changed"
+                      % (old_company, url, tracker_date))
+                return False
+            parts = rows_log[hit].split("\t")
+            parts[4] = new_track
+            rows_log[hit] = "\t".join(parts)
+            with open(submissions_path, "w", encoding="utf-8") as handle:
+                handle.write("\n".join(rows_log))
 
         log_path = checks._log_path()
         log_before = ""
@@ -716,6 +747,8 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None,
                     data["title"] = new_title
                 if new_tracker_date:
                     data["date"] = new_tracker_date
+                if new_track:
+                    data["track"] = new_track
                 with open(candidate, "w", encoding="utf-8") as handle:
                     json.dump(data, handle, ensure_ascii=False, indent=2)
                     handle.write("\n")
@@ -753,6 +786,9 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None,
                 handle.write(text)
             with open(log_path, "w", encoding="utf-8") as handle:
                 handle.write(log_before)
+            if submissions_before is not None:
+                with open(submissions_path, "w", encoding="utf-8") as handle:
+                    handle.write(submissions_before)
             if claim_path_touched and claim_before is not None:
                 with open(claim_path_touched, "w", encoding="utf-8") as handle:
                     handle.write(claim_before)
@@ -768,7 +804,10 @@ def cmd_correct(url, row_date, company=None, description=None, new_url=None,
             git("add", checks.STATUS_LOG)
         if claim_path_touched:
             git("add", os.path.join(checks.CLAIMS_DIR, os.path.basename(claim_path_touched)))
-        committed = git("commit", "-m", "correct: %s - %s" % (new_company or old_company, url))
+        label = new_company or old_company
+        if new_track:
+            label = "%s - track %s" % (label, new_track)
+        committed = git("commit", "-m", "correct: %s - %s" % (label, url))
         if committed.returncode != 0:
             git("reset", "--hard", "HEAD")
             detail = (committed.stderr or committed.stdout or "").strip().splitlines()
@@ -887,9 +926,11 @@ USAGE = """usage: python apply.py <command> ...
                        The row needs the Arabic job description: it comes from the claim row, or
                        from --description when the claim was opened without one. Without it, done
                        refuses and nothing is written.
-  correct <url> <row date> [--company "<name>"] [--description "<Arabic>"] [--url "<new url>"]
+  correct <url> <row date> [--company "<name>"] [--title "<role>"] [--description "<Arabic>"]
+        [--date YYYY-MM-DD] [--track fe|me|ot] [--url "<new url>"]
                        change only the named fields on one existing row and its log line,
                        in one commit, after validate; refuses a missing or ambiguous row.
+                       --track also moves the row's track in submissions.log and in its claim.
                        The row date is YYYY-MM-DD, as everywhere else.
   status <url> <row date> <new status> --source "<email|hh-chat|platform-page|call|ui|lane>" [--note "..."] [--at "<ISO>"]
                        record a status change: appends one status.log line and sets the row's
@@ -970,6 +1011,7 @@ def main(argv):
         new_url = None
         title = None
         new_date = None
+        new_track = None
         positional = []
         args = argv[2:]
         index = 0
@@ -989,6 +1031,9 @@ def main(argv):
             elif args[index] == "--date" and index + 1 < len(args):
                 new_date = args[index + 1]
                 index += 2
+            elif args[index] == "--track" and index + 1 < len(args):
+                new_track = args[index + 1]
+                index += 2
             elif args[index].startswith("--"):
                 print(USAGE)
                 return 2
@@ -999,7 +1044,7 @@ def main(argv):
             print(USAGE)
             return 2
         return cmd_correct(positional[0], positional[1], company, description, new_url,
-                           title, new_date)
+                           title, new_date, new_track)
     if command == "status":
         args = argv[2:]
         source = None

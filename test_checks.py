@@ -761,6 +761,36 @@ class CorrectChecks(unittest.TestCase):
         code, out = run_in(root, "validate")
         self.assertEqual(code, 0, out)
 
+    def test_track_change_moves_the_row_and_the_submissions_line(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        before = self._log_line(root, url)
+        old_track = before[4]
+        new_track = "fe" if old_track != "fe" else "me"
+        code, out = run_apply(root, "correct", url, self._iso(row_date), "--track", new_track)
+        self.assertEqual(code, 0, out)
+        self.assertIn('t:"%s"' % new_track, self._row(root, url))
+        self.assertEqual(self._log_line(root, url)[4], new_track)
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
+    def test_track_change_refuses_a_value_outside_the_three(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        before = self._row(root, url)
+        code, out = run_apply(root, "correct", url, self._iso(row_date), "--track", "backend")
+        self.assertEqual(code, 1, out)
+        self.assertIn("is not one of", out)
+        self.assertEqual(self._row(root, url), before)
+
+    def test_track_change_refuses_the_track_the_row_already_has(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        same = self._log_line(root, url)[4]
+        code, out = run_apply(root, "correct", url, self._iso(row_date), "--track", same)
+        self.assertEqual(code, 1, out)
+        self.assertIn("already holds those values", out)
+
     def test_description_change_leaves_the_log_line_alone(self):
         root = make_repo(self)
         url, company, row_date = self._first_backfill(root)
