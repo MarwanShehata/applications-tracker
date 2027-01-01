@@ -1,3 +1,4 @@
 # removals.log - one line per row deliberately removed from data.js
 # columns: timestamp | company | url | row_date | reason
 2026-12-29T20:22:04+00:00	ErthDev	https://erthdev.com/careers	Dec 29	row re-dated to 13 Dec and pointed at the real posting after the frontend lane supplied its record
+2027-01-01T10:11:00+03:00	Т-Банк	https://education.tbank.ru/start/frontend/	Jan 1	same application as the 30 Dec Т-Банк (Т-Образование) row; the Т-Старт form submission is folded into that row's history, so this duplicate row is removed

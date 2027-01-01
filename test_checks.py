@@ -1029,6 +1029,18 @@ class StatusHistoryChecks(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("no row for", out)
 
+    def test_a_removed_rows_history_does_not_fail_validate(self):
+        root = make_repo(self)
+        url, company, row_date = self._first_backfill(root)
+        with open(os.path.join(root, "status.log"), "w", encoding="utf-8") as handle:
+            handle.write("2026-12-29T10:00:00+03:00\t%s\t%s\t%s\treplied\temail\t\n"
+                         % (company, url, row_date))
+        with open(os.path.join(root, "removals.log"), "a", encoding="utf-8") as handle:
+            handle.write("2026-12-30T10:00:00+03:00\t%s\t%s\t%s\trow folded into another record\n"
+                         % (company, url, row_date))
+        code, out = run_in(root, "validate")
+        self.assertEqual(code, 0, out)
+
     def test_a_row_whose_status_disagrees_with_the_history_fails_validate(self):
         root = make_repo(self)
         url, company, row_date = self._first_backfill(root)

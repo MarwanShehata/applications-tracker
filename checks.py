@@ -874,6 +874,10 @@ def check_validate():
             problems.append("status line %d: source is empty (say where the change came from)" % number)
         key = (company, url_key(url), row_date)
         if key not in row_status:
+            if key in removals:
+                # the row was deliberately removed and its history folded into another row;
+                # the entries stay so the history is not rewritten
+                continue
             problems.append("status line %d: no row for company=%r url=%r date=%r"
                             % (number, company, url, row_date))
             continue
@@ -885,6 +889,8 @@ def check_validate():
         latest_status[key] = status
 
     for key, status in latest_status.items():
+        if key in removals:
+            continue
         current = row_status.get(key, "")
         if current != status:
             problems.append("row status %r does not match the last status line %r "
