@@ -1,3 +1,0 @@
-# removals.log - one line per row deliberately removed from data.js
-# columns: timestamp | company | url | row_date | reason
-2026-12-29T20:22:04+00:00	ErthDev	https://erthdev.com/careers	Dec 29	row re-dated to 13 Dec and pointed at the real posting after the frontend lane supplied its record
