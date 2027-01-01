@@ -1,0 +1,23 @@
+{
+  "url": "https://www.opentrain.ai/app/job-detail/cmxsdd8jd000108lgowtns2d4",
+  "url_key": "https://www.opentrain.ai/app/job-detail/cmxsdd8jd000108lgowtns2d4",
+  "company": "OpenTrain AI",
+  "title": "Chat Response Reviewer (Arabic)",
+  "track": "ot",
+  "date": "Jan 1",
+  "platform": "OpenTrain AI",
+  "description": "مراجعة وتقييم ردود المحادثات العربية (فصحى ومصرية) لصالح OpenTrain AI في مشروع لتدريب نماذج المحادثة. الشغل: مراجعة ردود الشات والمحتوى الحواري، وإبداء ملاحظات على جودة الحوار، وتقييم ردود الذكاء الاصطناعي من حيث الود والوضوح والملاءمة وحسن الأسلوب. مستوى مبتدئ، أجر ١٠ دولار في الساعة، حوالي ١٠ ساعات متوقعة وبحد أقصى ٢٠ ساعة أسبوعيًا، ومدة المشروع من ٣ إلى ٦ شهور.",
+  "letter": "",
+  "letter_label": "",
+  "status": "sent",
+  "opened": "2027-01-01T13:52:31+00:00",
+  "override": {
+    "kind": "outside-family",
+    "reason": "AI training/annotation contract: reviewing Arabic chat responses, filed as ot by the standing rule for adjacent support titles",
+    "title_as_posted": "Chat Response Reviewer (Arabic)",
+    "fit_bucket": "adjacent"
+  },
+  "inbox_check": "searched his Outlook and Gmail for an OpenTrain confirmation around 1 Jan: no OpenTrain message in either, and no OpenTrain row or claim anywhere in the tracker, so this is a first record",
+  "proof": "proposal sent at 10 USD/hr after the AI interview he sat on 29 Dec; the record carries the date only, so the time here is a placeholder at midnight, not the send time",
+  "closed": "2027-01-01T13:52:31+00:00"
+}

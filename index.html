@@ -115,9 +115,9 @@
 </head>
 <body>
 <h1>Job Applications Tracker</h1>
-<div class="sub">Data last updated <span id="updated">28 December 2026</span>. Status changes are saved on your device.</div>
+<div class="sub">Data last updated <span id="updated">1 January 2027</span>. Status changes are saved on your device.</div>
 <div class="todo">
-  <h2>Open items as of <span id="asof">Dec 31</span></h2>
+  <h2>Open items as of <span id="asof">Jan 1</span></h2>
   <h3>مستني منك — waiting on you (5)</h3>
   <ul id="todo">
     <li><details><summary><input type="checkbox" data-n="101" onclick="event.stopPropagation()"><span class="tl"><b>Mercor — CORE assessment</b></span><span class="dl">١٢–٢٠ دقيقة</span></summary><div class="bd"><ul><li><b>الواقف:</b> فيديو ١٢–٢٠ دقيقة، وهو آخر خطوة ناقصة قبل ما تدخل شبكة Mercor للميكانيكا والـCAD.</li><li><b>اللينك:</b> <a href="https://work.mercor.com" target="_blank" rel="noopener">work.mercor.com</a></li></ul></div></details></li>
@@ -350,12 +350,19 @@
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ESC[c]; }); }
   var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   function latestRowDate(){
+    var today = new Date();
+    var year = today.getFullYear();
+    var prevKey = (today.getMonth() + 1) * 100 + today.getDate();
     var best = null, bestKey = -1;
     APPS.forEach(function(a){
       var m = /^([A-Z][a-z]{2}) (\d{1,2})$/.exec((a && a.d) || "");
       if (!m || !(m[1] in MONTHS)) return;
-      var key = MONTHS[m[1]] * 100 + parseInt(m[2], 10);
-      if (key > bestKey) { bestKey = key; best = { month: MONTHS[m[1]], day: parseInt(m[2], 10) }; }
+      var month = MONTHS[m[1]], day = parseInt(m[2], 10);
+      var key = month * 100 + day;
+      if (key > prevKey) year -= 1;
+      prevKey = key;
+      var stamp = year * 10000 + key;
+      if (stamp > bestKey) { bestKey = stamp; best = { year: year, month: month, day: day }; }
     });
     return best;
   }
@@ -363,7 +370,7 @@
     var d = latestRowDate();
     if (!d) return;
     var one = document.getElementById("updated"), two = document.getElementById("asof");
-    if (one) one.textContent = d.day + " " + MONTH_NAMES[d.month] + " " + new Date().getFullYear();
+    if (one) one.textContent = d.day + " " + MONTH_NAMES[d.month] + " " + d.year;
     if (two) two.textContent = d.day + " " + MONTH_NAMES[d.month].slice(0, 3);
   }
   function hl(text, toks){
