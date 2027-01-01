@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Applications Tracker</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #0f172a; color: #e2e8f0; padding: 16px; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .sub { color: #94a3b8; font-size: .85rem; margin-bottom: 16px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .stat { background: #1e293b; border-radius: 10px; padding: 10px 16px; min-width: 100px; text-align: center; }
+  .stat .n { font-size: 1.4rem; font-weight: 700; }
+  .stat .l { font-size: .75rem; color: #94a3b8; }
+  .stat { cursor: pointer; }
+  .stat.sel { outline: 2px solid #fbbf24; }
+  .sum { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .sumc { background: #1e293b; border-radius: 10px; padding: 8px 14px; min-width: 120px; text-align: center; cursor: pointer; border: 1px solid #334155; }
+  .sumc .n { font-size: 1.25rem; font-weight: 700; }
+  .sumc .l { font-size: .72rem; color: #94a3b8; }
+  .sumc.sel { outline: 2px solid #fbbf24; }
+  .sumc.him .n { color: #fbbf24; }
+  .sumc.fu .n { color: #f87171; }
+  .sumc.iv .n { color: #34d399; }
+  .ckbtn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; border-radius: 6px; padding: 3px 8px; font-size: .78rem; cursor: pointer; white-space: nowrap; }
+  .ckbtn.full { border-color: #34d399; color: #34d399; }
+  .ckbtn.part { border-color: #fbbf24; color: #fbbf24; }
+  tr.ckd td { background: #0b1220; border-bottom: 1px solid #1e293b; }
+  .cklist { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 8px 6px; }
+  .cklist label { font-size: .82rem; color: #cbd5e1; cursor: pointer; }
+  .cklist input { margin-right: 5px; vertical-align: middle; }
+  .cklist em { color: #64748b; font-style: normal; font-size: .72rem; }
+  .cknote { font-size: .78rem; color: #94a3b8; padding: 2px 6px 6px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filters input, .filters select { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
+  .filters input { flex: 1; min-width: 160px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { padding: 9px 7px; text-align: left; border-bottom: 1px solid #1e293b; vertical-align: top; }
+  th { color: #94a3b8; font-size: .78rem; position: sticky; top: 0; background: #0f172a; z-index: 3; box-shadow: inset 0 -1px 0 #1e293b; }
+  tr:hover td { background: #16203a; }
+  th.pin, td.pin { background: #0f172a; }
+  th.pin-d, td.pin-d { position: sticky; left: 0; z-index: 2; }
+  th.pin-d { z-index: 4; }
+  td.pin-d { box-shadow: 1px 0 0 #1e293b; }
+  mark { background: #fbbf24; color: #0f172a; padding: 0 1px; }
+  .cnt { align-self: center; min-width: 66px; text-align: right; color: #94a3b8; font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cnt.on { color: #fbbf24; }
+  .wrap { overflow: auto; max-height: calc(100vh - 120px); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; white-space: nowrap; }
+  .tag.fe { background: #1d4ed8; color: #dbeafe; }
+  .tag.me { background: #b45309; color: #fef3c7; }
+  .tag.ot { background: #4b5563; color: #e5e7eb; }
+  a { color: #60a5fa; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  select.status { border-radius: 999px; padding: 3px 8px; font-size: .75rem; border: none; cursor: pointer; }
+  select.status.pending { background: #334155; color: #e2e8f0; }
+  select.status.interview { background: #7c3aed; color: #ede9fe; }
+  select.status.accepted { background: #15803d; color: #dcfce7; }
+  select.status.rejected { background: #b91c1c; color: #fee2e2; }
+  select.status.replied { background: #0369a1; color: #e0f2fe; }
+  select.status.comp { background: #a16207; color: #fef9c3; }
+  select.status.archived { background: #475569; color: #f1f5f9; }
+  select.status.ghosted { background: #1e293b; color: #94a3b8; border: 1px dashed #64748b; }
+  .dt { display: none; }
+  tbody td:first-child, tbody td:nth-child(2) { white-space: nowrap; }
+  .note { margin-top: 14px; color: #94a3b8; font-size: .78rem; line-height: 1.6; }
+  .todo { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+  .todo h2 { font-size: 1rem; margin-bottom: 10px; color: #f1f5f9; }
+  .todo ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .todo li label { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; line-height: 1.65; color: #cbd5e1; cursor: pointer; }
+  .todo li input[type=checkbox] { margin-top: 4px; flex: 0 0 auto; accent-color: #15803d; cursor: pointer; }
+  .todo li input:checked + span, .todo li input:checked ~ .tl { text-decoration: line-through; opacity: .5; }
+  select.status.action { background: #ea580c; color: #fff7ed; }
+  .stl { margin-top: 3px; display: flex; flex-direction: column; gap: 1px; font-size: .64rem; color: #94a3b8; line-height: 1.25; }
+  .stl-i { white-space: nowrap; }
+  .stl-i em { font-style: normal; color: #64748b; }
+  .stl-more { color: #64748b; }
+  .todo ul { gap: 7px; }
+  .todo li details { background: #0f172a; border: 1px solid #24314d; border-radius: 9px; padding: 0 11px; }
+  .todo li summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px 0; list-style: none; font-size: .85rem; color: #cbd5e1; line-height: 1.5; }
+  .todo li summary::-webkit-details-marker { display: none; }
+  .todo li summary::after { content: "\25BE"; margin-left: auto; color: #64748b; font-size: .8rem; flex: 0 0 auto; }
+  .todo li details[open] summary::after { transform: rotate(180deg); }
+  .todo li summary .dl { color: #fbbf24; font-size: .74rem; white-space: nowrap; margin-left: 4px; }
+  .todo li summary .grp { color: #64748b; font-size: .72rem; }
+  .todo li .bd { padding: 2px 0 11px 0; border-top: 1px solid #1e293b; margin-top: 2px; }
+  .todo li .bd ul { display: block; }
+  .todo li .bd li { font-size: .8rem; color: #94a3b8; line-height: 1.75; margin-top: 6px; }
+  .todo li .bd b { color: #e2e8f0; font-weight: 600; }
+  .todo li .bd a { color: #60a5fa; word-break: break-all; }
+  .todo h3 { font-size: .82rem; color: #94a3b8; font-weight: 600; margin: 14px 0 7px; letter-spacing: .02em; }
+  .todo h3:first-of-type { margin-top: 2px; }
+
+  @media (max-width: 720px) {
+    .hide-m, .hide-s { display: none; }
+    .wrap { max-height: 68vh; }
+    th.pin-d, td.pin-d { position: static; z-index: auto; box-shadow: none; }
+    th.pin-c, td.pin-c { position: sticky; left: 0; z-index: 2; }
+    th.pin-c { z-index: 4; }
+    td.pin-c { box-shadow: 1px 0 0 #1e293b; }
+    body { padding: 10px; }
+    h1 { font-size: 1.25rem; }
+    table { font-size: .8rem; }
+    th, td { padding: 7px 5px; }
+    .dt { display: block; color: #94a3b8; font-size: .72rem; margin-top: 2px; }
+  .loaderr { color: #fca5a5; font-size: .85rem; padding: 8px 4px; }
+    select.status { font-size: .7rem; padding: 2px 5px; }
+    .cnt { min-width: 58px; font-size: .75rem; }
+  }
+</style>
+</head>
+<body>
+<h1>Job Applications Tracker</h1>
+<div class="sub">Data last updated <span id="updated">28 December 2026</span>. Status changes are saved on your device.</div>
+<div class="todo">
+  <h2>Open items as of <span id="asof">Dec 31</span></h2>
+  <h3>مستني منك — waiting on you (5)</h3>
+  <ul id="todo">
+    <li><details><summary><input type="checkbox" data-n="101" onclick="event.stopPropagation()"><span class="tl"><b>Mercor — CORE assessment</b></span><span class="dl">١٢–٢٠ دقيقة</span></summary><div class="bd"><ul><li><b>الواقف:</b> فيديو ١٢–٢٠ دقيقة، وهو آخر خطوة ناقصة قبل ما تدخل شبكة Mercor للميكانيكا والـCAD.</li><li><b>اللينك:</b> <a href="https://work.mercor.com" target="_blank" rel="noopener">work.mercor.com</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="102" onclick="event.stopPropagation()"><span class="tl"><b>Mindrift — التسجيل بالرقم القومي</b></span><span class="dl">١٠ دقايق</span></summary><div class="bd"><ul><li><b>الواقف:</b> التسجيل محتاج رقمك القومي المصري، ومحدش يقدر يعمله غيرك.</li><li><b>اللينك:</b> <a href="https://mindrift.ai/" target="_blank" rel="noopener">mindrift.ai</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="103" onclick="event.stopPropagation()"><span class="tl"><b>Braintrust — كود التحقق (٦ أرقام)</b></span><span class="dl">دقيقة</span></summary><div class="bd"><ul><li><b>الواقف:</b> الكود بيوصل على إيميل الهوتميل بتاعك؛ ابعتلي الكود وأنا أكمّل التسجيل.</li><li><b>اللينك:</b> <a href="https://usebraintrust.com/" target="_blank" rel="noopener">usebraintrust.com</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="104" onclick="event.stopPropagation()"><span class="tl"><b>ML ИДЗ — مراجعتك للمسودة</b></span><span class="dl">نص ساعة</span></summary><div class="bd"><ul><li><b>الواقف:</b> راجع المسودة الإنجليزية الأول، وبعد ما توافق عليها أطلّع الـPDF الروسي.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="105" onclick="event.stopPropagation()"><span class="tl"><b>Велес — مكالمة تليفون</b></span><span class="dl">مكالمة</span></summary><div class="bd"><ul><li><b>الواقف:</b> مستنيين منك مكالمة؛ الرقم في رسالتهم على hh.</li></ul></div></details></li>
+  </ul>
+  <h3>مستني منهم — waiting on them (3)</h3>
+  <ul>
+    <li><details><summary><input type="checkbox" data-n="106" onclick="event.stopPropagation()"><span class="tl"><b>CashFactories</b></span><span class="dl">مستني رد</span></summary><div class="bd"><ul><li><b>الواقف:</b> مستنيين خطوتهم الجاية بعد التاسك اللي اتعمل.</li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="107" onclick="event.stopPropagation()"><span class="tl"><b>Coalition Technologies — نتيجة skills test</b></span><span class="dl">مستني رد</span></summary><div class="bd"><ul><li><b>الواقف:</b> قدّمت ٢٧ ديسمبر عن طريق TestedRecruits، والقرار على نتيجة الـskills test.</li><li><b>اللينك:</b> <a href="https://app.testedrecruits.com/application/complete/1953264" target="_blank" rel="noopener">TestedRecruits — التقديم</a></li></ul></div></details></li>
+    <li><details><summary><input type="checkbox" data-n="108" onclick="event.stopPropagation()"><span class="tl"><b>ДИПСИНК — رد على التاسك</b></span><span class="dl">مستني رد</span></summary><div class="bd"><ul><li><b>الواقف:</b> حل التاسك (ريبو + سكرين كاست) اتبعت، مستنيين ردهم.</li><li><b>اللينك:</b> <a href="https://hh.ru/vacancy/140981914" target="_blank" rel="noopener">hh.ru — الشات</a></li></ul></div></details></li>
+  </ul>
+  <h3>قادم — upcoming (1)</h3>
+  <ul>
+    <li><details><summary><input type="checkbox" data-n="109" onclick="event.stopPropagation()"><span class="tl"><b>T-Bank Т-Старт — Анкета</b></span><span class="dl">٢٥ يناير</span></summary><div class="bd"><ul><li><b>الواقف:</b> الأنكيتا بتفتح ٢٥ يناير.</li><li><b>اللينك:</b> <a href="https://education.tbank.ru/start/frontend/" target="_blank" rel="noopener">education.tbank.ru — Т-Старт</a></li></ul></div></details></li>
+  </ul>
+</div>
+</div>
+<div class="sum" id="sum"></div>
+<div class="stats" id="stats"></div>
+<div class="filters">
+  <input id="q" type="search" placeholder="Search company, role or description...">
+  <span class="cnt" id="cnt" aria-live="polite"></span>
+  <select id="track">
+    <option value="">Track: all</option>
+    <option value="fe">Frontend</option>
+    <option value="me">Mechanical</option>
+    <option value="ot">Other</option>
+  </select>
+  <select id="plat"><option value="">Platform: all</option></select>
+  <select id="st">
+    <option value="">Status: all</option>
+    <option value="pending">Applied</option>
+    <option value="replied">Replied</option>
+    <option value="action">Action Pending</option>
+    <option value="interview">Interview</option>
+    <option value="rejected">Rejected</option>
+    <option value="ghosted">Ghosted</option>
+    <option value="comp">Selection</option>
+    <option value="accepted">Accepted</option>
+    <option value="archived">Archived</option>
+  </select>
+</div>
+<div class="wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="hide-s pin pin-d">Date</th><th class="hide-s">Changed</th><th class="hide-s">Platform</th><th class="pin pin-c">Company</th><th>Role</th>
+        <th class="hide-m">Description</th><th class="hide-m">Cover letter</th>
+        <th class="hide-s">Link</th><th class="hide-s">Track</th><th>Status</th><th class="hide-s">Checklist</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<div class="note">
+  Note: hh.ru applications from 4 December and earlier are listed under the names recorded at the time. The full list with its official status is on the
+  <a href="https://spb.hh.ru/applicant/negotiations">hh.ru responses page</a> (sign-in required).
+  Statuses were last synced on 26 December from the hh.ru responses page (green = invitation, red = rejection), the Outlook mailbox, and the Turing, micro1 and Alignerr dashboards.<br>
+  Avito links open if you are signed in to Avito.
+  <br>States: Applied, Action Pending (the next move is his, not the employer\u2019s: a test, questions, an interview to book, a document to send), Replied, Interview, Rejected, and Ghosted (applied 14 or more days ago with no reply). Selection, Accepted and Archived appear when a row is in one of those. "Changed" is the date hh last moved the application, or the application date where nothing has moved since.
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  function start(){
+  var LABELS = {pending:"Applied", replied:"Replied", action:"Action Pending", interview:"Interview", rejected:"Rejected", ghosted:"Ghosted", comp:"Selection", accepted:"Accepted", archived:"Archived"};
+  var ORDER = ["pending","action","replied","interview","rejected","ghosted","comp","accepted","archived"];
+  var TRACKS = {fe:"Frontend", me:"Mechanical", ot:"Other"};
+  var GHOST_DAYS = 14;
+  var MONTHS = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("trackerStatus") || "{}"); } catch(e) {}
+  // status history: entries from status.log in the repo, plus this browser's own changes
+  var HISTORY = {};
+  try { HISTORY = JSON.parse(localStorage.getItem("trackerHistory") || "{}"); } catch(eh) {}
+  var REPO_HISTORY = {};
+  function histKey(a){ return a.d + "|" + a.c + "|" + (a.u || ""); }
+  function histFor(a){
+    var k = histKey(a);
+    var out = (REPO_HISTORY[k] || []).concat(HISTORY[k] || []);
+    out.sort(function(x, y){ return x.ts < y.ts ? -1 : (x.ts > y.ts ? 1 : 0); });
+    return out;
+  }
+  function shortStamp(ts){
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(ts || "");
+    if (!m) return ts || "";
+    var mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][parseInt(m[2], 10) - 1];
+    return parseInt(m[3], 10) + " " + mon + " " + m[4] + ":" + m[5];
+  }
+  function timelineHtml(a){
+    var items = histFor(a);
+    if (!items.length) return "";
+    var shown = items.slice(-3);
+    var extra = items.length - shown.length;
+    var full = items.map(function(x){
+      return shortStamp(x.ts) + " \u00b7 " + (LABELS[x.s] || x.s) + (x.src ? " \u00b7 " + x.src : "");
+    }).join("\n");
+    return '<div class="stl" title="' + esc(full) + '">' + shown.map(function(x){
+      return '<span class="stl-i">' + esc(shortStamp(x.ts)) + " \u00b7 " + esc(LABELS[x.s] || x.s) +
+             (x.src ? ' <em>' + esc(x.src) + "</em>" : "") + "</span>";
+    }).join("") + (extra > 0 ? '<span class="stl-i stl-more">+' + extra + " earlier</span>" : "") + "</div>";
+  }
+  function loadHistory(){
+    if (!window.fetch || !/^https?:/.test(location.protocol)) return;
+    fetch("status.log", { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(txt){
+      if (!txt) return;
+      txt.split("\n").forEach(function(line){
+        if (!line.trim() || line.charAt(0) === "#") return;
+        var p = line.split("\t");
+        if (p.length < 6) return;
+        var k = p[3] + "|" + p[1] + "|" + p[2];
+        (REPO_HISTORY[k] = REPO_HISTORY[k] || []).push({ ts: p[0], s: p[4], src: p[5] });
+      });
+      render();
+    }).catch(function(){});
+  }
+
+  function daysSince(txt){
+    var m = /^([A-Z][a-z]{2}) (\d{1,2})$/.exec((txt || "").trim());
+    if (!m || !(m[1] in MONTHS)) return 0;
+    var now = new Date();
+    var d = new Date(now.getFullYear(), MONTHS[m[1]], parseInt(m[2], 10));
+    if (d.getTime() - now.getTime() > 7 * 86400000) d.setFullYear(d.getFullYear() - 1);
+    return Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+  function stateOf(a, i){
+    var kk = keyOf(a);
+    if (saved[kk]) return saved[kk];
+    if (saved[i] !== undefined) return saved[i];
+    if (a.s === "pending" && daysSince(a.d) >= GHOST_DAYS) return "ghosted";
+    return a.s;
+  }
+
+  var platSel = document.getElementById("plat");
+  Object.keys(APPS.reduce(function(m,a){ if (a && a.p) m[a.p]=1; return m; }, {})).sort().forEach(function(p){
+    var o = document.createElement("option"); o.value = p; o.textContent = p; platSel.appendChild(o);
+  });
+
+  var SHIFT = 8; // rows prepended on 26 December
+  function keyOf(a){ return a.d + "|" + a.c + "|" + a.r; }
+  var checks = {};
+  try { checks = JSON.parse(localStorage.getItem("trackerChecks") || "{}"); } catch(e) {}
+  (function migrate(){
+    var nums = Object.keys(saved).filter(function(k){ return /^\d+$/.test(k); });
+    if (!nums.length) return;
+    var mig = {};
+    nums.forEach(function(k){
+      var idx = +k + SHIFT;
+      if (APPS[idx]) mig[keyOf(APPS[idx])] = saved[k];
+    });
+    saved = mig;
+    try { localStorage.setItem("trackerStatus", JSON.stringify(saved)); } catch(e3) {}
+  })();
+
+  function ageOf(a){ return daysSince(a.x || a.d); }
+  function ckItems(a, state){
+    var st = checks[keyOf(a)] || {};
+    var cl = String(a.cl || "");
+    var letter = cl.length > 0 && !/^no letter/i.test(cl);
+    var replied = ["replied","action","interview","rejected","comp","accepted"].indexOf(state) > -1;
+    var base = [
+      ["applied", "Applied", true],
+      ["cv", a.cv === "wrong" ? "Correct CV attached (wrong one sent)" : "Correct CV attached", a.cv !== "wrong"],
+      ["letter", "Cover letter sent", letter],
+      ["reply", "Reply received", replied],
+      ["interview", "Interview", ["interview","comp","accepted"].indexOf(state) > -1],
+      ["rejected", "Rejected", state === "rejected"],
+      ["followup", "Follow-up due", (state === "pending" && ageOf(a) >= 7) || state === "ghosted"]
+    ];
+    return base.map(function(it){
+      var on = (it[0] in st) ? !!st[it[0]] : it[2];
+      return {k:it[0], label:it[1], on:on, auto:it[2]};
+    });
+  }
+  function ckDone(a, state){
+    var it = ckItems(a, state);
+    var n = it.filter(function(x){ return x.on; }).length;
+    return n + "/" + it.length;
+  }
+  function ckHtml(a, state, i){
+    var it = ckItems(a, state);
+    var n = it.filter(function(x){ return x.on; }).length;
+    var cls = n === it.length ? "full" : (n ? "part" : "");
+    var box = it.map(function(x){
+      return '<label><input type="checkbox" data-i="'+i+'" data-k="'+x.k+'"'+(x.on?" checked":"")+">"+x.label+
+             (x.auto !== x.on ? " <em>(set by hand)</em>" : "")+"</label>";
+    }).join("");
+    var note = a.cv === "wrong" ? '<div class="cknote">This application went out with the mechanical resume attached, not the frontend one.</div>' : "";
+    return '<div class="cklist">'+box+"</div>"+note;
+  }
+  var sumFilter = "";
+  function summary(){
+    var c = {him:0, emp:0, iv:0, fu:0};
+    APPS.forEach(function(a, i){
+      var st = stateOf(a, i);
+      if (st === "action") c.him++;
+      else if (st === "pending" || st === "replied") c.emp++;
+      if (["interview","comp","accepted"].indexOf(st) > -1) c.iv++;
+      var fu = ckItems(a, st).filter(function(x){ return x.k === "followup"; })[0];
+      if (fu && fu.on) c.fu++;
+    });
+    return c;
+  }
+  function drawSum(){
+    var c = summary();
+    var rows = [["Waiting on him", c.him, "him"], ["Waiting on employer", c.emp, "emp"], ["Interview scheduled", c.iv, "iv"], ["Follow-ups due", c.fu, "fu"]];
+    document.getElementById("sum").innerHTML = rows.map(function(r){
+      return '<div class="sumc '+r[2]+(sumFilter===r[2]?' sel':'')+'" data-f="'+r[2]+'"><div class="n">'+r[1]+'</div><div class="l">'+r[0]+"</div></div>";
+    }).join("");
+  }
+
+  function stats(){
+    var c = {total: APPS.length};
+    APPS.forEach(function(a, i){ var k = stateOf(a, i); c[k] = (c[k] || 0) + 1; });
+    var cur = document.getElementById("st").value;
+    var chips = [["Total",""],["Applied","pending"],["Action Pending","action"],["Replied","replied"],["Interview","interview"],["Rejected","rejected"],["Ghosted","ghosted"]];
+    if (c.comp) chips.push(["Selection","comp"]);
+    if (c.accepted) chips.push(["Accepted","accepted"]);
+    if (c.archived) chips.push(["Archived","archived"]);
+    document.getElementById("stats").innerHTML = chips.map(function(x){
+      var n = x[1] ? (c[x[1]] || 0) : c.total;
+      return '<div class="stat' + (x[1] === cur ? ' sel' : '') + '" data-st="' + x[1] + '"><div class="n">' + n + '</div><div class="l">' + x[0] + '</div></div>';
+    }).join("");
+  }
+
+  var ESC = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"};
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ESC[c]; }); }
+  var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function latestRowDate(){
+    var best = null, bestKey = -1;
+    APPS.forEach(function(a){
+      var m = /^([A-Z][a-z]{2}) (\d{1,2})$/.exec((a && a.d) || "");
+      if (!m || !(m[1] in MONTHS)) return;
+      var key = MONTHS[m[1]] * 100 + parseInt(m[2], 10);
+      if (key > bestKey) { bestKey = key; best = { month: MONTHS[m[1]], day: parseInt(m[2], 10) }; }
+    });
+    return best;
+  }
+  function showDataDate(){
+    var d = latestRowDate();
+    if (!d) return;
+    var one = document.getElementById("updated"), two = document.getElementById("asof");
+    if (one) one.textContent = d.day + " " + MONTH_NAMES[d.month] + " " + new Date().getFullYear();
+    if (two) two.textContent = d.day + " " + MONTH_NAMES[d.month].slice(0, 3);
+  }
+  function hl(text, toks){
+    text = String(text == null ? "" : text);
+    if (!toks.length) return esc(text);
+    var low = text.toLowerCase(), hits = [];
+    toks.forEach(function(t){
+      var i = 0;
+      while (true) {
+        var j = low.indexOf(t, i);
+        if (j === -1) break;
+        hits.push([j, j + t.length]);
+        i = j + t.length;
+      }
+    });
+    if (!hits.length) return esc(text);
+    hits.sort(function(a, b){ return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [];
+    hits.forEach(function(h){
+      var last = merged[merged.length - 1];
+      if (last && h[0] <= last[1]) { if (h[1] > last[1]) last[1] = h[1]; }
+      else merged.push([h[0], h[1]]);
+    });
+    var out = "", p = 0;
+    merged.forEach(function(h){
+      out += esc(text.slice(p, h[0])) + "<mark>" + esc(text.slice(h[0], h[1])) + "</mark>";
+      p = h[1];
+    });
+    return out + esc(text.slice(p));
+  }
+
+  function render(){
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var toks = q ? q.split(/\s+/).filter(function(t){ return t.length > 0; }) : [];
+    var tr = document.getElementById("track").value;
+    var pl = platSel.value;
+    var st = document.getElementById("st").value;
+    var html = "", shown = 0, badRows = [];
+    APPS.forEach(function(a, i){
+      try {
+      var state = stateOf(a, i);
+      if (tr && a.t !== tr) return;
+      if (pl && a.p !== pl) return;
+      if (st && state !== st) return;
+      if (q && (a.c+" "+a.r+" "+a.ar+" "+a.p+" "+a.d).toLowerCase().indexOf(q) === -1) return;
+      if (sumFilter === "him" && state !== "action") return;
+      if (sumFilter === "emp" && !(state === "pending" || state === "replied")) return;
+      if (sumFilter === "iv" && ["interview","comp","accepted"].indexOf(state) === -1) return;
+      if (sumFilter === "fu"){ var fuit = ckItems(a, state).filter(function(x){ return x.k === "followup"; })[0]; if (!fuit || !fuit.on) return; }
+      html += "<tr>" +
+        '<td class="hide-s pin pin-d">'+esc(a.d)+"</td>" +
+        '<td class="hide-s">'+esc(a.x || a.d)+"</td>" +
+        '<td class="hide-s">'+esc(a.p)+"</td>" +
+        '<td class="pin pin-c">'+hl(a.c, toks)+'<span class="dt">'+esc(a.d)+"</span></td>" +
+        '<td><a href="'+esc(a.u)+'" target="_blank" rel="noopener">'+hl(a.r, toks)+"</a></td>" +
+        '<td class="hide-m">'+hl(a.ar, toks)+"</td>" +
+        '<td class="hide-m">'+esc(a.cl)+"</td>" +
+        '<td class="hide-s"><a href="'+esc(a.u)+'" target="_blank" rel="noopener">Open</a></td>' +
+        '<td class="hide-s"><span class="tag '+a.t+'">'+(TRACKS[a.t]||a.t)+"</span></td>" +
+        '<td><select class="status '+state+'" data-i="'+i+'">' +
+          ORDER.map(function(k){
+            return '<option value="'+k+'"'+(k===state?" selected":"")+">"+(LABELS[k]||k)+"</option>";
+          }).join("") +
+        "</select>" + timelineHtml(a) + "</td>" +
+        '<td class="hide-s"><button class="ckbtn" data-i="'+i+'">'+ckDone(a,state)+'</button></td>' +
+      "</tr>" +
+      '<tr class="ckd" data-for="'+i+'" style="display:none"><td colspan="11">'+ckHtml(a,state,i)+"</td></tr>";
+      shown++;
+      } catch (err) {
+        badRows.push((a && (a.c || a.d)) || "a row");
+      }
+    });
+    if (badRows.length){
+      html += '<tr><td colspan="11" class="loaderr">' + badRows.length +
+              " row(s) could not be drawn and are hidden: " + esc(badRows.slice(0, 5).join(", ")) + "</td></tr>";
+    }
+    document.getElementById("rows").innerHTML = html;
+    var cnt = document.getElementById("cnt");
+    cnt.textContent = shown + " / " + APPS.length;
+    cnt.className = (q || tr || pl || st) ? "cnt on" : "cnt";
+  }
+
+  document.getElementById("rows").addEventListener("change", function(e){
+    var sel = e.target;
+    if (!sel.dataset || sel.dataset.i === undefined) return;
+    if (sel.tagName !== "SELECT") return;
+    var i = +sel.dataset.i;
+    APPS[i].s = sel.value;
+    sel.className = "status " + sel.value;
+    saved[keyOf(APPS[i])] = sel.value;
+    try { localStorage.setItem("trackerStatus", JSON.stringify(saved)); } catch(e2) {}
+    var hk = histKey(APPS[i]);
+    (HISTORY[hk] = HISTORY[hk] || []).push({ ts: new Date().toISOString(), s: sel.value, src: "ui" });
+    try { localStorage.setItem("trackerHistory", JSON.stringify(HISTORY)); } catch(e4) {}
+    stats(); drawSum(); render();
+  });
+
+  document.getElementById("stats").addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest(".stat") : null;
+    if (!el) return;
+    var v = el.getAttribute("data-st");
+    document.getElementById("st").value = v;
+    stats(); render();
+  });
+
+  ["q","track","plat","st"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){ stats(); render(); });
+  });
+
+  showDataDate();
+  stats(); drawSum();
+  render();
+  loadHistory();
+
+  document.getElementById("sum").addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest(".sumc") : null;
+    if (!el) return;
+    var f = el.getAttribute("data-f");
+    sumFilter = (sumFilter === f) ? "" : f;
+    drawSum(); render();
+  });
+
+  document.getElementById("rows").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".ckbtn") : null;
+    if (!b) return;
+    var i = b.getAttribute("data-i");
+    var d = document.querySelector('tr.ckd[data-for="' + i + '"]');
+    if (!d) return;
+    d.style.display = (d.style.display === "none") ? "" : "none";
+  });
+
+  document.getElementById("rows").addEventListener("change", function(e){
+    var cb = e.target;
+    if (!cb.dataset || cb.dataset.k === undefined) return;
+    var i = +cb.dataset.i, a = APPS[i], k = keyOf(a);
+    checks[k] = checks[k] || {};
+    checks[k][cb.dataset.k] = cb.checked;
+    try { localStorage.setItem("trackerChecks", JSON.stringify(checks)); } catch(e4) {}
+    var st = stateOf(a, i);
+    var btn = document.querySelector('.ckbtn[data-i="' + i + '"]');
+    if (btn) btn.textContent = ckDone(a, st);
+    var cell = document.querySelector('tr.ckd[data-for="' + i + '"] td');
+    if (cell) cell.innerHTML = ckHtml(a, st, i);
+    drawSum();
+  });
+  }
+
+  function failLoad(msg){
+    var rows = document.getElementById("rows");
+    if (rows) rows.innerHTML = '<tr><td colspan="11" class="loaderr">' + msg + "</td></tr>";
+  }
+  var LOAD_MSG = "The tracker data could not be loaded: data.js is missing or invalid.";
+  if (typeof APPS !== "undefined" && APPS && APPS.length) {
+    start();
+  } else if (window.fetch) {
+    fetch("data.js", { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(txt){
+      var apps = null;
+      try { apps = new Function(txt + "\n;return (typeof APPS !== 'undefined') ? APPS : null;")(); } catch (e) { apps = null; }
+      if (apps && apps.length) { window.APPS = apps; start(); return; }
+      failLoad(LOAD_MSG);
+    }).catch(function(){ failLoad(LOAD_MSG); });
+  } else {
+    failLoad(LOAD_MSG);
+  }
+})();
+</script>
+<script>
+(function(){
+  var boxes = document.querySelectorAll(".todo input[type=checkbox]");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem("trackerNotes") || "{}"); } catch(e) {}
+  document.querySelectorAll(".todo a").forEach(function(a){ a.addEventListener("click", function(e){ e.stopPropagation(); }); });
+  boxes.forEach(function(b){
+    var n = b.getAttribute("data-n");
+    if (state[n]) b.checked = true;
+    b.addEventListener("change", function(){
+      state[n] = b.checked;
+      try { localStorage.setItem("trackerNotes", JSON.stringify(state)); } catch(e2) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
